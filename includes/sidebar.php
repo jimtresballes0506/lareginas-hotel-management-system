@@ -3,14 +3,14 @@
         <div class="nano">
             <div class="nano-content">
                 <ul>
-                    <div class="logo"><a href="index.php">
+                    <div class="logo"><a href="admin.php">
                         <span><img src="assets/images/logo.jpg" alt=""/><span></a>
                     </div>
 
                     <div class="logo"><span>La Regina's Place</span></div>
 
                     <li class="label">Main</li>
-                    <li><a href="index.php"><i class="ti-home"></i> Dashboard </a></li>
+                    <li><a href="admin.php"><i class="ti-home"></i> Dashboard </a></li>
 
                     <li class="label">Manage</li>
                     <li><a class="sidebar-sub-toggle"><i class="fa-solid fa-user"></i> Clients <span
