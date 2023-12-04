@@ -1,4 +1,8 @@
 <?php
+
+session_start();
+
+require_once "process/admin.php";
 require_once "db/db.php";
 require_once "includes/header.php";
 require_once "includes/sidebar.php";

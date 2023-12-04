@@ -1,3 +1,9 @@
+<?php
+session_start();
+
+require_once "process/admin.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 

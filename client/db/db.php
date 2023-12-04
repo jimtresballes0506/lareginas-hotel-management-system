@@ -138,6 +138,7 @@ class ProductCRUD {
     }
 }
 
+
     public function getSingleRow($sql)
     {
         $result = $this->db->query($sql);

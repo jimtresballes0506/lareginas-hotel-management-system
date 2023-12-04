@@ -1,8 +1,13 @@
-<script>
+<?php
+session_start();
 
-    window.onload = function() {
-    // similar behavior as clicking on a link
-    window.location.href = "client/client.php";
+// Check if the user is logged in, if not, redirect to the login page
+if (!isset($_SESSION["user_id"]) || empty($_SESSION["user_id"])) {
+    header("Location: login.php");
+    exit();
+}else{
+
+    header("Location: client/client.php");
+    exit();
 }
-
-</script>
+?>

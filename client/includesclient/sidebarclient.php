@@ -45,13 +45,19 @@
                     </div>
                     <div class="float-right">
                         
-                        <div class="dropdown dib">
+                    <div class="dropdown dib">
                             <div class="header-icon" data-toggle="dropdown">
                                 <span class="user-avatar">User
+                                    <i class="ti-angle-down f-s-10"></i>
                                 </span>
                             </div>
+
+                            <a href="../logout.php">
+                                <button class = "ti-power-off btn btn-danger m-b-10 m-l-5"> Logout</button>
+                            </a>
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>
