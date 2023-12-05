@@ -8,8 +8,8 @@ require_once "includes/sidebar.php";
 require_once "db/config.php";
 require_once 'config/crud.php';
 
-
-$bookings = $crud->getAllRecords('tbl_booking');
+$condition = 'status NOT IN ("Pending", "Unavailable")';
+$bookings = $crud->getAllRecords('tbl_booking', $condition);
 ?>
 
     <div class="content-wrap">
@@ -72,7 +72,7 @@ $bookings = $crud->getAllRecords('tbl_booking');
                                             <tbody id="searchResults">
                                             <?php
 
-                                            $sql = "SELECT * FROM tbl_booking";
+                                            $sql = "SELECT * FROM tbl_booking WHERE status NOT IN ('Pending', 'Unavailable')";
                                             $records = $crud->read($sql);
 
                                             if ($records !== false) {

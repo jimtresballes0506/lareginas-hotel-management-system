@@ -25,6 +25,7 @@
                         <ul>
                             <li><a href="bookingform.php">Add Booking</a></li>
                             <li><a href="viewbookings.php">View All Booking</a></li>
+                            <li><a href="viewpending.php">Pending Bookings</a></li>
                         </ul>
                     </li>
 

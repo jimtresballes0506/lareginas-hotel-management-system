@@ -16,7 +16,7 @@ if(isset($_GET['id'])) {
                         <label for="room_num">Room Category:</label>
                         <div class="col-sm-12">
                             <select class="form-control" name="room_category">
-                                <option disabled selected hidden>'. $room_info['room_category'] .'</option>
+                                <option selected hidden>'. $room_info['room_category'] .'</option>
                                 <option>Standard</option>
                                 <option>Silver</option>
                                 <option>Gold</option>
@@ -29,7 +29,7 @@ if(isset($_GET['id'])) {
                         <label for="room_num">Room Status:</label>
                         <div class="col-sm-12">
                             <select class="form-control" name="room_status">
-                                <option disabled selected hidden>'. $room_info['status'] .'</option>
+                                <option selected hidden>'. $room_info['status'] .'</option>
                                 <option>Available</option>
                                 <option>Unavailable</option>
                             </select>

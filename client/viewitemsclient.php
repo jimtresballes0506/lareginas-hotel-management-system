@@ -48,7 +48,6 @@ $items = $crud->getAllRecords('tbl_items');
                                                 <tr>
                                                     <th>Item</th>
                                                     <th>Price</th>
-                                                    <th>Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody>    
@@ -56,7 +55,6 @@ $items = $crud->getAllRecords('tbl_items');
                                                     <tr>
                                                         <td><?php echo $item['name']; ?></td>
                                                         <td><?php echo $item['price']; ?></td>
-                                                        <td><?php echo $item['status']; ?></td>
                                                     </tr>
                                             <?php } ?>
                                             </tbody>

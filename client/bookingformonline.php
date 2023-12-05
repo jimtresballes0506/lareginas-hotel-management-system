@@ -4,11 +4,20 @@ require_once "includesclient/headerclient.php";
 require_once "includesclient/sidebarclient.php";
 require_once "db/config.php";
 
+function isDateAfterToday($date) {
+    $today = new DateTime();
+    $selectedDate = new DateTime($date);
+
+    return $selectedDate > $today;
+}
+
 $condition = 'status = "Available" ORDER BY room_category ASC'; //Reserved and Occupied di mag gwa
 $rooms = $crud->getAllRecords('tbl_room', $condition);
 
 
 if(isset($_POST['submit'])){
+
+    
 
     $name       = $_POST['name'];
     $address    = $_POST['address'];  
@@ -18,6 +27,11 @@ if(isset($_POST['submit'])){
     $c_out_date = $_POST['c_out_date'];
     $room_id    = $_POST['room_id'];
     $category   = $_POST['category'];
+    $email      = $_POST['email'];
+
+    $_SESSION['booking_name'] = $name;
+    $_SESSION['booking_c_in_date'] = $c_in_date;
+    $_SESSION['booking_c_out_date'] = $c_out_date;
 
 
     $data = array(
@@ -28,11 +42,14 @@ if(isset($_POST['submit'])){
         'c_in_date'     => $c_in_date,
         'c_out_date'    => $c_out_date,
         'room_id'       => $room_id,
-        'category'      => $category
+        'category'      => $category,
+        'email'         => $email,
+        'status'        => "Pending"
     );
 
-    $tableName = 'tbl_booking';
-    $crud->createRecord($tableName, $data);
+    if (isDateAfterToday($c_in_date)) {
+        $tableName = 'tbl_booking';
+        $crud->createRecord($tableName, $data);
 
     if($category == "Online Reserve"){
 
@@ -56,6 +73,12 @@ if(isset($_POST['submit'])){
 
     }
     echo "<meta http-equiv='refresh' content='0;url=addonsclient.php'>";
+    } else {
+        // Display an error message or take appropriate action
+        echo '<div class="alert alert-danger text-center" role="alert">Please select a check-in date after today.</div>';
+    }
+
+    
 }
 
 ?>
@@ -107,8 +130,8 @@ if(isset($_POST['submit'])){
                                                         <label class="col-sm-3 control-label form-size">Online Booking</label>
                                                         <div class="col-sm-9">
                                                             <select class="form-control" name="category">
-                                                               <option>Online Book</option>
-                                                                <option>Online Reserve</option>
+                                                               <option>Full Payment</option>
+                                                                <option>Reservation</option>
                                                             </select>
                                                         </div>
                                                     </div>
@@ -130,9 +153,11 @@ if(isset($_POST['submit'])){
                                                 <br>
                                                 <input type="text" class="form-control input-default " placeholder="Address" name="address" required>
                                                 <br>
-                                                <input type="text" class="form-control input-default " placeholder="Contact No." name="cp" required>
+                                                <input type="number" class="form-control input-default " placeholder="Contact No." name="cp" required>
                                                 <br>
-                                                <input type="text" class="form-control input-default " placeholder="Guest Count" name="guest_count" required>
+                                                <input type="email" class="form-control input-default " placeholder="Email Address" name="email" required>
+                                                <br>
+                                                <input type="number" class="form-control input-default " placeholder="Guest Count" name="guest_count" required>
                                                 <br>
                                                 <label>Check In</label>
                                                 <input type="date" class="form-control input-default " name="c_in_date" required>

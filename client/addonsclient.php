@@ -27,7 +27,7 @@ if (isset($_POST['submit'])) {
 
     $crud->updateData($tableName, $cond, $data);
 
-    echo "<meta http-equiv='refresh' content='0;url=client.php'>";
+    echo '<script type="text/javascript">window.location.href = "client.php?success=true";</script>';
 }
 
 ?>

@@ -4,8 +4,8 @@ require_once "includesclient/headerclient.php";
 require_once "includesclient/sidebarclient.php";
 require_once "db/config.php";
 
-$condition = 'status > -1';
-$rooms = $crud->getAllRecords('tbl_room');
+$condition = 'status = "Available"';
+$rooms = $crud->getAllRecords('tbl_room', $condition);
 
 ?>
     <div class="content-wrap">

@@ -24,8 +24,6 @@
 
                     <li><a href="viewitemsclient.php"><i class="ti-mobile"></i>View Extra Items</a></li>
 
-                    <li><a href="#"><i class="ti-time"></i> History</a></li>
-                    <li><a href="#"><i class="ti-comment-alt"></i> Terms and Policy</a></li>
                 </ul>
             </div>
         </div>
