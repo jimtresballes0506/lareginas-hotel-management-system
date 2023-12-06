@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 04, 2023 at 04:49 AM
+-- Generation Time: Dec 06, 2023 at 01:59 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.0.28
 
@@ -39,7 +39,7 @@ CREATE TABLE `tbl_amenities` (
 --
 
 INSERT INTO `tbl_amenities` (`amenities_id`, `amenities_name`, `amenities_price`, `status`) VALUES
-(1, 'Swimming', 99, 'Unavailable'),
+(1, 'Swimming', 99, 'Available'),
 (2, 'Swimming', 70, 'Available'),
 (3, 'Hiking', 10001, 'Available');
 
@@ -61,20 +61,10 @@ CREATE TABLE `tbl_booking` (
   `amenities` varchar(100) NOT NULL,
   `foods` varchar(100) NOT NULL,
   `items` varchar(100) NOT NULL,
-  `category` varchar(100) NOT NULL
+  `category` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `status` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `tbl_booking`
---
-
-INSERT INTO `tbl_booking` (`booking_id`, `name`, `address`, `cp`, `guest_count`, `c_in_date`, `c_out_date`, `room_id`, `amenities`, `foods`, `items`, `category`) VALUES
-(1, 'Jim', 'Libas', '0929', 3, '2023-10-24', '2023-10-30', 0, '', '', '', ''),
-(2, 'Jimboy', 'Sample City', '09000000000', 3, '2023-11-02', '2023-11-16', 2, 'Swimming', 'Adobo', 'Pillow', ''),
-(3, 'Jim Tresballes', 'Banga', '090909', 2, '2023-11-03', '2023-11-03', 3, 'Swimming', 'Adobo', 'Pillow', ''),
-(4, 'Rumyl', 'Kalibo', '0999', 3, '2023-11-20', '2023-11-22', 2, '', 'Adobo', '', ''),
-(5, 'Jim', 'sadsa', 'dasda', 0, '2023-11-22', '2023-11-25', 1, 'Please Choose an Activity', 'hatdog', 'Please Choose an Item', 'Walk-In'),
-(6, 'Jim Tresballes', 'Libas', '090909', 2, '2023-11-22', '2023-12-01', 6, 'Please Choose an Activity', 'Adobo', 'Please Choose an Item', 'Walk-In');
 
 -- --------------------------------------------------------
 
@@ -137,6 +127,7 @@ CREATE TABLE `tbl_room` (
   `room_id` bigint(20) NOT NULL,
   `room_category` varchar(100) NOT NULL,
   `room_num` varchar(100) NOT NULL,
+  `room_price` int(11) NOT NULL,
   `status` varchar(100) NOT NULL COMMENT '0 - available\r\n1 - occupied\r\n2 - reserved'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -144,16 +135,16 @@ CREATE TABLE `tbl_room` (
 -- Dumping data for table `tbl_room`
 --
 
-INSERT INTO `tbl_room` (`room_id`, `room_category`, `room_num`, `status`) VALUES
-(1, 'Gold', '501', 'Unavailable'),
-(2, 'Silver', '508', 'Occupied'),
-(3, 'Deluxe', '555', 'Occupied'),
-(4, 'Gold', '305', 'Occupied'),
-(5, 'Standard', '111', 'Unavailable'),
-(6, 'Standard', '1001', 'Available'),
-(7, 'VIP', '100', 'Available'),
-(8, 'Standard', '101', 'Unavailable'),
-(9, 'Silver', '1111', 'Unavailable');
+INSERT INTO `tbl_room` (`room_id`, `room_category`, `room_num`, `room_price`, `status`) VALUES
+(1, 'Gold', '501', 0, 'Unavailable'),
+(2, 'Standard', '508', 0, 'Available'),
+(3, 'Deluxe', '555', 0, 'Available'),
+(4, 'Gold', '305', 0, 'Occupied'),
+(5, 'Standard', '111', 0, 'Unavailable'),
+(6, 'Standard', '1001', 0, 'Occupied'),
+(7, 'VIP', '100', 0, 'Occupied'),
+(8, 'Standard', '101', 0, 'Unavailable'),
+(9, 'Silver', '1111', 0, 'Unavailable');
 
 -- --------------------------------------------------------
 
@@ -257,7 +248,7 @@ ALTER TABLE `tbl_amenities`
 -- AUTO_INCREMENT for table `tbl_booking`
 --
 ALTER TABLE `tbl_booking`
-  MODIFY `booking_id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `booking_id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_foods`
