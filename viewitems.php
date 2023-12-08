@@ -8,7 +8,7 @@ require_once "includes/sidebar.php";
 require_once "db/config.php";
 
 $condition = 'status = "Available"';
-$items = $crud->getAllRecords('tbl_items', $condition);
+$items = $crud->getAllRecords('tbl_items');
 
 if (isset($_POST['saveBtn'])) {
 
@@ -18,11 +18,14 @@ if (isset($_POST['saveBtn'])) {
 
     $item_name         = $_POST['item_name'];
     $item_price        = $_POST['item_price'];
+    $item_status       = $_POST['item_status'];
 
     
     $dataToUpdate = array(
         'name'      => $item_name,
         'price'     => $item_price,
+        'status'     => $item_status,
+
     );
     
     $cond = "item_id = '{$id}'";
@@ -87,6 +90,7 @@ if(isset($_GET['id'])){
                                                 <tr>
                                                     <th>Item</th>
                                                     <th>Price</th>
+                                                    <th>Status</th>
                                                     <th>Actions</th>
                                                 </tr>
                                             </thead>
@@ -95,6 +99,7 @@ if(isset($_GET['id'])){
                                                     <tr>
                                                         <td><?php echo $item['name']; ?></td>
                                                         <td><?php echo $item['price']; ?></td>
+                                                        <td><?php echo $item['status']; ?></td>
                                                         <td>
                                                         <button type="button" class="btn-editItem btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $item['item_id'];?>">Edit</button>
                                                             <a href="viewitems.php?id=<?php echo $item['item_id'];?>&action=remove" data-delete-url="viewitems.php?id=<?php echo $item['item_id'];?>&action=remove" onclick="confirmDelete(event)">

@@ -3,143 +3,133 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-* {box-sizing: border-box;}
-body {font-family: Verdana, sans-serif;}
-.mySlides {display: none;}
-img {vertical-align: middle;}
 
-/* Slideshow container */
-.slideshow-container {
-  max-width: 1000px;
-  position: relative;
-  margin: auto;
+.slider-container {
+  /* Add styles for the slider container if needed */
 }
 
-/* Caption text */
-.text {
-  color: #f2f2f2;
-  font-size: 15px;
-  padding: 8px 12px;
-  position: absolute;
-  bottom: 8px;
-  width: 100%;
-  text-align: center;
+.slider-container .slider {
+  width: 650px;
+  height: 450px;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 3px 10px 15px 0px rgba(0, 0, 0, 0.4);
+  margin-top: 15px;
+  margin-left: 250px;
 }
 
-/* Number text (1/3 etc) */
-.numbertext {
-  color: #f2f2f2;
-  font-size: 12px;
-  padding: 8px 12px;
-  position: absolute;
-  top: 0;
+.slider-container .pagination-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  margin-left: 450px;
 }
 
-/* The dots/bullets/indicators */
+
+.slider {
+  width: 650px;
+  height: 450px;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 3px 10px 15px 0px rgba(0, 0, 0, 0.4);
+  margin-top: 15px;
+  margin-left: 250px;
+}
+
+.slider-list ul {
+  display: flex;
+  list-style: none;
+  transition: all 1s ease;
+}
+
+img.slide {
+  width: 650px;
+  height: 550px;
+  border-radius: 3px;
+}
+
+.pagination-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  margin-left: 450px;
+}
+
 .dot {
-  height: 15px;
-  width: 15px;
-  margin: 0 2px;
-  background-color: #bbb;
-  border-radius: 50%;
-  display: inline-block;
-  transition: background-color 0.6s ease;
+  width: 20px;
+  height: 5px;
+  border-radius: 5px;
+  background-color: #808080;
 }
 
-.active {
-  background-color: #717171;
+.dot.active {
+  background-color: #3DED97;
 }
 
-/* Fading animation */
-.fade {
-  animation-name: fade;
-  animation-duration: 1.5s;
-}
-
-@keyframes fade {
-  from {opacity: .4} 
-  to {opacity: 1}
-}
-
-/* On smaller screens, decrease text size */
-@media only screen and (max-width: 300px) {
-  .text {font-size: 11px}
-}
 </style>
 </head>
 <body>
 
-<div class="slideshow-container">
+<div class="slider-container">
+<ul class="slider-list">
+      	<li><img class = "slide" src="assets/images/lareginas.jpg"></li>
+      	<li><img class = "slide" src="assets/images/IMG_1720.jpeg"></li>
+      	<li><img class = "slide" src="assets/images/IMG_1723.jpeg"></li>
+      	<li><img class = "slide" src="assets/images/IMG_1727.jpeg"></li>
+        <li><img class = "slide" src="assets/images/IMG_1716.jpeg"></li>
+        <li><img class = "slide" src="assets/images/IMG_1717.jpeg"></li>
+   		<li><img class = "slide"src="assets/images/IMG_1722.jpeg"></li>
+      </ul>
+    </div>
 
-<div class="mySlides fade">
-  <div class="numbertext">1 / 7</div>
-  <img src="assets/images/lareginas.jpg" style="width:100%;height:700px;">
-</div>
-
-<div class="mySlides fade">
-  <div class="numbertext">2 / 7</div>
-  <img src="assets/images/IMG_1720.jpeg" style="width:100%;height:700px;">
-</div>
-
-<div class="mySlides fade">
-  <div class="numbertext">3 / 7</div>
-  <img src="assets/images/IMG_1723.jpeg" style="width:100%;height:700px;">
-</div>
-
-<div class="mySlides fade">
-  <div class="numbertext">4 / 7</div>
-  <img src="assets/images/IMG_1727.jpeg" style="width:100%;height:700px;">
-</div>
-
-<div class="mySlides fade">
-  <div class="numbertext">5 / 7</div>
-  <img src="assets/images/IMG_1716.jpeg" style="width:100%;height:700px;">
-</div>
-
-<div class="mySlides fade">
-  <div class="numbertext">6 / 7</div>
-  <img src="assets/images/IMG_1717.jpeg" style="width:100%;height:700px;">
-</div>
-
-<div class="mySlides fade">
-  <div class="numbertext">7 / 7</div>
-  <img src="assets/images/IMG_1722.jpeg" style="width:100%;height:700px;">
-</div>
-
-</div>
-<br>
-
-<div style="text-align:center">
-  <span class="dot"></span> 
-  <span class="dot"></span> 
-  <span class="dot"></span>
-  <span class="dot"></span> 
-  <span class="dot"></span> 
-  <span class="dot"></span>
-  <span class="dot"></span>
-</div>
-
-<script>
-let slideIndex = 0;
-showSlides();
-
-function showSlides() {
-  let i;
-  let slides = document.getElementsByClassName("mySlides");
-  let dots = document.getElementsByClassName("dot");
-  for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";  
-  }
-  slideIndex++;
-  if (slideIndex > slides.length) {slideIndex = 1}    
-  for (i = 0; i < dots.length; i++) {
-    dots[i].className = dots[i].className.replace(" active", "");
-  }
-  slides[slideIndex-1].style.display = "block";  
-  dots[slideIndex-1].className += " active";
-  setTimeout(showSlides, 2000); // Change image every 2 seconds
-}
-</script>
-
+    <div class="pagination-dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
 </body>
+<script>
+let currentSlide = 0;
+startSlider();
+
+function startSlider() {
+  let imageCount = document.querySelectorAll("img");
+
+  if (imageCount.length === 0) {
+    imageCount = document.querySelectorAll("img");
+    let images = document.querySelector("ul");
+    images.style.transform = `translateX(-${currentSlide * 650}px)`;
+    return;
+  }
+
+  let images = document.querySelector("ul");
+  images.style.transform = `translateX(-${currentSlide * 650}px)`;
+
+  let dots = document.querySelectorAll(".dot");
+  dots.forEach ((dot) => {
+  	dot.classList.remove("active");
+
+  });
+
+  dots[currentSlide].classList.add("active");
+
+  if (currentSlide === imageCount.length - 1) {
+    currentSlide = 0;
+  } else {
+    currentSlide++;
+  }
+}
+
+setInterval(() => {
+startSlider();
+}, 2000);
+</script>
 </html> 

@@ -7,6 +7,13 @@ require_once "includes/header.php";
 require_once "includes/sidebar.php";
 require_once "db/config.php";
 
+function isDateAfterToday($date) {
+    $today = new DateTime();
+    $selectedDate = new DateTime($date);
+
+    return $selectedDate > $today;
+}
+
 $condition = 'status = "Available" ORDER BY room_category ASC'; //Reserved and Occupied di mag gwa
 $rooms = $crud->getAllRecords('tbl_room', $condition);
 
@@ -99,13 +106,9 @@ if(isset($_POST['submit'])){
 
                                 <div class="card-body">
                                     <div class="basic-form">
-                                        <form method="post" action="">
+                                        <form method="post" action="" onsubmit="return checkDate()">
                                             <div class="form-group">
                                                  <div class="form-group">
-
-                                                    <div class="row">
-                                                        <label class="col-sm-3 control-label form-size">Type of Room</label>
-                                                    </div>
                                                     <div class="row">
                                                         <label class="col-sm-3 control-label form-size">Walk-In/Reserve</label>
                                                         <div class="col-sm-9">
@@ -133,9 +136,9 @@ if(isset($_POST['submit'])){
                                                 <br>
                                                 <input type="text" class="form-control input-default " placeholder="Address" name="address" required>
                                                 <br>
-                                                <input type="text" class="form-control input-default " placeholder="Contact No." name="cp" required>
+                                                <input type="number" class="form-control input-default " placeholder="Contact No." name="cp" required>
                                                 <br>
-                                                <input type="text" class="form-control input-default " placeholder="Guest Count" name="guest_count" required>
+                                                <input type="number" class="form-control input-default " placeholder="Guest Count" name="guest_count" required>
                                                 <br>
                                                 <label>Check In</label>
                                                 <input type="date" class="form-control input-default " name="c_in_date" required>
@@ -158,6 +161,33 @@ if(isset($_POST['submit'])){
             </div>
         </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.6/dist/sweetalert2.all.min.js"></script>
+    <script>
+    function checkDate() {
+        // Get the user input
+        var checkInDate = document.getElementById('c_in_date').value;
+
+        // If validation fails, show an alert and prevent the form submission
+        if (!isDateAfterToday(checkInDate)) {
+            Swal.fire({
+                title: 'Failed!',
+                text: 'Please select a date after today!',
+                icon: 'warning'
+            });
+            return false;
+        }
+
+        // If validation passes, log a message and allow the form submission
+        console.log('Validation passed. Form will be submitted.');
+        return true;
+    }
+
+    // Function to check if the date is after today
+    function isDateAfterToday(date) {
+        var today = new Date().toISOString().split('T')[0]; // Get today's date in "yyyy-mm-dd" format
+        return date > today;
+    }
+</script>
 <?php
 require_once "includes/footer.php";
 ?>

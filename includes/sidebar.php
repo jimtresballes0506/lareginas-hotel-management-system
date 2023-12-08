@@ -68,8 +68,7 @@
                             <li><a href="viewitems.php">View Extra Items</a></li>
                         </ul>
                     </li>
-                    <li><a href="#"><i class="ti-time"></i> History</a></li>
-                    <li><a href="#"><i class="ti-comment-alt"></i> Terms and Policy</a></li>
+                    <li><a href="viewhistory.php"><i class="ti-time"></i> History</a></li>
                 </ul>
             </div>
         </div>
@@ -91,7 +90,6 @@
                         <div class="dropdown dib">
                                 <div class="header-icon" data-toggle="dropdown">
                                     <span class="user-avatar">Admin
-                                        <i class="ti-angle-down f-s-10"></i>
                                     </span>
                                 </div>
 

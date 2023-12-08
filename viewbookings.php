@@ -8,7 +8,7 @@ require_once "includes/sidebar.php";
 require_once "db/config.php";
 require_once 'config/crud.php';
 
-$condition = 'status NOT IN ("Pending", "Unavailable")';
+$condition = 'status NOT IN ("Pending", "Unavailable", "Checked Out")';
 $bookings = $crud->getAllRecords('tbl_booking', $condition);
 ?>
 
@@ -72,7 +72,7 @@ $bookings = $crud->getAllRecords('tbl_booking', $condition);
                                             <tbody id="searchResults">
                                             <?php
 
-                                            $sql = "SELECT * FROM tbl_booking WHERE status NOT IN ('Pending', 'Unavailable')";
+                                            $sql = "SELECT * FROM tbl_booking WHERE status NOT IN ('Pending', 'Unavailable', 'Checked Out')";
                                             $records = $crud->read($sql);
 
                                             if ($records !== false) {
@@ -96,6 +96,7 @@ $bookings = $crud->getAllRecords('tbl_booking', $condition);
                                                     <td>
                                                     <button type="button" class="btn btn-primary m-b-10 m-l-5">Modify</button>
                                                     <button type="button" class="btn btn-danger m-b-10 m-l-5">Delete</button>
+                                                    </td>
                                                 </tr>
                                             <?php 
                                                 }

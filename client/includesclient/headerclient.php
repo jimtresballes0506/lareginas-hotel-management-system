@@ -14,7 +14,7 @@ if (!isset($_SESSION["user_id"]) || empty($_SESSION["user_id"])) {
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>La Regina Place - Dashboard</title>
+    <title>La Regina Place</title>
     <!-- ================= Favicon ================== -->
     <!-- Standard -->
     <link rel="shortcut icon" href="assets/images/weblogo.jpg">

@@ -49,6 +49,7 @@ $rooms = $crud->getAllRecords('tbl_room', $condition);
                                                 <tr>
                                                     <th>Type of Room</th>
                                                     <th>Room No.</th>
+                                                    <th>Price</th>
                                                     <th>Status</th>
                                                 </tr>
                                             </thead>
@@ -57,6 +58,7 @@ $rooms = $crud->getAllRecords('tbl_room', $condition);
                                                     <tr>
                                                         <td><?php echo $room['room_category']; ?></td>
                                                         <td><?php echo $room['room_num']; ?></td>
+                                                        <td><?php echo $room['room_price']; ?></td>
                                                         <td><?php echo $room['status']; ?></td>
                                                     </tr>
                                             <?php } ?>

@@ -6,8 +6,8 @@ require_once "db/db.php";
 require_once "includes/header.php";
 require_once "includes/sidebar.php";
 require_once "db/config.php";
-
-$bookings = $crud->getAllRecords('tbl_booking');
+$condition = "status = 'Confirmed'";
+$bookings = $crud->getAllRecords('tbl_booking', $condition);
 ?>
     <div class="content-wrap">
         <div class="main">
@@ -56,14 +56,19 @@ $bookings = $crud->getAllRecords('tbl_booking');
                                                 </tr>
                                             </thead>
                                             <tbody>    
-                                            <?php foreach ($bookings as $booking) { ?>
+                                            <?php foreach ($bookings as $booking) { 
+                                                $booking_id = $booking['booking_id'];
+                                                ?>
                                                     <tr>
                                                         <td><?php echo $booking['booking_id']; ?></td>
                                                         <td><?php echo $booking['name']; ?></td>
                                                         <td><?php echo $booking['address']; ?></td>
                                                         <td><?php echo $booking['cp']; ?></td>
-                                                        <td><button onclick = "location.href = 'addons.php' " type="button"class="btn btn-primary btn-sm m-b-10 m-l-5"><i class="ti-plus"></i>Add-ons</button></td>                                                 
-                                                    <td><button onclick = "location.href = 'statementofaccount.php' " type="button"class="btn btn-danger btn-sm m-b-10 m-l-5"><i class="ti-shopping-cart"></i> Check-out</button></td>
+                                                        <td>
+                                                            <a href="statementofaccount.php?id=<?php echo $booking_id;?>">
+                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5"><i class="ti-shopping-cart"></i>Check-out</button>
+                                                            </a>
+                                                        </td>
                                                     </tr>
                                             <?php } ?>
                                             </tbody>
@@ -76,14 +81,6 @@ $bookings = $crud->getAllRecords('tbl_booking');
                         <!-- /# column -->
                     </div>
                     <!-- /# row -->
-
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="footer">
-                                <p>2023 © Admin Board. - <a href="#">jnj2023@gmail..com</a></p>
-                            </div>
-                        </div>
-                    </div>
                 </section>
             </div>
         </div>

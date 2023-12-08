@@ -9,7 +9,7 @@ require_once "db/config.php";
 
 // Get all records from the 'products' table
 $condition = 'status = "Available"';
-$amenities = $crud->getAllRecords('tbl_amenities', $condition);
+$amenities = $crud->getAllRecords('tbl_amenities');
 
 if (isset($_POST['saveBtn'])) {
 
@@ -19,11 +19,13 @@ if (isset($_POST['saveBtn'])) {
 
     $amenities_name         = $_POST['amenities_name'];
     $amenities_price        = $_POST['amenities_price'];
+    $amenities_status        = $_POST['amenities_status'];
 
     
     $dataToUpdate = array(
         'amenities_name'      => $amenities_name,
         'amenities_price'     => $amenities_price,
+        'status'              => $amenities_status,
     );
     
     $cond = "amenities_id = '{$id}'";
@@ -88,6 +90,7 @@ if(isset($_GET['id'])){
                                                 <tr>
                                                     <th>Amenities</th>
                                                     <th>Price</th>
+                                                    <th>Status</th>
                                                     <th>Actions</th>
                                                 </tr>
                                             </thead>
@@ -96,6 +99,7 @@ if(isset($_GET['id'])){
                                                     <tr>
                                                         <td><?php echo $activity['amenities_name']; ?></td>
                                                         <td><?php echo $activity['amenities_price']; ?></td>
+                                                        <td><?php echo $activity['status']; ?></td>
                                                         <td>
                                                         <button type="button" class="btn-editAmenities btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $activity['amenities_id'];?>">Edit</button>
                                                             <a href="viewamenities.php?id=<?php echo $activity['amenities_id'];?>&action=remove" data-delete-url="viewamenities.php?id=<?php echo $activity['amenities_id'];?>&action=remove" onclick="confirmDelete(event)">

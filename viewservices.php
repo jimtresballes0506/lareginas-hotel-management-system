@@ -9,7 +9,7 @@ require_once "db/config.php";
 
 // Get all records from the 'products' table
 $condition = 'status = "Available"';
-$services = $crud->getAllRecords('tbl_services' , $condition);
+$services = $crud->getAllRecords('tbl_services');
 
 if (isset($_POST['saveBtn'])) {
 
@@ -19,11 +19,13 @@ if (isset($_POST['saveBtn'])) {
 
     $services_name         = $_POST['services_name'];
     $services_price        = $_POST['services_price'];
+    $services_status       = $_POST['services_status'];
 
     
     $dataToUpdate = array(
         'services_name'      => $services_name,
         'services_price'     => $services_price,
+        'status'             => $services_status,
     );
     
     $cond = "services_id = '{$id}'";
@@ -88,6 +90,7 @@ if(isset($_GET['id'])){
                                                 <tr>
                                                     <th>Services</th>
                                                     <th>Price</th>
+                                                    <th>Status</th>
                                                     <th>Actions</th>
                                                 </tr>
                                             </thead>
@@ -96,6 +99,7 @@ if(isset($_GET['id'])){
                                                     <tr>
                                                         <td><?php echo $service['services_name']; ?></td>
                                                         <td><?php echo $service['services_price']; ?></td>
+                                                        <td><?php echo $service['status']; ?></td>
                                                         <td>
                                                         <button type="button" class="btn-editServices btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $service['services_id'];?>">Edit</button>
                                                             <a href="viewservices.php?id=<?php echo $service['services_id'];?>&action=remove" data-delete-url="viewservices.php?id=<?php echo $service['services_id'];?>&action=remove" onclick="confirmDelete(event)">

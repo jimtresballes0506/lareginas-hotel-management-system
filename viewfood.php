@@ -8,7 +8,7 @@ require_once "includes/sidebar.php";
 require_once "db/config.php";
 
 $condition = 'status = "Available"';
-$foods = $crud->getAllRecords('tbl_foods' , $condition);
+$foods = $crud->getAllRecords('tbl_foods');
 
 if (isset($_POST['saveBtn'])) {
 
@@ -18,11 +18,13 @@ if (isset($_POST['saveBtn'])) {
 
     $food_name       = $_POST['food_name'];
     $food_price      = $_POST['food_price'];
+    $food_status     = $_POST['food_status'];
 
     
     $dataToUpdate = array(
         'food_name'     => $food_name,
         'food_price'    => $food_price,
+        'status'        => $food_status,
     );
     
     $cond = "food_id = '{$id}'";
@@ -87,6 +89,7 @@ if(isset($_GET['id'])){
                                                 <tr>
                                                     <th>Name of Food</th>
                                                     <th>Price</th>
+                                                     <th>Status</th>
                                                     <th>Actions</th>
                                                 </tr>
                                             </thead>
@@ -99,6 +102,7 @@ if(isset($_GET['id'])){
                                                     <tr>
                                                         <td><?php echo $food['food_name']; ?></td>
                                                         <td><?php echo $food['food_price']; ?></td>
+                                                        <td><?php echo $food['status'];?></td>
                                                         <td>
                                                         <button type="button" class="btn-editBook btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $food_id; ?>">Edit</button>
                                                             <a href="viewfood.php?id=<?php echo $food_id;?>&action=remove" data-delete-url="viewfood.php?id=<?php echo $food_id;?>&action=remove" onclick="confirmDelete(event)">

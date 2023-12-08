@@ -1,5 +1,9 @@
-<body>
+<?php 
 
+$name = $_SESSION["fullname"];
+
+?>
+<body>
     <div class="sidebar sidebar-hide-to-small sidebar-shrink sidebar-gestures">
         <div class="nano">
             <div class="nano-content">
@@ -24,6 +28,8 @@
 
                     <li><a href="viewitemsclient.php"><i class="ti-mobile"></i>View Extra Items</a></li>
 
+                    <li><a href="help.php"><i class="ti-help"></i>Help</a></li>
+
                 </ul>
             </div>
         </div>
@@ -45,8 +51,7 @@
                         
                     <div class="dropdown dib">
                             <div class="header-icon" data-toggle="dropdown">
-                                <span class="user-avatar">User
-                                    <i class="ti-angle-down f-s-10"></i>
+                                <span class="user-avatar"><?php echo $name?>
                                 </span>
                             </div>
 

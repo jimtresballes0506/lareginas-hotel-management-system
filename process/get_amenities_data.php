@@ -10,12 +10,20 @@ if(isset($_GET['id'])) {
     $return = '<form id="editForm" action="" method="post">
                     <div class="form-group">
                         <input type="hidden" name="amenities_id" id="amenities_id" value="' . $amenities_info['amenities_id'] . '">
-                        <label for="food_name">Amenities Name:</label>
+                        <label for="amenities_name">Amenities Name:</label>
                         <input type="text" class="form-control input-default" name="amenities_name" value="' . $amenities_info['amenities_name'] . '" required>
                         <br>
-                        <label for="food_price">Amenities Price:</label>
+                        <label for="amenities_price">Amenities Price:</label>
                         <input type="text" class="form-control input-default" name="amenities_price" value="' . $amenities_info['amenities_price'] . '" required>
                         <br>
+                          <label for="amenities_status">Amenities Status:</label>
+                        <div class="col-sm-12">
+                            <select class="form-control" name="amenities_status">
+                                <option selected hidden>'. $amenities_info['status'] .'</option>
+                                <option>Available</option>
+                                <option>Unavailable</option>
+                            </select>
+                        </div>
                         <button type="submit" name="saveBtn" class="btn btn-success btn-sm m-b-10 m-l-5">Save Changes</button>
                     </div>
                 </form>';

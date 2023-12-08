@@ -10,11 +10,13 @@ require_once "db/config.php";
 if(isset($_POST['submit'])){
 
     $room_category  = $_POST['room_category'];
-    $room_num       = $_POST['room_num'];  
+    $room_num       = $_POST['room_num'];
+    $room_price      = $_POST['room_price'];
 
     $data = array(
         'room_category'  => $room_category,
         'room_num'       => $room_num,
+        'room_price'       => $room_price,
         'status'         => "Available", 
     );
     $tableName = 'tbl_room';
@@ -68,16 +70,14 @@ if(isset($_POST['submit'])){
                                                         <div class="col-sm-9">
                                                             <select class="form-control" name="room_category">
                                                                 <option>Standard</option>
-                                                                <option>Silver</option>
-                                                                <option>Gold</option>
                                                                 <option>VIP</option>
-                                                                <option>Suite</option>
-                                                                <option>Deluxe</option>
                                                             </select>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <input type="text" class="form-control input-default " placeholder="Room No." name="room_num">
+                                                <br>
+                                                <input type="text" class="form-control input-default " placeholder="Room Price" name="room_price">
                                                 <br>
                                                 <input type="submit" name="submit" class="btn btn-success btn-sm m-b-10 m-l-5" value="Confirm">
                                         </form>

@@ -1,6 +1,8 @@
 <?php
 session_start();
 
+error_reporting(E_ERROR | E_PARSE);
+
 require_once "process/admin.php";
 require_once "db/db.php";
 require_once "includes/header.php";
@@ -35,24 +37,71 @@ if ($successParam === 'true') {
 
         // Recipients
         $mail->setFrom('hotel-email@example.com', 'La Reginas Place');
-        $mail->addAddress('guest@example.com', 'Jim');
 
         // Content
         $mail->isHTML(false);
 
         $id = isset($_GET['id']) ? $_GET['id'] : null;
 
-        $record = $crud->getOneRecord('tbl_booking', 'booking_id', $id);
+        $sql = "SELECT b.*, f.food_price, r.room_price, r.room_category, amenities_price, i.price
+                                        FROM tbl_booking b
+                                        LEFT JOIN tbl_foods f ON b.foods = f.food_name
+                                        LEFT JOIN tbl_room r ON b.room_id = r.room_id
+                                        LEFT JOIN tbl_amenities a ON b.amenities = a.amenities_name
+                                        LEFT JOIN tbl_items i ON b.items = i.name
+                                        WHERE b.booking_id = $id";
+
+                                        $records = $crud->read($sql);
+
+                                        if ($records !== false) {
+                                        foreach($records as $record) {
+
+                                            $booking_id = $record['booking_id'];
+                                            $amenities_price = $record['amenities_price'];
+                                            $food_price = $record['food_price'];
+                                            $item_price = $record['price'];
+                                            $room_price = $record['room_price'];
 
         $client_name = $record['name'];
         $client_c_in_date = $record['c_in_date'];
         $client_c_out_date = $record['c_out_date'];
+        $client_email = $record['email'];
+        $guest_count = $record['guest_count'];
+        $amenities = $record['amenities'];
+        $foods = $record['foods'];
+        $items = $record['items'];
+        $amenities_price = $record['amenities_price'];
+        $food_price = $record['food_price'];
+        $item_price = $record['price'];
+        $room_price = $record['room_price'];
+
+        $totalPrices = $amenities_price+$food_price+$item_price+$room_price;
+
+        $minusVat = $totalPrice * 0.12;
+
+        $totalPrice = $totalPrices + $minusVat;
+
+        $mail->addAddress($client_email, $client_name);
 
         $mail->Subject = 'Hello: ' . $client_name . ' this is from La Reginas Place';
-        $mail->Body = "Your booking details:\nName: $client_name\nCheck-in Date: $client_c_in_date\nCheck-out Date: $client_c_out_date";
+        $mail->Body =
+        
+        "Your booking has been confirmed!\n
+        Your booking details:\n
+        Name: $client_name\n
+        Check-in Date: $client_c_in_date\n
+        Check-out Date: $client_c_out_date\n
+        Guest Count: $guest_count\n
+        Room Price: $room_price - $room_price\n
+        Amenities: $amenities - $amenities_price\n
+        Foods: $foods - $food_price\n
+        Items: $items - $item_price\n
+        Total Price (12% VAT tax included): $totalPrice";
 
         // Send the email
         $mail->send();
+            }
+        }
 
     } catch (Exception $e) {
         echo "Error sending email: {$mail->ErrorInfo}";
@@ -125,9 +174,6 @@ if(isset($_GET['id'])){
                 <section id="main-content">
                     <div class="row">
                         <div class="col-lg-12">
-                        <div class ="row" style="margin-bottom:10px; margin-left:130vh;">
-                            <input type="text" class="txtbox form-control" autocomplete="off" id="searchInput" style="width:288px;height:40px;font-size:11pt;" placeholder="Search Booking Records" autofocus>
-                        </div>
                             <div class="card">
                                 <div class="card-title">
                                     <h4>Booking Information</h4>
@@ -216,28 +262,6 @@ if(isset($_GET['id'])){
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.8/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script>
-    
-    $(document).ready(function() {
-            $("#searchInput").keyup(function() {
-                var query = $(this).val();
-
-                if (query !== "") {
-                    $.ajax({
-                        url: "search_booking.php",
-                        method: "GET",
-                        data: { query: query},
-                        success: function(data) {
-                            console.log(data);
-                            $("#searchResults").html(data);
-                        }
-                    });
-                }else {
-                  location.reload();
-                }
-            });
-        });
-
-        function confirmDelete(event) {
 
 event.preventDefault(); // Prevent the default behavior of the anchor link
 
@@ -280,7 +304,6 @@ Swal.fire({
         }
     }
 });
-}
 
 const urlParams = new URLSearchParams(window.location.search);
     const successParam = urlParams.get('success');

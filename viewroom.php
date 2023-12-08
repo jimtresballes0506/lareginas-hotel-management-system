@@ -8,7 +8,7 @@ require_once "includes/sidebar.php";
 require_once "db/config.php";
 
 $condition = 'status <> "Unavailable"';
-$rooms = $crud->getAllRecords('tbl_room', $condition);
+$rooms = $crud->getAllRecords('tbl_room');
 
 if (isset($_POST['saveBtn'])) {
 
@@ -18,12 +18,14 @@ if (isset($_POST['saveBtn'])) {
 
     $room_num           = $_POST['room_num'];
     $room_category      = $_POST['room_category'];
-    $room_status      = $_POST['room_status'];
+    $room_price         = $_POST['room_price']; 
+    $room_status        = $_POST['room_status'];
 
     
     $dataToUpdate = array(
         'room_num'          => $room_num,
         'room_category'     => $room_category,
+        'room_price '       => $room_price,
         'status'            => $room_status,
     );
     
@@ -43,7 +45,6 @@ if(isset($_GET['id'])){
         
         echo '<meta http-equiv="refresh" content="2;url=viewroom.php">';
     }
-
 
 }
 
@@ -90,7 +91,7 @@ if(isset($_GET['id'])){
                 <!-- Main section below! -->
                 <section id="main-content">
                     <div class="row">
-                        <div class="col-lg-6">
+                        <div class="col-lg-8">
                             <div class="card">
                                 <div class="card-title">
                                     <h4>Room Details</h4>
@@ -103,6 +104,7 @@ if(isset($_GET['id'])){
                                                 <tr>
                                                     <th>Type of Room</th>
                                                     <th>Room No.</th>
+                                                    <th>Room Price</th>
                                                     <th>Status</th>
                                                     <th>Actions</th>
                                                 </tr>
@@ -112,6 +114,7 @@ if(isset($_GET['id'])){
                                                     <tr>
                                                         <td><?php echo $room['room_category']; ?></td>
                                                         <td><?php echo $room['room_num']; ?></td>
+                                                        <td><?php echo $room['room_price']; ?></td>
                                                         <td><?php echo $room['status']; ?></td>
                                                         <td>
                                                         <button type="button" class="btn-editRoom btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $room['room_id'];?>">Edit</button>
@@ -148,6 +151,7 @@ if(isset($_GET['id'])){
                             </div>
                         </div>
                         <div class="col-lg-6">
+                            <style>.lglogo{margin-left: 50%;}</style>
                             <img class="lglogo" src="assets/images/lglogo.png" alt=""/>
                         </div>
                     </div>

@@ -205,7 +205,6 @@ if(isset($_POST['login'])){
 <footer>
   <hr>
   <p>&copy; <span id="currentYear"></span>  La' Reginas Place Management System. All rights reserved.</p>
-  <p>Developed by: J&J</p>
 </footer>
 
 </body>

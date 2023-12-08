@@ -51,38 +51,29 @@ if(isset($_POST['submit'])){
         $tableName = 'tbl_booking';
         $crud->createRecord($tableName, $data);
 
-    if($category == "Online Reserve"){
-
-        $table = 'tbl_room';
-        $cond = 'room_id = '.$room_id; 
-        $data2 = [
-            'status' => 'Reserved'
-        ];
-
-        $crud->updateData($table, $cond, $data2);
-
-    } else if($category == "Online Book"){
-
-        $table = 'tbl_room';
-        $cond = 'room_id = '.$room_id; 
-        $data2 = [
-            'status' => 'Occupied'
-        ];
-
-        $crud->updateData($table, $cond, $data2);
-
-    }
     echo "<meta http-equiv='refresh' content='0;url=addonsclient.php'>";
-    } else {
-        // Display an error message or take appropriate action
-        echo '<div class="alert alert-danger text-center" role="alert">Please select a check-in date after today.</div>';
     }
-
-    
 }
 
 ?>
+<style>
+    .modal {
+        overflow-y: auto; /* Enable vertical scrolling */
+    }
 
+    .modal-dialog {
+        max-height: 80vh; /* Set maximum height for the modal dialog */
+    }
+
+    .modal-content {
+        max-height: calc(80vh - 120px); /* Set maximum height for the modal content */
+        overflow-y: auto; /* Enable vertical scrolling for content */
+    }
+
+    .modal-body {
+        padding: 15px;
+    }
+</style>
     <div class="content-wrap">
         <div class="main">
             <div class="container-fluid">
@@ -119,13 +110,9 @@ if(isset($_POST['submit'])){
 
                                 <div class="card-body">
                                     <div class="basic-form">
-                                        <form method="post" action="">
+                                        <form method="post" action="" onsubmit="return checkDate()">
                                             <div class="form-group">
                                                  <div class="form-group">
-
-                                                    <div class="row">
-                                                        <label class="col-sm-3 control-label form-size">Type of Room</label>
-                                                    </div>
                                                     <div class="row">
                                                         <label class="col-sm-3 control-label form-size">Online Booking</label>
                                                         <div class="col-sm-9">
@@ -160,16 +147,59 @@ if(isset($_POST['submit'])){
                                                 <input type="number" class="form-control input-default " placeholder="Guest Count" name="guest_count" required>
                                                 <br>
                                                 <label>Check In</label>
-                                                <input type="date" class="form-control input-default " name="c_in_date" required>
+                                                <input type="date" class="form-control input-default" id ="c_in_date" name="c_in_date" required>
                                                 <br>
                                                 <label>Check Out</label>
-                                                <input type="date" class="form-control input-default " name="c_out_date" required>
-                                                <br>
-                                                <input type="submit" name="submit" class="btn btn-success btn-sm m-b-10 m-l-5" value="Confirm">
-                                           </div>
-                                        </form>
+                                                <input type="date" class="form-control input-default" id = "c_out_date" name="c_out_date" required>
+                                            </div>
+                                                <!-- Modal -->
+                                                <div id="myModal" class="modal">
+                                                <div class="modal-dialog">
+                                                    <!-- Modal content -->
+                                                    <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title">La Reginas Place Terms and Policies</h4>
+                                                    <span class="close" onclick="closeModal()">&times;</span>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <p><strong>Reservation and Booking:</strong></p>
+                                                    <p>Reservation Confirmation:</p>
+                                                    <p>All reservations are subject to availability and confirmation by La Reginas Place. A valid credit card is required to secure a reservation.</p>
+                                                    <!-- Include the rest of the terms and policies here -->
+
+                                                    <p><strong>Privacy and Security:</strong></p>
+                                                    <p><strong>Privacy Policy:</strong></p>
+                                                    <p>Guest information is kept confidential and will not be shared with third parties.</p>
+                                                    <p><strong>Security:</strong></p>
+                                                    <p>The resort is equipped with security measures for the safety of guests. Guests are advised to use in-room safes for valuables.</p>
+
+                                                    <p><strong>Miscellaneous:</strong></p>
+                                                    <p>Cancelation of bookings within 24hours, 70% of the payment will be refunded.</p>
+                                                    <p>Cancelation of bookings within 48hours, 50% of the payment will be refunded.</p>
+                                                    <p></p>
+                                                    <p><strong>Feedback:</strong></p>
+                                                    <p>La Reginas Place welcomes guest feedback to enhance the overall experience. Please share your thoughts with our staff.</p>
+                                                    <p><strong>Changes to Terms and Policies:</strong></p>
+                                                    <p>La Reginas Place reserves the right to amend these terms and policies at any time. By making a reservation at La Reginas Place, you agree to abide by these terms and policies.</p>
+
+                                                    <p>Thank you for choosing La Reginas Place. We wish you a delightful and memorable stay!</p>
+                                                    <p><strong>La Reginas Place</strong></p>
+                                                    <p>Hinugtan, Buruanga, Aklan</p>
+                                                    <p>Contact Information: +63 900 000 0000</p>
+                                                    <p>Email: lareginasplace@yahoo.com</p>
+                                                    <p>Website: <a href="https://www.facebook.com/La-Reginas-Place" target="_blank">Facebook La Regina’s Place</a></p>
+                                                    <p>GCASH Account Number: +63 900 000 0000</p>
+                                                    <input type="submit" name="submit" class="btn btn-success btn-sm m-b-10 m-l-5" value="Accept">
+                                                    <button onclick="closeModal()" class="btn btn-danger btn-sm m-b-10 m-l-5">Decline</button>
+                                            </form>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
+                                        <button onclick="showModal()" class="btn btn-success btn-sm m-b-10 m-l-5">Confirm</button>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
                          <div class="col-lg-6">
@@ -180,6 +210,55 @@ if(isset($_POST['submit'])){
             </div>
         </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.6/dist/sweetalert2.all.min.js"></script>
+    <script>
+
+    function showModal() {
+        $('#myModal').modal('show');
+    }
+
+    function closeModal() {
+        $('#myModal').modal('hide');
+    }
+
+    function checkDate() {
+        var checkInDate = document.getElementById('c_in_date').value;
+        var checkOutDate = document.getElementById('c_out_date').value;
+
+        if (!isDateAfterToday(checkInDate)) {
+            Swal.fire({
+                title: 'Failed!',
+                text: 'Check-in date must be after today!',
+                icon: 'warning'
+            });
+            return false;
+        }
+
+        if (!isCheckoutDayValid(checkInDate, checkOutDate)) {
+            Swal.fire({
+                title: 'Failed!',
+                text: 'Check-out date must be at least one day after check-in date!',
+                icon: 'warning'
+            });
+            return false;
+        }
+
+        return true;
+    }
+
+        function isDateAfterToday(date) {
+            var today = new Date().toISOString().split('T')[0];
+            return date > today;
+        }
+        
+        function isCheckoutDayValid(checkInDate, checkOutDate) {
+            var oneDay = 24 * 60 * 60 * 1000;
+            var checkInDateTime = new Date(checkInDate).getTime();
+            var checkOutDateTime = new Date(checkOutDate).getTime();
+
+            return (checkOutDateTime - checkInDateTime) >= oneDay;
+        }
+</script>
 <?php
 require_once "includesclient/footerclient.php";
 ?>
