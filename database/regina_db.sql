@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 06, 2023 at 01:59 AM
+-- Generation Time: Dec 08, 2023 at 12:28 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.0.28
 
@@ -40,8 +40,7 @@ CREATE TABLE `tbl_amenities` (
 
 INSERT INTO `tbl_amenities` (`amenities_id`, `amenities_name`, `amenities_price`, `status`) VALUES
 (1, 'Swimming', 99, 'Available'),
-(2, 'Swimming', 70, 'Available'),
-(3, 'Hiking', 10001, 'Available');
+(3, 'Hiking', 10001, 'Unavailable');
 
 -- --------------------------------------------------------
 
@@ -56,7 +55,9 @@ CREATE TABLE `tbl_booking` (
   `cp` varchar(100) NOT NULL,
   `guest_count` int(11) NOT NULL,
   `c_in_date` date NOT NULL,
+  `c_in_time` time NOT NULL,
   `c_out_date` date NOT NULL,
+  `c_out_time` time NOT NULL,
   `room_id` bigint(100) NOT NULL,
   `amenities` varchar(100) NOT NULL,
   `foods` varchar(100) NOT NULL,
@@ -84,14 +85,7 @@ CREATE TABLE `tbl_foods` (
 --
 
 INSERT INTO `tbl_foods` (`food_id`, `food_name`, `food_price`, `status`) VALUES
-(1, 'Adobo', 150, 'Unavailable'),
-(2, 'Adadsa', 21212, 'Unavailable'),
-(3, '', 0, 'Unavailable'),
-(4, 'cdawc', 200, 'Unavailable'),
-(5, 'hatdog', 100, 'Available'),
-(6, 'hatdog', 100, 'Unavailable'),
-(7, '', 0, 'Unavailable'),
-(8, 'hatdog', 1000, 'Available'),
+(1, 'Adobo', 150, 'Available'),
 (9, 'Isda', 160, 'Available');
 
 -- --------------------------------------------------------
@@ -114,8 +108,7 @@ CREATE TABLE `tbl_items` (
 INSERT INTO `tbl_items` (`item_id`, `name`, `price`, `status`) VALUES
 (1, 'Pillow', 100, 'Unavailable'),
 (2, 'Tv', 500, 'Unavailable'),
-(3, 'Pillows', 2000, 'Available'),
-(4, '', 0, 'Unavailable');
+(3, 'Pillows', 2000, 'Available');
 
 -- --------------------------------------------------------
 
@@ -136,7 +129,7 @@ CREATE TABLE `tbl_room` (
 --
 
 INSERT INTO `tbl_room` (`room_id`, `room_category`, `room_num`, `room_price`, `status`) VALUES
-(1, 'Gold', '501', 0, 'Unavailable'),
+(1, 'Standard', '501', 100, 'Available'),
 (2, 'Standard', '508', 0, 'Available'),
 (3, 'Deluxe', '555', 0, 'Available'),
 (4, 'Gold', '305', 0, 'Occupied'),
