@@ -34,6 +34,20 @@ if (isset($_POST['saveBtn'])) {
     echo '<script type="text/javascript">window.location.href = "viewitems.php?success=true";</script>';
 }
 
+if (isset($_POST['unarchive'])) {
+
+    $id = $_POST['item_id'];
+
+    $tableName = 'tbl_items';
+    
+    $dataToUpdate = array('status' => 'Available');
+    $cond = "item_id = '{$id}'";
+    $crud->update($tableName, $cond, $dataToUpdate);
+
+    echo '<script type="text/javascript">window.location.href = "viewitems.php?success=true";</script>';
+    exit();
+}
+
 if(isset($_GET['id'])){
 
     $action = $_GET['action'];
@@ -91,7 +105,7 @@ if(isset($_GET['id'])){
                                                     <th>Item</th>
                                                     <th>Price</th>
                                                     <th>Status</th>
-                                                    <th>Actions</th>
+                                                    <th class="text-center">Actions</th>
                                                 </tr>
                                             </thead>
                                             <tbody>    
@@ -100,11 +114,16 @@ if(isset($_GET['id'])){
                                                         <td><?php echo $item['name']; ?></td>
                                                         <td><?php echo $item['price']; ?></td>
                                                         <td><?php echo $item['status']; ?></td>
-                                                        <td>
-                                                        <button type="button" class="btn-editItem btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $item['item_id'];?>">Edit</button>
+                                                        <style>.actions{display: flex;}</style>
+                                                        <td class="actions">
+                                                        <button type="button" class="btn-editItem btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $item['item_id'];?>">Change</button>
                                                             <a href="viewitems.php?id=<?php echo $item['item_id'];?>&action=remove" data-delete-url="viewitems.php?id=<?php echo $item['item_id'];?>&action=remove" onclick="confirmDelete(event)">
-                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5">Delete</button>
+                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5">Archive</button>
                                                             </a>
+                                                        <form action="viewitems.php" method="post">
+                                                        <input type="hidden" name="item_id" value="<?php echo $item['item_id']; ?>">
+                                                        <input type="submit" name="unarchive" class="btn btn-success m-b-10 m-l-5" value="Unarchive">
+                                                        </form>
                                                         </td>
                                                     </tr>
                                             <?php } ?>
@@ -207,7 +226,7 @@ if(isset($_GET['id'])){
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, delete it!',
+            confirmButtonText: 'Yes, archive it!',
             reverseButtons: true
         }).then((result) => {
            // If the user clicks "Yes, delete it!", proceed with the deletion
@@ -218,7 +237,7 @@ if(isset($_GET['id'])){
                 if (deletionSuccessful) {
                     Swal.fire({
                         title: 'Deleted!',
-                        text: 'Your item has been deleted.',
+                        text: 'Your item has been archived.',
                         icon: 'success'
                     });
 

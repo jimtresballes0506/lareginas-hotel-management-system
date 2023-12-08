@@ -74,7 +74,7 @@ if (isset($_POST['submit'])) {
                                                 <h4 class="card-title">Amenities</h4>
 
                                                 <select name="amenities" class="form-control" required>
-                                                    <option selected="selected">Please Choose an Activity</option>
+                                                    <option disabled selected="selected" value = "None">Please Choose an Activity</option>
                                                     <?php foreach ($amenities as $amenity) { ?>
                                                             <tr>
                                                                 <option value="<?php echo $amenity['amenities_name']; ?>"><?php echo $amenity['amenities_name']. " - ₱" .$amenity['amenities_price']; ?></td>
@@ -87,7 +87,7 @@ if (isset($_POST['submit'])) {
                                                 <h4 class="card-title">Foods</h4>
 
                                                 <select name="foods" class="form-control" required>
-                                                    <option selected="selected">Please Choose a Food</option>
+                                                    <option disabled selected="selected" value = "None">Please Choose a Food</option>
                                                     <?php foreach ($foods as $food) { ?>
                                                             <tr>
                                                                 <option value="<?php echo $food['food_name']; ?>"><?php echo $food['food_name']. " - ₱" .$food['food_price']; ?></td>
@@ -100,7 +100,7 @@ if (isset($_POST['submit'])) {
                                                 <h4 class="card-title">Extra Item</h4>
 
                                                 <select name="items" class="form-control" name="item_id" required>
-                                                    <option selected="selected">Please Choose an Item</option>
+                                                    <option disabled selected="selected" value = "None">Please Choose an Item</option>
                                                     <?php foreach ($items as $item) { ?>
                                                             <tr>
                                                                 <option value="<?php echo $item['name']; ?>"><?php echo $item['name']. " - ₱" .$item['price']; ?></td>

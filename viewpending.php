@@ -64,6 +64,7 @@ if ($successParam === 'true') {
 
         $client_name = $record['name'];
         $client_c_in_date = $record['c_in_date'];
+        $client_time_in = $record['c_in_time'];
         $client_c_out_date = $record['c_out_date'];
         $client_email = $record['email'];
         $guest_count = $record['guest_count'];
@@ -86,17 +87,21 @@ if ($successParam === 'true') {
         $mail->Subject = 'Hello: ' . $client_name . ' this is from La Reginas Place';
         $mail->Body =
         
-        "Your booking has been confirmed!\n
+        "
+        Your booking has been confirmed at La-Reginas Place Located at Hinugtan Buruanga Aklan!!\n
+        Contact number: 0968-726-9077\n
+        Your booking has been confirmed!\n
         Your booking details:\n
         Name: $client_name\n
         Check-in Date: $client_c_in_date\n
+        Time in: $client_c_in_date\n
         Check-out Date: $client_c_out_date\n
         Guest Count: $guest_count\n
-        Room Price: $room_price - $room_price\n
-        Amenities: $amenities - $amenities_price\n
-        Foods: $foods - $food_price\n
-        Items: $items - $item_price\n
-        Total Price (12% VAT tax included): $totalPrices";
+        Room Price: $room_price - ₱$room_price\n
+        Amenities: $amenities - ₱$amenities_price\n
+        Foods: $foods - ₱$food_price\n
+        Items: $items - ₱$item_price\n
+        Total Price (12% VAT tax included): ₱$totalPrices";
 
         // Send the email
         $mail->send();

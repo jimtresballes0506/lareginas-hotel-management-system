@@ -35,6 +35,20 @@ if (isset($_POST['saveBtn'])) {
     echo '<script type="text/javascript">window.location.href = "viewroom.php?success=true";</script>';
 }
 
+if (isset($_POST['unarchive'])) {
+
+    $id = $_POST['room_id'];
+
+    $tableName = 'tbl_room';
+    
+    $dataToUpdate = array('status' => 'Available');
+    $cond = "room_id = '{$id}'";
+    $crud->update($tableName, $cond, $dataToUpdate);
+
+    echo '<script type="text/javascript">window.location.href = "viewroom.php?success=true";</script>';
+    exit();
+}
+
 if(isset($_GET['id'])){
 
     $action = $_GET['action'];
@@ -106,7 +120,7 @@ if(isset($_GET['id'])){
                                                     <th>Room No.</th>
                                                     <th>Room Price</th>
                                                     <th>Status</th>
-                                                    <th>Actions</th>
+                                                    <th class="text-center">Actions</th>
                                                 </tr>
                                             </thead>
                                             <tbody>    
@@ -116,11 +130,16 @@ if(isset($_GET['id'])){
                                                         <td><?php echo $room['room_num']; ?></td>
                                                         <td><?php echo $room['room_price']; ?></td>
                                                         <td><?php echo $room['status']; ?></td>
-                                                        <td>
-                                                        <button type="button" class="btn-editRoom btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $room['room_id'];?>">Edit</button>
+                                                        <style>.actions{display: flex;}</style>
+                                                        <td class = "actions">
+                                                        <button type="button" class="btn-editRoom btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $room['room_id'];?>">Change</button>
                                                             <a href="viewroom.php?id=<?php echo $room['room_id'];?>&action=remove" data-delete-url="viewroom.php?id=<?php echo $room['room_id'];?>&action=remove" onclick="confirmDelete(event)">
-                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5">Delete</button>
+                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5">Archive</button>
                                                             </a>
+                                                        <form action="viewroom.php" method="post">
+                                                        <input type="hidden" name="room_id" value="<?php echo $room['room_id']; ?>">
+                                                        <input type="submit" name="unarchive" class="btn btn-success m-b-10 m-l-5" value="Unarchive">
+                                                        </form>
                                                         </td>
                                                     </tr>
                                             <?php } ?>
@@ -223,7 +242,7 @@ if(isset($_GET['id'])){
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, delete it!',
+            confirmButtonText: 'Yes, archive it!',
             reverseButtons: true
         }).then((result) => {
            // If the user clicks "Yes, delete it!", proceed with the deletion
@@ -234,7 +253,7 @@ if(isset($_GET['id'])){
                 if (deletionSuccessful) {
                     Swal.fire({
                         title: 'Deleted!',
-                        text: 'The room has been deleted.',
+                        text: 'The room has been archived.',
                         icon: 'success'
                     });
 

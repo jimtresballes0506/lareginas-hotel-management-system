@@ -34,6 +34,20 @@ if (isset($_POST['saveBtn'])) {
     echo '<script type="text/javascript">window.location.href = "viewservices.php?success=true";</script>';
 }
 
+if (isset($_POST['unarchive'])) {
+
+    $id = $_POST['services_id'];
+
+    $tableName = 'tbl_services';
+    
+    $dataToUpdate = array('status' => 'Available');
+    $cond = "services_id = '{$id}'";
+    $crud->update($tableName, $cond, $dataToUpdate);
+
+    echo '<script type="text/javascript">window.location.href = "viewservices.php?success=true";</script>';
+    exit();
+}
+
 if(isset($_GET['id'])){
 
     $action = $_GET['action'];
@@ -100,11 +114,16 @@ if(isset($_GET['id'])){
                                                         <td><?php echo $service['services_name']; ?></td>
                                                         <td><?php echo $service['services_price']; ?></td>
                                                         <td><?php echo $service['status']; ?></td>
-                                                        <td>
-                                                        <button type="button" class="btn-editServices btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $service['services_id'];?>">Edit</button>
+                                                        <style>.actions{display: flex;}</style>
+                                                        <td class = "actions">
+                                                        <button type="button" class="btn-editServices btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $service['services_id'];?>">Change</button>
                                                             <a href="viewservices.php?id=<?php echo $service['services_id'];?>&action=remove" data-delete-url="viewservices.php?id=<?php echo $service['services_id'];?>&action=remove" onclick="confirmDelete(event)">
-                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5">Delete</button>
+                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5">Archive</button>
                                                             </a>
+                                                        <form action="viewservices.php" method="post">
+                                                        <input type="hidden" name="services_id" value="<?php echo $service['services_id']; ?>">
+                                                        <input type="submit" name="unarchive" class="btn btn-success m-b-10 m-l-5" value="Unarchive">
+                                                        </form>
                                                         </td>
                                                     </tr>
                                             <?php } ?>
@@ -206,7 +225,7 @@ if(isset($_GET['id'])){
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, delete it!',
+            confirmButtonText: 'Yes, archive it!',
             reverseButtons: true
         }).then((result) => {
            // If the user clicks "Yes, delete it!", proceed with the deletion
@@ -217,7 +236,7 @@ if(isset($_GET['id'])){
                 if (deletionSuccessful) {
                     Swal.fire({
                         title: 'Deleted!',
-                        text: 'Your service has been deleted.',
+                        text: 'Your service has been archived.',
                         icon: 'success'
                     });
 

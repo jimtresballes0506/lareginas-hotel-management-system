@@ -93,34 +93,19 @@ if(isset($_POST['submit'])){
                             <div id="invoice-table">
                                 <div class="table-responsive">
                                     <table class="table">
-                                        <tr class="tabletitle">
-                                            <tr>
-                                                <td>Customer No.</td>
-                                                <td>Name</td>
-                                                <td>Address</td>
-                                                <td>Contact No.</td>
-                                                <td>Guest Count</td>
-                                                <td>Check In Date</td>
-                                                <td>Check In Time</td>
-                                                <td>Check Out Date</td>
-                                                <td>Check Out Time</td>
-                                                <td>Amenities</td>
-                                                <td>Food</td>
-                                                <td>Extra Item</td>
-                                                <td>Room Type</td>
-                                                
-                                            </tr>
-                                        </tr>
-
                                         <?php
 
-                                        $sql = "SELECT b.*, f.food_price, r.room_price, r.room_category, amenities_price, i.price
+                                        $sql = "SELECT b.*, f.food_price, r.room_price, r.room_category, a.amenities_price, a2.amenities_price AS additional_amenities_price, i.price, i2.price AS additional_items_price, f2.food_price AS additional_food_price
                                         FROM tbl_booking b
                                         LEFT JOIN tbl_foods f ON b.foods = f.food_name
+                                        LEFT JOIN tbl_foods f2 ON b.additional_foods = f2.food_name
                                         LEFT JOIN tbl_room r ON b.room_id = r.room_id
                                         LEFT JOIN tbl_amenities a ON b.amenities = a.amenities_name
+                                        LEFT JOIN tbl_amenities a2 ON b.additional_amenities = a2.amenities_name
                                         LEFT JOIN tbl_items i ON b.items = i.name
+                                        LEFT JOIN tbl_items i2 ON b.additional_items = i2.name
                                         WHERE b.booking_id = $id";
+
 
                                         $records = $crud->read($sql);
 
@@ -132,8 +117,39 @@ if(isset($_POST['submit'])){
                                             $food_price = $record['food_price'];
                                             $item_price = $record['price'];
                                             $room_price = $record['room_price'];
-
+                                            $additional_foods = $record['additional_foods'];
+                                            $additional_amenities = $record['additional_amenities'];
+                                            $additional_items = $record['additional_items'];
                                         ?>
+                                            <tr class="tabletitle">
+                                                <tr>
+                                                    <td>Customer No.</td>
+                                                    <td>Name</td>
+                                                    <td>Address</td>
+                                                    <td>Contact No.</td>
+                                                    <td>Guest Count</td>
+                                                    <td>Check In Date</td>
+                                                    <td>Check In Time</td>
+                                                    <td>Check Out Date</td>
+                                                    <td>Check Out Time</td>
+                                                    <td>Amenities</td>
+                                                    <td>Food</td>
+                                                    <?php
+                                                        if (!empty($additional_foods)) {
+                                                            echo '<td style="text-align:center;">Additional Foods</td>';
+                                                        }
+                                                        if (!empty($additional_amenities)) {
+                                                            echo '<td style="text-align:center;">Additional Amenities</td>';
+                                                        }
+                                                        if (!empty($additional_items)) {
+                                                            echo '<td style="text-align:center;">Additional Items</td>';
+                                                        }
+                                                    ?>
+                                                    <td>Extra Item</td>
+                                                    <td>Room Type</td>
+                                                    
+                                                </tr>
+                                            </tr>
                                             <tr>
                                                 <td style="text-align:left;"><?php echo $booking_id ?></td>
                                                 <td style="text-align:left;"><?php echo $record['name']; ?></td>
@@ -146,12 +162,23 @@ if(isset($_POST['submit'])){
                                                 <td style="text-align:center;"><?php echo $time ?></td>
                                                 <td style="text-align:center;"><?php echo $record['amenities']; ?> - ₱<?php echo $record['amenities_price'];?></td>
                                                 <td style="text-align:center;"><?php echo $record['foods']; ?> - ₱<?php echo $record['food_price'];?></td>
+                                                <?php
+                                                if (!empty($additional_foods)) {
+                                                    echo '<td style="text-align:center;">' . $additional_foods . ' - ₱' . $record['additional_food_price'] . '</td>';
+                                                }
+                                                if (!empty($additional_foods)) {
+                                                    echo '<td style="text-align:center;">' . $additional_amenities . ' - ₱' . $record['additional_amenities_price'] . '</td>';
+                                                }
+                                                if (!empty($additional_items)) {
+                                                    echo '<td style="text-align:center;">' . $additional_amenities . ' - ₱' . $record['additional_amenities_price'] . '</td>';
+                                                }
+                                                ?>
                                                 <td style="text-align:center;"><?php echo $record['items']; ?> - ₱<?php echo $record['price'];?></td>
                                                 <td style="text-align:center;"><?php echo $record['room_category'];?> - ₱<?php echo $record['room_price'];?></td>
                                             </tr>
                                         <?php
 
-                                        $totalPrice = $amenities_price+$food_price+$item_price+$room_price;
+                                        $totalPrice = $amenities_price+$food_price+$item_price+$room_price+$record['additional_food_price']+$record['additional_amenities_price'];
 
                                         $minusVat = $totalPrice * 0.12;
 
@@ -165,6 +192,11 @@ if(isset($_POST['submit'])){
                                             <h2>Vat Tax (12%): <?php echo $minusVat?></h2>
                                             <h2>Grand Total: <?php echo $totalPrice?></h2>
                                         </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
                                         <td></td>
                                         <td></td>
                                         <td></td>

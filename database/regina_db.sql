@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 08, 2023 at 12:28 PM
+-- Generation Time: Dec 08, 2023 at 08:16 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.0.28
 
@@ -40,7 +40,7 @@ CREATE TABLE `tbl_amenities` (
 
 INSERT INTO `tbl_amenities` (`amenities_id`, `amenities_name`, `amenities_price`, `status`) VALUES
 (1, 'Swimming', 99, 'Available'),
-(3, 'Hiking', 10001, 'Unavailable');
+(3, 'Hiking', 10001, 'Available');
 
 -- --------------------------------------------------------
 
@@ -64,7 +64,10 @@ CREATE TABLE `tbl_booking` (
   `items` varchar(100) NOT NULL,
   `category` varchar(100) NOT NULL,
   `email` varchar(100) NOT NULL,
-  `status` varchar(20) NOT NULL
+  `status` varchar(20) NOT NULL,
+  `additional_foods` varchar(100) NOT NULL,
+  `additional_amenities` varchar(100) NOT NULL,
+  `additional_items` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -86,7 +89,8 @@ CREATE TABLE `tbl_foods` (
 
 INSERT INTO `tbl_foods` (`food_id`, `food_name`, `food_price`, `status`) VALUES
 (1, 'Adobo', 150, 'Available'),
-(9, 'Isda', 160, 'Available');
+(9, 'Isda', 160, 'Available'),
+(10, 'Water', 50, 'Available');
 
 -- --------------------------------------------------------
 
@@ -106,8 +110,8 @@ CREATE TABLE `tbl_items` (
 --
 
 INSERT INTO `tbl_items` (`item_id`, `name`, `price`, `status`) VALUES
-(1, 'Pillow', 100, 'Unavailable'),
-(2, 'Tv', 500, 'Unavailable'),
+(1, 'Pillow', 100, 'Available'),
+(2, 'Tv', 500, 'Available'),
 (3, 'Pillows', 2000, 'Available');
 
 -- --------------------------------------------------------
@@ -129,15 +133,15 @@ CREATE TABLE `tbl_room` (
 --
 
 INSERT INTO `tbl_room` (`room_id`, `room_category`, `room_num`, `room_price`, `status`) VALUES
-(1, 'Standard', '501', 100, 'Available'),
+(1, 'Standard', '501', 100, 'Occupied'),
 (2, 'Standard', '508', 0, 'Available'),
-(3, 'Deluxe', '555', 0, 'Available'),
+(3, 'Deluxe', '555', 0, 'Confirmed'),
 (4, 'Gold', '305', 0, 'Occupied'),
 (5, 'Standard', '111', 0, 'Unavailable'),
 (6, 'Standard', '1001', 0, 'Occupied'),
 (7, 'VIP', '100', 0, 'Occupied'),
-(8, 'Standard', '101', 0, 'Unavailable'),
-(9, 'Silver', '1111', 0, 'Unavailable');
+(8, 'Standard', '101', 0, 'Available'),
+(9, 'Silver', '1111', 0, 'Available');
 
 -- --------------------------------------------------------
 
@@ -157,8 +161,8 @@ CREATE TABLE `tbl_services` (
 --
 
 INSERT INTO `tbl_services` (`services_id`, `services_name`, `services_price`, `status`) VALUES
-(1, 'Cooking Fee', 50, 'Unavailable'),
-(2, 'dsada', 0, 'Unavailable'),
+(1, 'Cooking Fee', 50, 'Available'),
+(2, 'dsada', 0, 'Available'),
 (3, 'Cooking', 100, 'Available'),
 (4, 'Massage', 1002, 'Available');
 
@@ -247,7 +251,7 @@ ALTER TABLE `tbl_booking`
 -- AUTO_INCREMENT for table `tbl_foods`
 --
 ALTER TABLE `tbl_foods`
-  MODIFY `food_id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `food_id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `tbl_items`

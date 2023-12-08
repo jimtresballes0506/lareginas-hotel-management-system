@@ -33,6 +33,20 @@ if (isset($_POST['saveBtn'])) {
     echo '<script type="text/javascript">window.location.href = "viewfood.php?success=true";</script>';
 }
 
+if (isset($_POST['unarchive'])) {
+
+    $id = $_POST['food_id'];
+
+    $tableName = 'tbl_foods';
+    
+    $dataToUpdate = array('status' => 'Available');
+    $cond = "food_id = '{$id}'";
+    $crud->update($tableName, $cond, $dataToUpdate);
+
+    echo '<script type="text/javascript">window.location.href = "viewfood.php?success=true";</script>';
+    exit();
+}
+
 
 if(isset($_GET['id'])){
 
@@ -43,7 +57,7 @@ if(isset($_GET['id'])){
         $delete = $crud-> delete_one("tbl_foods", 'food_id', $id);
 
         if ($delete) {
-            echo '<meta http-equiv="refresh" content="1;url=viewfood.php">';
+            echo '<meta http-equiv="refresh" content="0.5;url=viewfood.php">';
         }
     }
 }
@@ -90,7 +104,7 @@ if(isset($_GET['id'])){
                                                     <th>Name of Food</th>
                                                     <th>Price</th>
                                                      <th>Status</th>
-                                                    <th>Actions</th>
+                                                    <th class="text-center">Actions</th>
                                                 </tr>
                                             </thead>
                                             <tbody>    
@@ -103,11 +117,16 @@ if(isset($_GET['id'])){
                                                         <td><?php echo $food['food_name']; ?></td>
                                                         <td><?php echo $food['food_price']; ?></td>
                                                         <td><?php echo $food['status'];?></td>
-                                                        <td>
-                                                        <button type="button" class="btn-editBook btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $food_id; ?>">Edit</button>
+                                                        <style>.actions{display: flex;}</style>
+                                                        <td class = "actions">
+                                                        <button type="button" class="btn-editBook btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $food_id; ?>">Change</button>
                                                             <a href="viewfood.php?id=<?php echo $food_id;?>&action=remove" data-delete-url="viewfood.php?id=<?php echo $food_id;?>&action=remove" onclick="confirmDelete(event)">
-                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5">Delete</button>
+                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5">Archive</button>
                                                             </a>
+                                                        <form action="viewfood.php" method="post">
+                                                        <input type="hidden" name="food_id" value="<?php echo $food_id; ?>">
+                                                        <input type="submit" name="unarchive" class="btn btn-success m-b-10 m-l-5" value="Unarchive">
+                                                        </form>
                                                         </td>
                                                     </tr>
                                             <?php } ?>
@@ -138,6 +157,7 @@ if(isset($_GET['id'])){
                             </div>
                         </div>
                         <div class="col-lg-6">
+                            <style>.lglogo{ margin-left: 50px;}</style>
                             <img class="lglogo" src="assets/images/lglogo.png" alt=""/>
                         </div>
                     </div>
@@ -162,7 +182,7 @@ if(isset($_GET['id'])){
         // Show success message using SweetAlert
         Swal.fire({
             title: 'Success!',
-            text: 'Form submitted successfully.',
+            text: 'Changed successfully.',
             icon: 'success'
         });
 
@@ -212,7 +232,7 @@ if(isset($_GET['id'])){
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, delete it!',
+            confirmButtonText: 'Yes, archive it!',
             reverseButtons: true
         }).then((result) => {
            // If the user clicks "Yes, delete it!", proceed with the deletion
@@ -222,15 +242,15 @@ if(isset($_GET['id'])){
 
                 if (deletionSuccessful) {
                     Swal.fire({
-                        title: 'Deleted!',
-                        text: 'Your food has been deleted.',
+                        title: 'Archived!',
+                        text: 'Your food has been archived.',
                         icon: 'success'
                     });
 
                     setTimeout(() => {
                         // Redirect to the specified URL
                         window.location.replace(deleteUrl);
-                    }, 2000);
+                    }, 1000);
 
                 } else {
                     Swal.fire({

@@ -72,6 +72,10 @@ if(isset($_GET['id'])){
                                                     <th>Name</th>
                                                     <th>Adress</th>
                                                     <th>Phone No.</th>
+                                                    <th>Check-in Date</th>
+                                                    <th>Check-in Time</th>
+                                                    <th>Check-out Date</th>
+                                                    <th>Check-out Time</th>
                                                     <th></th>
                                                     <th></th>
                                                 </tr>
@@ -85,6 +89,15 @@ if(isset($_GET['id'])){
                                                         <td><?php echo $booking['name']; ?></td>
                                                         <td><?php echo $booking['address']; ?></td>
                                                         <td><?php echo $booking['cp']; ?></td>
+                                                        <td><?php echo $booking['c_in_date']; ?></td>
+                                                        <td><?php echo $booking['c_in_time']; ?></td>
+                                                        <td><?php echo $booking['c_out_date']; ?></td>
+                                                        <td><?php echo $booking['c_out_time']; ?></td>
+                                                        <td>
+                                                            <a href="additional.php?id=<?php echo $booking_id;?>">
+                                                                <button type="button" class="btn btn-primary m-b-10 m-l-5"><i class="ti-shopping-cart"></i>Addons</button>
+                                                            </a>
+                                                        </td>
                                                         <td>
                                                             <a href="statementofaccount.php?id=<?php echo $booking_id;?>">
                                                                 <button type="button" class="btn btn-danger m-b-10 m-l-5"><i class="ti-shopping-cart"></i>Check-out</button>

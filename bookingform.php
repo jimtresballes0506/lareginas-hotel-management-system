@@ -25,6 +25,7 @@ if(isset($_POST['submit'])){
     $cp         = $_POST['cp'];
     $guest_count= $_POST['guest_count'];
     $c_in_date  = $_POST['c_in_date'];
+    $c_in_time  = $_POST['c_in_time'];
     $c_out_date = $_POST['c_out_date'];
     $room_id    = $_POST['room_id'];
     $category   = $_POST['category'];
@@ -39,33 +40,13 @@ if(isset($_POST['submit'])){
         'c_in_time'     => $c_in_time,
         'c_out_date'    => $c_out_date,
         'room_id'       => $room_id,
-        'category'      => $category
+        'category'      => $category,
+        'status'        => "Confirmed"
     );
 
     $tableName = 'tbl_booking';
     $crud->createRecord($tableName, $data);
 
-    if($category == "Reserve"){
-
-        $table = 'tbl_room';
-        $cond = 'room_id = '.$room_id; 
-        $data2 = [
-            'status' => 'Reserved'
-        ];
-
-        $crud->updateData($table, $cond, $data2);
-
-    } else if($category == "Walk-In"){
-
-        $table = 'tbl_room';
-        $cond = 'room_id = '.$room_id; 
-        $data2 = [
-            'status' => 'Occupied'
-        ];
-
-        $crud->updateData($table, $cond, $data2);
-
-    }
     echo "<meta http-equiv='refresh' content='0;url=addons.php'>";
 }
 

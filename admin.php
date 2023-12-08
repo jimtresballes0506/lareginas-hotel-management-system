@@ -416,13 +416,13 @@ $db->close();
                     </div>
                     <!-- /# column -->
                 </div>
-                <!-- /# row -->
-                <!-- Main section below! -->
+                <style>.dlogo{ height: 50px; }</style>
                 <section id="main-content">
                     <div class="row">
                         <div class="col-lg-3">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/door.png" alt=""/></div>
                                     <h5>Available Rooms:</h5>   
                                 </div>
                                 <h3 class = "text-center"><?php echo $availableRoomsCount;?></h3>  
@@ -431,6 +431,7 @@ $db->close();
                         <div class="col-lg-3">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/bed.png" alt=""/></div>
                                     <h5>Total Rooms:</h5>
                                     <h3 class = "text-center"><?php echo $totalRoomsCount;?></h3>
                                 </div>
@@ -439,6 +440,7 @@ $db->close();
                         <div class="col-lg-6">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/door2.png" alt=""/></div>
                                     <h5>Unavailable/Occupied Rooms:</h5>
                                     <h3 class = "text-center"><?php echo $unavailableCount;?></h3>
                                 </div>
@@ -449,6 +451,7 @@ $db->close();
                         <div class="col-lg-3">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/fast-food (1).png" alt=""/></div>
                                     <h5>Available Foods:</h5>   
                                 </div>
                                 <h3 class = "text-center"><?php echo $availableFoodCount;?></h3>  
@@ -457,6 +460,7 @@ $db->close();
                         <div class="col-lg-3">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/fast-food.png" alt=""/></div>
                                     <h5>Total Foods:</h5>   
                                 </div>
                                 <h3 class = "text-center"><?php echo $totalFoodCount;?></h3>  
@@ -465,6 +469,7 @@ $db->close();
                         <div class="col-lg-6">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/restaurant.png" alt=""/></div>
                                     <h5>Unavailable Foods:</h5>
                                     <h3 class = "text-center"><?php echo $unavailableFoodCount;?></h3>
                                 </div>
@@ -475,6 +480,7 @@ $db->close();
                         <div class="col-lg-3">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/shopping-bag.png" alt=""/></div>
                                     <h5>Available Items:</h5>   
                                 </div>
                                 <h3 class = "text-center"><?php echo $availableItemsCount;?></h3>  
@@ -483,6 +489,7 @@ $db->close();
                         <div class="col-lg-3">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/stand.png" alt=""/></div>
                                     <h5>Total Items:</h5>   
                                 </div>
                                 <h3 class = "text-center"><?php echo $totalItemsCount;?></h3>  
@@ -491,6 +498,7 @@ $db->close();
                         <div class="col-lg-6">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/shopping-bag1.png" alt=""/></div>
                                     <h5>Unavailable Items:</h5>
                                     <h3 class = "text-center"><?php echo $unavailableItemsCount;?></h3>
                                 </div>
@@ -501,6 +509,7 @@ $db->close();
                         <div class="col-lg-3">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/participation.png" alt=""/></div>
                                     <h5>Available Amenities:</h5>   
                                 </div>
                                 <h3 class = "text-center"><?php echo $availableAmenitiesCount;?></h3>  
@@ -509,6 +518,7 @@ $db->close();
                         <div class="col-lg-3">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/hobby.png" alt=""/></div>
                                     <h5>Total Amenities:</h5>   
                                 </div>
                                 <h3 class = "text-center"><?php echo $totalAmenitiesCount;?></h3>  
@@ -517,6 +527,7 @@ $db->close();
                         <div class="col-lg-6">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/health.png" alt=""/></div>
                                     <h5>Unavailable Amenities:</h5>
                                     <h3 class = "text-center"><?php echo $unavailableAmenitiesCount;?></h3>
                                 </div>
@@ -527,6 +538,7 @@ $db->close();
                         <div class="col-lg-3">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/call.png" alt=""/></div>
                                     <h5>Available Services:</h5>   
                                 </div>
                                 <h3 class = "text-center"><?php echo $availableServicesCount;?></h3>  
@@ -535,6 +547,7 @@ $db->close();
                         <div class="col-lg-3">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/24h.png" alt=""/></div>
                                     <h5>Total Services:</h5>   
                                 </div>
                                 <h3 class = "text-center"><?php echo $totalServicesCount;?></h3>  
@@ -543,6 +556,7 @@ $db->close();
                         <div class="col-lg-6">
                             <div class="card">
                                 <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/help.png" alt=""/></div>
                                     <h5>Unavailable Services:</h5>
                                     <h3 class = "text-center"><?php echo $unavailableServicesCount;?></h3>
                                 </div>

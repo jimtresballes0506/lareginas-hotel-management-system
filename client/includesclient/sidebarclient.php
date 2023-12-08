@@ -28,6 +28,8 @@ $name = $_SESSION["fullname"];
 
                     <li><a href="viewitemsclient.php"><i class="ti-mobile"></i>View Extra Items</a></li>
 
+                    <li><a href="history.php"><i class="ti-search"></i>History</a></li>
+
                     <li><a href="help.php"><i class="ti-help"></i>Help</a></li>
 
                 </ul>

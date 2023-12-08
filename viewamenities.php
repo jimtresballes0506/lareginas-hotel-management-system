@@ -34,6 +34,20 @@ if (isset($_POST['saveBtn'])) {
     echo '<script type="text/javascript">window.location.href = "viewamenities.php?success=true";</script>';
 }
 
+if (isset($_POST['unarchive'])) {
+
+    $id = $_POST['amenities_id'];
+
+    $tableName = 'tbl_amenities';
+    
+    $dataToUpdate = array('status' => 'Available');
+    $cond = "amenities_id = '{$id}'";
+    $crud->update($tableName, $cond, $dataToUpdate);
+
+    echo '<script type="text/javascript">window.location.href = "viewamenities.php?success=true";</script>';
+    exit();
+}
+
 
 if(isset($_GET['id'])){
 
@@ -91,7 +105,7 @@ if(isset($_GET['id'])){
                                                     <th>Amenities</th>
                                                     <th>Price</th>
                                                     <th>Status</th>
-                                                    <th>Actions</th>
+                                                    <th class="text-center">Actions</th>
                                                 </tr>
                                             </thead>
                                                <tbody>
@@ -100,11 +114,16 @@ if(isset($_GET['id'])){
                                                         <td><?php echo $activity['amenities_name']; ?></td>
                                                         <td><?php echo $activity['amenities_price']; ?></td>
                                                         <td><?php echo $activity['status']; ?></td>
-                                                        <td>
-                                                        <button type="button" class="btn-editAmenities btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $activity['amenities_id'];?>">Edit</button>
+                                                        <style>.actions{display: flex;}</style>
+                                                        <td class="actions">
+                                                        <button type="button" class="btn-editAmenities btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $activity['amenities_id'];?>">Change</button>
                                                             <a href="viewamenities.php?id=<?php echo $activity['amenities_id'];?>&action=remove" data-delete-url="viewamenities.php?id=<?php echo $activity['amenities_id'];?>&action=remove" onclick="confirmDelete(event)">
-                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5">Delete</button>
+                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5">Archive</button>
                                                             </a>
+                                                        <form action="viewamenities.php" method="post">
+                                                        <input type="hidden" name="amenities_id" value="<?php echo $activity['amenities_id']; ?>">
+                                                        <input type="submit" name="unarchive" class="btn btn-success m-b-10 m-l-5" value="Unarchive">
+                                                        </form>
                                                         </td>
                                                     </tr>
                                             <?php } ?>
@@ -203,7 +222,7 @@ if(isset($_GET['id'])){
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, delete it!',
+            confirmButtonText: 'Yes, archive it!',
             reverseButtons: true
         }).then((result) => {
            // If the user clicks "Yes, delete it!", proceed with the deletion
@@ -214,7 +233,7 @@ if(isset($_GET['id'])){
                 if (deletionSuccessful) {
                     Swal.fire({
                         title: 'Deleted!',
-                        text: 'Your food has been deleted.',
+                        text: 'Your food has been archived.',
                         icon: 'success'
                     });
 
