@@ -66,7 +66,6 @@ $bookings = $crud->getAllRecords('tbl_booking', $condition);
                                                     <th>Food</th>
                                                     <th>Extra Item</th>
                                                     <th>Category</th>
-                                                    <th class="text-center">Actions</th>
                                                 </tr>
                                             </thead>
                                             
@@ -95,10 +94,6 @@ $bookings = $crud->getAllRecords('tbl_booking', $condition);
                                                     <td style="text-align:center;"><?php echo $record['foods']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['items']; ?></td>
                                                      <td style="text-align:center;"><?php echo $record['category']; ?></td>
-                                                    <td>
-                                                    <button type="button" class="btn btn-primary m-b-10 m-l-5">Modify</button>
-                                                    <button type="button" class="btn btn-danger m-b-10 m-l-5">Delete</button>
-                                                    </td>
                                                 </tr>
                                             <?php 
                                                 }

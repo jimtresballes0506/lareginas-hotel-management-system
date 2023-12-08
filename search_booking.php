@@ -25,10 +25,6 @@ if(isset($_GET['query'])) {
                             <td style="text-align:left;">'.$record['foods'].'</td>
                             <td style="text-align:left;">'.$record['items'].'</td>
                             <td style="text-align:left;">'.$record['category'].'</td>
-                            <td>
-                            <button type="button" class="btn btn-primary m-b-10 m-l-5">Modify</button>
-                            <button type="button" class="btn btn-danger m-b-10 m-l-5">Delete</button>
-                            </td>
                         </tr>';
         }
     }
