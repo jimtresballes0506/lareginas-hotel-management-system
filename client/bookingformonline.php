@@ -24,6 +24,7 @@ if(isset($_POST['submit'])){
     $cp         = $_POST['cp'];
     $guest_count= $_POST['guest_count'];
     $c_in_date  = $_POST['c_in_date'];
+    $c_in_time  = $_POST['c_in_time'];
     $c_out_date = $_POST['c_out_date'];
     $room_id    = $_POST['room_id'];
     $category   = $_POST['category'];
@@ -40,6 +41,7 @@ if(isset($_POST['submit'])){
         'cp'            => $cp,
         'guest_count'   => $guest_count,
         'c_in_date'     => $c_in_date,
+        'c_in_time'     => $c_in_time,
         'c_out_date'    => $c_out_date,
         'room_id'       => $room_id,
         'category'      => $category,
@@ -147,10 +149,15 @@ if(isset($_POST['submit'])){
                                                 <input type="number" class="form-control input-default " placeholder="Guest Count" name="guest_count" required>
                                                 <br>
                                                 <label>Check In</label>
-                                                <input type="date" class="form-control input-default" id ="c_in_date" name="c_in_date" required>
+                                                <div class="row">
+                                                    <input type="date" class="form-control input-default col-sm-6" id="c_in_date" name="c_in_date" required>
+                                                    <input type="time" class="form-control input-default col-sm-6" name = "c_in_time" required>
+                                                </div>
                                                 <br>
                                                 <label>Check Out</label>
-                                                <input type="date" class="form-control input-default" id = "c_out_date" name="c_out_date" required>
+                                                <div class="row">
+                                                <input type="date" class="form-control input-default col-sm-6" id = "c_out_date" name="c_out_date" required>
+                                                </div>
                                             </div>
                                                 <!-- Modal -->
                                                 <div id="myModal" class="modal">

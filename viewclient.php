@@ -8,6 +8,27 @@ require_once "includes/sidebar.php";
 require_once "db/config.php";
 $condition = "status = 'Confirmed'";
 $bookings = $crud->getAllRecords('tbl_booking', $condition);
+
+date_default_timezone_set("Australia/Perth");
+
+$time = date("h:i:sa");
+
+if(isset($_GET['id'])){
+
+    $id = $_GET['id'];
+
+    $tableName = 'tbl_booking';
+
+    $dataToUpdate = array(
+        'c_out_time' => $time,
+    );
+
+    $cond = "booking_id = '{$id}'";
+
+    $insertedId = $crud->update($tableName, $cond, $dataToUpdate);
+
+}
+
 ?>
     <div class="content-wrap">
         <div class="main">

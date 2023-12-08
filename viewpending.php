@@ -75,11 +75,11 @@ if ($successParam === 'true') {
         $item_price = $record['price'];
         $room_price = $record['room_price'];
 
-        $totalPrices = $amenities_price+$food_price+$item_price+$room_price;
+        $totalPrice = $amenities_price+$food_price+$item_price+$room_price;
 
         $minusVat = $totalPrice * 0.12;
 
-        $totalPrice = $totalPrices + $minusVat;
+        $totalPrices = $totalPrices - $minusVat;
 
         $mail->addAddress($client_email, $client_name);
 
@@ -96,7 +96,7 @@ if ($successParam === 'true') {
         Amenities: $amenities - $amenities_price\n
         Foods: $foods - $food_price\n
         Items: $items - $item_price\n
-        Total Price (12% VAT tax included): $totalPrice";
+        Total Price (12% VAT tax included): $totalPrices";
 
         // Send the email
         $mail->send();

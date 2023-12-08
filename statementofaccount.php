@@ -6,6 +6,10 @@ require_once "db/db.php";
 require_once "db/config.php";
 require_once 'config/crud.php';
 
+date_default_timezone_set("Australia/Perth");
+
+$time = date("h:i:sa");
+
 $id = $_GET['id'];
 
 $sql = "SELECT * FROM tbl_booking WHERE `booking_id` = $id";
@@ -22,7 +26,7 @@ if(isset($_POST['submit'])){
     $cond = "booking_id = '{$id}'";
 
     $insertedId = $crud->update($tableName, $cond, $dataToUpdate);
-    echo '<script type="text/javascript">window.location.href = "viewclient.php";</script>';
+    echo '<script type="text/javascript">window.location.href = "viewclient.php?id=' . $id . '";</script>';
 }
 ?>
 
@@ -97,7 +101,9 @@ if(isset($_POST['submit'])){
                                                 <td>Contact No.</td>
                                                 <td>Guest Count</td>
                                                 <td>Check In Date</td>
+                                                <td>Check In Time</td>
                                                 <td>Check Out Date</td>
+                                                <td>Check Out Time</td>
                                                 <td>Amenities</td>
                                                 <td>Food</td>
                                                 <td>Extra Item</td>
@@ -135,7 +141,9 @@ if(isset($_POST['submit'])){
                                                 <td style="text-align:center;"><?php echo $record['cp']; ?></td>
                                                 <td style="text-align:center;"><?php echo $record['guest_count']; ?></td>
                                                 <td style="text-align:center;"><?php echo $record['c_in_date']; ?></td>
+                                                <td style="text-align:center;"><?php echo $record['c_in_time']; ?></td>
                                                 <td style="text-align:center;"><?php echo $record['c_out_date']; ?></td>
+                                                <td style="text-align:center;"><?php echo $time ?></td>
                                                 <td style="text-align:center;"><?php echo $record['amenities']; ?> - ₱<?php echo $record['amenities_price'];?></td>
                                                 <td style="text-align:center;"><?php echo $record['foods']; ?> - ₱<?php echo $record['food_price'];?></td>
                                                 <td style="text-align:center;"><?php echo $record['items']; ?> - ₱<?php echo $record['price'];?></td>
