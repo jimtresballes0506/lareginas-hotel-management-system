@@ -17,8 +17,6 @@ $rooms = $crud->getAllRecords('tbl_room', $condition);
 
 if(isset($_POST['submit'])){
 
-    
-
     $name       = $_POST['name'];
     $address    = $_POST['address'];  
     $cp         = $_POST['cp'];
@@ -128,10 +126,11 @@ if(isset($_POST['submit'])){
                                                         <label class="col-sm-3 control-label form-size">Rooms</label>
                                                         <div class="col-sm-9">
                                                             <select class="form-control" name="room_id" required>
-                                                                <option selected="selected">Please Choose Room</option>
-                                                                <?php foreach ($rooms as $room) { ?>
-                                                                        <tr>
-                                                                            <option value="<?php echo $room['room_id']; ?>"><?php echo $room['room_num']. "- " .$room['room_category']; ?></td>
+                                                            <option selected="selected">Please Choose Room</option>
+                                                            <?php foreach ($rooms as $room) { ?>
+                                                            <tr>
+                                                            <option value="<?php echo $room['room_id']; ?>">
+                                                            <?php echo $room['room_num']. " - " .$room['room_category']." - ".$room['room_price']."PHP"; ?></td>
                                                                         </tr>
                                                                 <?php } ?>
                                                             </select>
@@ -142,11 +141,11 @@ if(isset($_POST['submit'])){
                                                 <br>
                                                 <input type="text" class="form-control input-default " placeholder="Address" name="address" required>
                                                 <br>
-                                                <input type="number" class="form-control input-default " placeholder="Contact No." name="cp" required>
+                                                <input type="number" class="form-control input-default " placeholder="Contact No." name="cp" required oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="11">
                                                 <br>
                                                 <input type="email" class="form-control input-default " placeholder="Email Address" name="email" required>
                                                 <br>
-                                                <input type="number" class="form-control input-default " placeholder="Guest Count" name="guest_count" required>
+                                                <input type="number" class="form-control input-default " placeholder="Guest Count" name="guest_count" required min = "0" max = "3">
                                                 <br>
                                                 <label>Check In</label>
                                                 <div class="row">
@@ -156,7 +155,7 @@ if(isset($_POST['submit'])){
                                                 <br>
                                                 <label>Check Out</label>
                                                 <div class="row">
-                                                <input type="date" class="form-control input-default col-sm-6" id = "c_out_date" name="c_out_date" required>
+                                                <input type="date" class="form-control input-default col-sm-12" id = "c_out_date" name="c_out_date" required>
                                                 </div>
                                             </div>
                                                 <!-- Modal -->
@@ -221,11 +220,30 @@ if(isset($_POST['submit'])){
     <script>
 
     function showModal() {
+        if (checkAllInputsNotEmpty() && checkDate()){
         $('#myModal').modal('show');
+    }
     }
 
     function closeModal() {
         $('#myModal').modal('hide');
+    }
+
+    function checkAllInputsNotEmpty() {
+        var allInputs = document.querySelectorAll('input');
+        
+        for (var i = 0; i < allInputs.length; i++) {
+            if (allInputs[i].value.trim() === '') {
+                Swal.fire({
+                    title: 'Warning!',
+                    text: 'Please fill all the inputs!',
+                    icon: 'warning'
+                });
+                return false; // At least one input is empty
+            }
+        }
+
+        return true; // All inputs are not empty
     }
 
     function checkDate() {

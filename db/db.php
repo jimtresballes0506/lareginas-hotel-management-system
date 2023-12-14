@@ -23,6 +23,7 @@ class ProductCRUD {
             return false;
         }
     }
+    
 
     public function createRecord($tableName, $data) {
         $tableName = $this->db->real_escape_string($tableName);

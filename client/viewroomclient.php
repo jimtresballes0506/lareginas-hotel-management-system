@@ -4,10 +4,11 @@ require_once "includesclient/headerclient.php";
 require_once "includesclient/sidebarclient.php";
 require_once "db/config.php";
 
-$condition = 'status = "Available"';
-$rooms = $crud->getAllRecords('tbl_room', $condition);
 
+$condition = 'status = "Available" ORDER BY room_category ASC';
+$rooms = $crud->getAllRecords('tbl_room', $condition);
 ?>
+
     <div class="content-wrap">
         <div class="main">
             <div class="container-fluid">
@@ -47,21 +48,38 @@ $rooms = $crud->getAllRecords('tbl_room', $condition);
                                         <table class="table table-bordered">
                                             <thead>
                                                 <tr>
+                                                    <th>Img</th>
                                                     <th>Type of Room</th>
                                                     <th>Room No.</th>
                                                     <th>Price</th>
+                                                    <th>Guest Count</th>
                                                     <th>Status</th>
+                                                    <th>Room Description</th>
                                                 </tr>
                                             </thead>
                                             <tbody>    
-                                            <?php foreach ($rooms as $room) { ?>
-                                                    <tr>
-                                                        <td><?php echo $room['room_category']; ?></td>
-                                                        <td><?php echo $room['room_num']; ?></td>
-                                                        <td><?php echo $room['room_price']; ?></td>
-                                                        <td><?php echo $room['status']; ?></td>
-                                                    </tr>
-                                            <?php } ?>
+                                          <?php foreach ($rooms as $room) { ?>
+    <tr>
+        <td>
+            <?php
+            // Display room image if available
+            if (!empty($room['room_image'])) {
+                $imagePath = "../".$room['room_image'];
+                echo '<img src="' . $imagePath . '" style="max-width: 150px;">';
+            } else {
+                echo 'No Image';
+            }
+            ?>
+        </td>
+        <td><?php echo $room['room_category']; ?></td>
+        <td><?php echo $room['room_num']; ?></td>
+        <td><?php echo $room['room_price']; ?></td>
+        <td><?php echo $room['room_guestcount']; ?></td>
+        <td><?php echo $room['status']; ?></td>
+        
+        <td><?php echo $room['room_desc']; ?></td>
+    </tr>
+<?php } ?>
                                             </tbody>
                                         </table>
                                     </div>

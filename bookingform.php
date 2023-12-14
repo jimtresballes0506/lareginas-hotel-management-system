@@ -30,6 +30,8 @@ if(isset($_POST['submit'])){
     $room_id    = $_POST['room_id'];
     $category   = $_POST['category'];
 
+    $_SESSION["room_id"] = $room_id;
+
 
     $data = array(
         'name'          => $name,
@@ -41,13 +43,13 @@ if(isset($_POST['submit'])){
         'c_out_date'    => $c_out_date,
         'room_id'       => $room_id,
         'category'      => $category,
-        'status'        => "Confirmed"
+        'status'        => "Pending"
     );
 
     $tableName = 'tbl_booking';
     $crud->createRecord($tableName, $data);
 
-    echo "<meta http-equiv='refresh' content='0;url=addons.php'>";
+    echo "<meta http-equiv='refresh' content='0;url=bookingform.php?success=true'>";
 }
 
 ?>
@@ -118,9 +120,9 @@ if(isset($_POST['submit'])){
                                                 <br>
                                                 <input type="text" class="form-control input-default " placeholder="Address" name="address" required>
                                                 <br>
-                                                <input type="number" class="form-control input-default " placeholder="Contact No." name="cp" required>
+                                                <input type="text" class="form-control input-default " placeholder="Contact No." name="cp" required oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="11">
                                                 <br>
-                                                <input type="number" class="form-control input-default " placeholder="Guest Count" name="guest_count" required>
+                                                <input type="text" class="form-control input-default " placeholder="Guest Count" name="guest_count" required>
                                                 <br>
                                                 <label>Check In</label>
                                                 <div class="row">
@@ -148,6 +150,31 @@ if(isset($_POST['submit'])){
     </div>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.6/dist/sweetalert2.all.min.js"></script>
     <script>
+
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const successParam = urlParams.get('success');
+
+    if (successParam === 'true') {
+        // Show confirmation dialog using SweetAlert
+        Swal.fire({
+            title: 'Success!',
+            text: 'Would you like to avail some addons?',
+            icon: 'success',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Redirect if "Yes" is clicked
+                window.location.href = "availaddons.php";
+            } else {
+                window.location.href = "viewpending.php";
+            }
+        });
+    }
+
+
     function checkDate() {
         // Get the user input
         var checkInDate = document.getElementById('c_in_date').value;

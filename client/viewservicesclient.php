@@ -50,6 +50,7 @@ $services = $crud->getAllRecords('tbl_services' , $condition);
                                                 <tr>
                                                     <th>Services</th>
                                                     <th>Price</th>
+                                                    <th>Service Description</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -57,6 +58,7 @@ $services = $crud->getAllRecords('tbl_services' , $condition);
                                                     <tr>
                                                         <td><?php echo $service['services_name']; ?></td>
                                                         <td><?php echo $service['services_price']; ?></td>
+                                                        <td><?php echo $service['services_desc']; ?></td>
                                                     </tr>
                                             <?php } ?>
                                             </tbody>

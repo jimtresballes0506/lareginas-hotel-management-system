@@ -16,16 +16,17 @@ if (isset($_POST['saveBtn'])) {
  
     $tableName = 'tbl_items';
 
-    $item_name         = $_POST['item_name'];
-    $item_price        = $_POST['item_price'];
-    $item_status       = $_POST['item_status'];
+    $item_name       = $_POST['item_name'];
+    $item_price      = $_POST['item_price'];
+    $item_status     = $_POST['item_status'];
+    $item_desc       = $_POST['item_desc'];
 
     
     $dataToUpdate = array(
-        'name'      => $item_name,
-        'price'     => $item_price,
-        'status'     => $item_status,
-
+        'item_name'     => $item_name,
+        'item_price'    => $item_price,
+        'status'        => $item_status,
+        'item_desc'     => $item_desc,
     );
     
     $cond = "item_id = '{$id}'";
@@ -48,6 +49,7 @@ if (isset($_POST['unarchive'])) {
     exit();
 }
 
+
 if(isset($_GET['id'])){
 
     $action = $_GET['action'];
@@ -55,13 +57,12 @@ if(isset($_GET['id'])){
     if($action == "remove"){
 
         $delete = $crud-> delete_one("tbl_items", 'item_id', $id);
-        
-        echo '<meta http-equiv="refresh" content="1;url=viewitems.php">';
+
+        if ($delete) {
+            echo '<meta http-equiv="refresh" content="0.5;url=viewitems.php">';
+        }
     }
-
-
 }
-
 ?>
     <div class="content-wrap">
         <div class="main">
@@ -80,7 +81,7 @@ if(isset($_GET['id'])){
                             <div class="page-title">
                                 <ol class="breadcrumb">
                                     <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
-                                    <li class="breadcrumb-item active">View Food</li>
+                                    <li class="breadcrumb-item active">View Items</li>
                                 </ol>
                             </div>
                         </div>
@@ -94,7 +95,7 @@ if(isset($_GET['id'])){
                         <div class="col-lg-6">
                             <div class="card">
                                 <div class="card-title">
-                                    <h4>Item Details</h4>
+                                    <h4>Items Details</h4>
                                     
                                 </div>
                                 <div class="card-body">
@@ -102,26 +103,32 @@ if(isset($_GET['id'])){
                                         <table class="table table-bordered">
                                             <thead>
                                                 <tr>
-                                                    <th>Item</th>
+                                                    <th>Name of Item</th>
                                                     <th>Price</th>
+                                                    <th>Description</th>
                                                     <th>Status</th>
                                                     <th class="text-center">Actions</th>
                                                 </tr>
                                             </thead>
                                             <tbody>    
-                                            <?php foreach ($items as $item) { ?>
+                                            <?php foreach ($items as $item) { 
+                                                
+                                                $item_id = $item['item_id'];
+
+                                                ?>
                                                     <tr>
                                                         <td><?php echo $item['name']; ?></td>
                                                         <td><?php echo $item['price']; ?></td>
-                                                        <td><?php echo $item['status']; ?></td>
+                                                        <td><?php echo $item['item_desc']; ?></td>
+                                                        <td><?php echo $item['status'];?></td>
                                                         <style>.actions{display: flex;}</style>
-                                                        <td class="actions">
-                                                        <button type="button" class="btn-editItem btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $item['item_id'];?>">Change</button>
-                                                            <a href="viewitems.php?id=<?php echo $item['item_id'];?>&action=remove" data-delete-url="viewitems.php?id=<?php echo $item['item_id'];?>&action=remove" onclick="confirmDelete(event)">
+                                                        <td class = "actions">
+                                                        <button type="button" class="btn-editBook btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $item_id; ?>">Change</button>
+                                                            <a href="viewitem.php?id=<?php echo $item_id;?>&action=remove" data-delete-url="viewitems.php?id=<?php echo $item_id;?>&action=remove" onclick="confirmDelete(event)">
                                                                 <button type="button" class="btn btn-danger m-b-10 m-l-5">Archive</button>
                                                             </a>
                                                         <form action="viewitems.php" method="post">
-                                                        <input type="hidden" name="item_id" value="<?php echo $item['item_id']; ?>">
+                                                        <input type="hidden" name="item_id" value="<?php echo $item_id; ?>">
                                                         <input type="submit" name="unarchive" class="btn btn-success m-b-10 m-l-5" value="Unarchive">
                                                         </form>
                                                         </td>
@@ -130,6 +137,7 @@ if(isset($_GET['id'])){
                                             </tbody>
                                         </table>
 
+                                        <!-- The Modal -->
                                         <div id="myModal" class="modal">
                                             <div class="modal-dialog">
 
@@ -148,13 +156,12 @@ if(isset($_GET['id'])){
                                                 </div>
                                             </div>
                                         </div>
-
                                     </div>
-                                    <br>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-6">
+                            <style>.lglogo{ margin-left: 50px;}</style>
                             <img class="lglogo" src="assets/images/lglogo.png" alt=""/>
                         </div>
                     </div>
@@ -162,6 +169,7 @@ if(isset($_GET['id'])){
             </div>
         </div>
     </div>
+
     <script src="js/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/promise-polyfill@8.2.0/dist/promise.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.6/dist/sweetalert2.all.min.js"></script>
@@ -178,7 +186,7 @@ if(isset($_GET['id'])){
         // Show success message using SweetAlert
         Swal.fire({
             title: 'Success!',
-            text: 'Form submitted successfully.',
+            text: 'Changed successfully.',
             icon: 'success'
         });
 
@@ -189,7 +197,7 @@ if(isset($_GET['id'])){
 
 
     $(document).ready(function() {
-        $(document).on("click", ".btn-editItem", function() {
+        $(document).on("click", ".btn-editBook", function() {
             var id = $(this).data('pid');
             $.ajax({
                 url: "process/get_items_data.php",
@@ -207,9 +215,11 @@ if(isset($_GET['id'])){
         });
     });
 
+
     function closeModal() {
     $('#myModal').modal('hide');
     }
+
 
     // Custom JavaScript function to handle the confirmation with SweetAlert
     function confirmDelete(event) {
@@ -236,7 +246,7 @@ if(isset($_GET['id'])){
 
                 if (deletionSuccessful) {
                     Swal.fire({
-                        title: 'Deleted!',
+                        title: 'Archived!',
                         text: 'Your item has been archived.',
                         icon: 'success'
                     });
@@ -244,12 +254,12 @@ if(isset($_GET['id'])){
                     setTimeout(() => {
                         // Redirect to the specified URL
                         window.location.replace(deleteUrl);
-                    }, 2000);
+                    }, 1000);
 
                 } else {
                     Swal.fire({
                         title: 'Error!',
-                        text: 'Failed to delete the food.',
+                        text: 'Failed to delete the item.',
                         icon: 'error'
                     });
                 }

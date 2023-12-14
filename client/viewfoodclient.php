@@ -49,6 +49,7 @@ $foods = $crud->getAllRecords('tbl_foods' , $condition);
                                                 <tr>
                                                     <th>Name of Food</th>
                                                     <th>Price</th>
+                                                    <th>Food Description</th>
                                                 </tr>
                                             </thead>
                                             <tbody>    
@@ -56,6 +57,7 @@ $foods = $crud->getAllRecords('tbl_foods' , $condition);
                                                     <tr>
                                                         <td><?php echo $food['food_name']; ?></td>
                                                         <td><?php echo $food['food_price']; ?></td>
+                                                        <td><?php echo $food['food_desc']; ?></td>
                                                     </tr>
                                             <?php } ?>
                                             </tbody>

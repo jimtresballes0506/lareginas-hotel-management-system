@@ -7,30 +7,25 @@ require_once "includes/header.php";
 require_once "includes/sidebar.php";
 require_once "db/config.php";
 
-$condition = 'status = "Available"'; //Reserved and Occupied di mag gwa
-$foods = $crud->getAllRecords('tbl_foods', $condition);
-$items = $crud->getAllRecords('tbl_items', $condition);
-$amenities = $crud->getAllRecords('tbl_amenities', $condition);
 
 if (isset($_POST['submit'])) {
 
-    $amenities = $_POST['amenities'];
-    $foods = $_POST['foods'];
-    $items = $_POST['items'];
+    $category       = $_POST['category'];
+    $addon_name     = $_POST['addon_name'];
+    $addon_price    = $_POST['addon_price'];
+    $addon_desc     = $_POST['addon_desc'];
 
     $data = array(
-        'amenities' => $amenities,
-        'foods' => $foods,
-        'items' => $items
+        'category'       => $category,
+        'addon_name'     => $addon_name,
+        'addon_price'    => $addon_price,
+        'addon_desc'     => $addon_desc,
+        'status'         => 1
     );
 
-    $tableName = "tbl_booking"; // Replace with your table name
-    $latestId = $crud->getLatestId($tableName);
-    $cond = "booking_id = $latestId";
-
-    $crud->updateData($tableName, $cond, $data);
-
-    echo "<meta http-equiv='refresh' content='0;url=viewbookings.php'>";
+    $tableName = "tbl_addons"; // Replace with your table name
+    $crud->createRecord($tableName, $data);
+    
 }
 
 ?>
@@ -74,44 +69,35 @@ if (isset($_POST['submit'])) {
                                             <div class="form-group">
 
                                             <div class="row">
-                                                <h4 class="card-title">Amenities</h4>
+                                                <h4 class="card-title">Category</h4>
 
-                                                <select name="amenities" class="form-control" required>
-                                                    <option selected="selected">Please Choose an Activity</option>
-                                                    <?php foreach ($amenities as $amenity) { ?>
-                                                            <tr>
-                                                                <option value="<?php echo $amenity['amenities_name']; ?>"><?php echo $amenity['amenities_name']. " - ₱" .$amenity['amenities_price']; ?></td>
-                                                            </tr>
-                                                    <?php } ?>
+                                                <select name="category" class="form-control" required>
+                                                    <option disabled selected="selected">Please Choose Category</option>
+                                                    <option value="Beverage">Beverage</option>
+                                                    <option value="Food">Food</option>
+                                                    <option value="Amenity">Amenity</option>
+                                                    <option value="Service">Service</option>
+                                                    <option value="Item">Item</option>
+
                                                 </select>
                                             </div><br>
 
                                             <div class="row">
-                                                <h4 class="card-title">Foods</h4>
-
-                                                <select name="foods" class="form-control" required>
-                                                    <option selected="selected">Please Choose a Food</option>
-                                                    <?php foreach ($foods as $food) { ?>
-                                                            <tr>
-                                                                <option value="<?php echo $food['food_name']; ?>"><?php echo $food['food_name']. " - ₱" .$food['food_price']; ?></td>
-                                                            </tr>
-                                                    <?php } ?>
-                                                </select>
+                                                <h4 class="card-title">Name</h4>
+                                                <input type="text" class="form-control input-default" placeholder="Name" name="addon_name" required>
                                             </div><br>
 
                                             <div class="row">
-                                                <h4 class="card-title">Extra Item</h4>
+                                                <h4 class="card-title">Price</h4>
 
-                                                <select name="items" class="form-control" name="item_id" required>
-                                                    <option selected="selected">Please Choose an Item</option>
-                                                    <?php foreach ($items as $item) { ?>
-                                                            <tr>
-                                                                <option value="<?php echo $item['name']; ?>"><?php echo $item['name']. " - ₱" .$item['price']; ?></td>
-                                                            </tr>
-                                                    <?php } ?>
-                                                </select>
+                                                <input type="text" class="form-control input-default" placeholder="Price" name="addon_price" required>
                                             </div><br>
 
+                                            <div class="row">
+                                                <h4 class="card-title">Description</h4>
+
+                                                <input type="text" class="form-control input-default" placeholder="Description" name="addon_desc" required>
+                                            </div><br>
                                                 <input type="submit" name="submit" class="btn btn-success btn-sm m-b-10 m-l-5" value = "Add">
                                             </div>
                                         </form>

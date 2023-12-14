@@ -19,12 +19,14 @@ if (isset($_POST['saveBtn'])) {
 
     $services_name         = $_POST['services_name'];
     $services_price        = $_POST['services_price'];
+    $services_desc         = $_POST['services_desc'];
     $services_status       = $_POST['services_status'];
 
     
     $dataToUpdate = array(
         'services_name'      => $services_name,
         'services_price'     => $services_price,
+        'services_desc'      => $services_desc,
         'status'             => $services_status,
     );
     
@@ -104,6 +106,7 @@ if(isset($_GET['id'])){
                                                 <tr>
                                                     <th>Services</th>
                                                     <th>Price</th>
+                                                    <th>Description</th>
                                                     <th>Status</th>
                                                     <th>Actions</th>
                                                 </tr>
@@ -113,6 +116,7 @@ if(isset($_GET['id'])){
                                                     <tr>
                                                         <td><?php echo $service['services_name']; ?></td>
                                                         <td><?php echo $service['services_price']; ?></td>
+                                                        <td><?php echo $service['services_desc']; ?></td>
                                                         <td><?php echo $service['status']; ?></td>
                                                         <style>.actions{display: flex;}</style>
                                                         <td class = "actions">
@@ -248,7 +252,7 @@ if(isset($_GET['id'])){
                 } else {
                     Swal.fire({
                         title: 'Error!',
-                        text: 'Failed to delete the food.',
+                        text: 'Failed to delete the service.',
                         icon: 'error'
                     });
                 }

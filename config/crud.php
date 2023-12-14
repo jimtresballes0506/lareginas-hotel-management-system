@@ -51,6 +51,15 @@ class CRUD
         }
     }
 
+    public function getRecordByColumn($tbl_room, $room_num, $columnValue) {
+        $sql = "SELECT * FROM $tbl_room WHERE $room_num = :value";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bindParam(':value', $columnValue);
+        $stmt->execute();
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
 
 
     public function update($table, $condition, $data)

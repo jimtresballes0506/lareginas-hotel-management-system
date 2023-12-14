@@ -9,12 +9,14 @@ require_once "db/config.php";
 
 if(isset($_POST['submit'])){
 
-    $services_name = $_POST['services_name'];
+    $services_name  = $_POST['services_name'];
     $services_price = $_POST['services_price'];
+    $services_desc  = $_POST['services_desc'];
 
     $data = array(
-        'services_name' => $services_name,
+        'services_name'  => $services_name,
         'services_price' => $services_price,
+        'services_desc' => $services_desc,
         'status' => "Available"
     );
 
@@ -64,9 +66,11 @@ if(isset($_POST['submit'])){
                                     <div class="basic-form">
                                         <form method ="post" action="">
                                             <div class="form-group">
-                                                <input type="text" class="form-control input-default " name="services_name" placeholder="Services">
+                                                <input type="text" class="form-control input-default " name="services_name" placeholder="Services"required>
                                                 <br>
-                                                <input type="text" class="form-control input-default " name="services_price"  placeholder="Price">
+                                                <input type="text" class="form-control input-default " name="services_price"  placeholder="Price"required oninput="this.value = this.value.replace(/[^0-9]/g, '')" >
+                                                <br>
+                                                <input type="text" class="form-control input-default " name="services_desc"  placeholder="Description" required>
                                                 <br>
                                                 <input type="submit" name="submit" class="btn btn-success m-b-10 m-l-5" value="Add">
                                             </div>

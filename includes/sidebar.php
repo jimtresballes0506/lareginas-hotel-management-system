@@ -29,7 +29,7 @@
                         </ul>
                     </li>
 
-                    <li><a class="sidebar-sub-toggle"><i class="fa-solid fa-door-open"></i> Room <span
+                    <li><a class="sidebar-sub-toggle"><i class="fa-solid fa-door-closed"></i> Room <span
                                 class="sidebar-collapse-icon ti-angle-down"></span></a>
                         <ul>
                             <li><a href="addroom.php">Add Room</a></li>
@@ -37,27 +37,11 @@
                         </ul>
                     </li>
 
-                    <li><a class="sidebar-sub-toggle"><i class="fa-solid fa-burger"></i> Foods <span
+                    <li><a class="sidebar-sub-toggle"><i class="fa-solid fa-bell-concierge"></i> Addons <span
                                 class="sidebar-collapse-icon ti-angle-down"></span></a>
                         <ul>
-                            <li><a href="addfood.php">Add Food</a></li>
-                            <li><a href="viewfood.php">View Foods</a></li>
-                        </ul>
-                    </li>
-
-                    <li><a class="sidebar-sub-toggle"><i class="fa-solid fa-sun"></i> Amenities <span
-                                class="sidebar-collapse-icon ti-angle-down"></span></a>
-                        <ul>
-                            <li><a href="addamenities.php">Add Amenities</a></li>
-                            <li><a href="viewamenities.php">View Amenities</a></li>
-                        </ul>
-                    </li>
-                    
-                    <li><a class="sidebar-sub-toggle"><i class="fa-solid fa-bell-concierge"></i> Services <span
-                                class="sidebar-collapse-icon ti-angle-down"></span></a>
-                        <ul>
-                            <li><a href="addservices.php">Add Service</a></li>
-                            <li><a href="viewservices.php">View Services</a></li>
+                            <li><a href="addons.php">Addons</a></li>
+                            <li><a href="viewaddons.php">View Addons</a></li>
                         </ul>
                     </li>
 

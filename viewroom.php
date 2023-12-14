@@ -19,6 +19,8 @@ if (isset($_POST['saveBtn'])) {
     $room_num           = $_POST['room_num'];
     $room_category      = $_POST['room_category'];
     $room_price         = $_POST['room_price']; 
+    $room_desc          = $_POST['room_desc'];
+    $room_guestcount    = $_POST['room_guestcount'];
     $room_status        = $_POST['room_status'];
 
     
@@ -26,6 +28,8 @@ if (isset($_POST['saveBtn'])) {
         'room_num'          => $room_num,
         'room_category'     => $room_category,
         'room_price '       => $room_price,
+        'room_desc'         => $room_desc,
+        'room_guestcount'   => $room_guestcount,
         'status'            => $room_status,
     );
     
@@ -116,20 +120,36 @@ if(isset($_GET['id'])){
                                         <table class="table table-bordered">
                                             <thead>
                                                 <tr>
+                                                    <th>Image</th>
                                                     <th>Type of Room</th>
                                                     <th>Room No.</th>
                                                     <th>Room Price</th>
+                                                    <th>Guest Count</th>
                                                     <th>Status</th>
+                                                    <th>Description</th>
                                                     <th class="text-center">Actions</th>
                                                 </tr>
                                             </thead>
                                             <tbody>    
                                             <?php foreach ($rooms as $room) { ?>
                                                     <tr>
+                                                        <td>
+                                                        <?php
+                                                        // Display room image if available
+                                                        if (!empty($room['room_image'])) {
+                                                            $imagePath = $room['room_image'];
+                                                            echo '<img src="' . $imagePath . '" style="max-width: 150px;">';
+                                                        } else {
+                                                            echo 'No Image';
+                                                        }
+                                                        ?>
+                                                        </td>
                                                         <td><?php echo $room['room_category']; ?></td>
                                                         <td><?php echo $room['room_num']; ?></td>
                                                         <td><?php echo $room['room_price']; ?></td>
+                                                        <td><?php echo $room['room_guestcount']; ?></td>
                                                         <td><?php echo $room['status']; ?></td>
+                                                        <td><?php echo $room['room_desc']; ?></td>
                                                         <style>.actions{display: flex;}</style>
                                                         <td class = "actions">
                                                         <button type="button" class="btn-editRoom btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $room['room_id'];?>">Change</button>
@@ -265,7 +285,7 @@ if(isset($_GET['id'])){
                 } else {
                     Swal.fire({
                         title: 'Error!',
-                        text: 'Failed to delete the food.',
+                        text: 'Failed to delete the room.',
                         icon: 'error'
                     });
                 }

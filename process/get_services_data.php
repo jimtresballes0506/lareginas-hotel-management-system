@@ -16,6 +16,10 @@ if(isset($_GET['id'])) {
                         <label for="service_price">Service Price:</label>
                         <input type="text" class="form-control input-default" name="services_price" value="' . $services_info['services_price'] . '" required>
                         <br>
+                        <input type="hidden" name="services_desc" id="services_desc" value="' . $services_info['services_desc'] . '">
+                        <label for="services_desc">Service Description:</label>
+                        <input type="text" class="form-control input-default" name="services_desc" value="' . $services_info['services_desc'] . '" required>
+                        <br>
                         <label for="services_status">Service Status:</label>
                         <div class="col-sm-12">
                             <select class="form-control" name="services_status">

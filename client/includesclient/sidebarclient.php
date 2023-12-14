@@ -18,9 +18,11 @@ $name = $_SESSION["fullname"];
 
                     <li><a href="bookingformonline.php"><i class="fa-solid fa-door-open"></i>Online Booking</a></li>
 
-                    <li><a href="viewroomclient.php"><i class="fa-solid fa-door-open"></i>View Room</a></li>
+                    <li><a href="viewroomclient.php"><i class="fa-solid fa-door-closed"></i>View Room</a></li>
 
                     <li><a href="viewfoodclient.php"><i class="fa-solid fa-burger"></i>View Foods</a></li>
+
+                    <li><a href="viewbeverageclient.php"><i class="fa-solid fa-cocktail"></i>View Beverages</a></li>
 
                     <li><a href="viewamenitiesclient.php"><i class="fa-solid fa-sun"></i>View Amenities</a></li>
             
@@ -28,7 +30,7 @@ $name = $_SESSION["fullname"];
 
                     <li><a href="viewitemsclient.php"><i class="ti-mobile"></i>View Extra Items</a></li>
 
-                    <li><a href="history.php"><i class="ti-search"></i>History</a></li>
+                    <li><a href="history.php"><i class="ti-search"></i>About Us</a></li>
 
                     <li><a href="help.php"><i class="ti-help"></i>Help</a></li>
 

@@ -4,7 +4,8 @@ require_once "includesclient/headerclient.php";
 require_once "includesclient/sidebarclient.php";
 require_once "db/config.php";
 
-$items = $crud->getAllRecords('tbl_items');
+$condition = 'status = "Available"';
+$items = $crud->getAllRecords('tbl_items', $condition);
 
 ?>
     <div class="content-wrap">
@@ -46,8 +47,9 @@ $items = $crud->getAllRecords('tbl_items');
                                         <table class="table table-bordered">
                                             <thead>
                                                 <tr>
-                                                    <th>Item</th>
+                                                    <th>Item Name</th>
                                                     <th>Price</th>
+                                                    <th>Item Description</th>
                                                 </tr>
                                             </thead>
                                             <tbody>    
@@ -55,6 +57,7 @@ $items = $crud->getAllRecords('tbl_items');
                                                     <tr>
                                                         <td><?php echo $item['name']; ?></td>
                                                         <td><?php echo $item['price']; ?></td>
+                                                        <td><?php echo $item['item_desc']; ?></td>
                                                     </tr>
                                             <?php } ?>
                                             </tbody>

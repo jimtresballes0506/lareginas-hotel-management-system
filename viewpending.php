@@ -104,7 +104,7 @@ if ($successParam === 'true') {
         Total Price (12% VAT tax included): ₱$totalPrices";
 
         // Send the email
-        $mail->send();
+        // $ ->send();
             }
         }
 
@@ -122,17 +122,33 @@ $bookings = $crud->getAllRecords('tbl_booking', $condition);
 
 // Check if the Confirm button is clicked
 if(isset($_GET['submit'])) {
+    
     $id = isset($_GET['id']) ? $_GET['id'] : null;
 
-    if ($id) {
-        $data = array(
-            'status' => "Confirmed"
-        );
+    // Find the specific booking record
+    $selectedBooking = null;
+    foreach ($bookings as $booking) {
+        if ($booking['booking_id'] == $id) {
+            $selectedBooking = $booking;
+            break;
+        }
+    }
+
+    if ($selectedBooking) {
+
+        $room_id = $selectedBooking['room_id'];
+
+        $data = array('status' => 'Confirmed');
+        $data1 = array('status' => 'Occupied');
 
         $tableName = "tbl_booking";
+        $table = 'tbl_room';
+        
         $cond = "booking_id = $id";
+        $cond1 = "room_id = $room_id";
 
         $crud->updateData($tableName, $cond, $data);
+        $crud->updateData($table, $cond1, $data1);
         
         // Redirect or perform other actions after updating status
         echo '<script type="text/javascript">window.location.href = "viewpending.php?success=true&id=' . $id . '";</script>';
@@ -196,9 +212,6 @@ if(isset($_GET['id'])){
                                                     <th>Guest Count</th>
                                                     <th>Check In Date</th>
                                                     <th>Check Out Date</th>
-                                                    <th>Amenities</th>
-                                                    <th>Food</th>
-                                                    <th>Extra Item</th>
                                                     <th>Category</th>
                                                     <th>Status</th>
                                                     <th class="text-center">Actions</th>
@@ -225,9 +238,6 @@ if(isset($_GET['id'])){
                                                     <td style="text-align:center;"><?php echo $record['guest_count']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['c_in_date']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['c_out_date']; ?></td>
-                                                    <td style="text-align:center;"><?php echo $record['amenities']; ?></td>
-                                                    <td style="text-align:center;"><?php echo $record['foods']; ?></td>
-                                                    <td style="text-align:center;"><?php echo $record['items']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['category']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['status']; ?></td>
                                                     <td>

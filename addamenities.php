@@ -10,13 +10,15 @@ require_once "db/config.php";
 
 if(isset($_POST['submit'])){
 
-    $amenities_name = $_POST['amenities_name'];
+    $amenities_name  = $_POST['amenities_name'];
     $amenities_price = $_POST['amenities_price'];
+    $amenities_desc = $_POST['amenities_desc'];
 
     $data = array(
-        'amenities_name' => $amenities_name,
+        'amenities_name'  => $amenities_name,
         'amenities_price' => $amenities_price,
-        'status' => "Available"
+        'amenities_desc'  => $amenities_desc,
+        'status'          => "Available"
     );
 
     $tableName = 'tbl_amenities';
@@ -64,9 +66,11 @@ if(isset($_POST['submit'])){
                                     <div class="basic-form">
                                         <form method ="post" action="">
                                             <div class="form-group">
-                                                <input type="text" class="form-control input-default " name="amenities_name" placeholder="Amenities">
+                                                <input type="text" class="form-control input-default " name="amenities_name" placeholder="Amenities"required>
                                                 <br>
-                                                <input type="text" class="form-control input-default " name="amenities_price"  placeholder="Price">
+                                                <input type="text" class="form-control input-default " name="amenities_price"  placeholder="Price"required oninput="this.value = this.value.replace(/[^0-9]/g, '')" >
+                                                <br>
+                                                <input type="text" class="form-control input-default " name="amenities_desc"  placeholder="Amenities Description" required>
                                                 <br>
                                                 <input type="submit" name="submit" class="btn btn-success m-b-10 m-l-5" value="Add">
                                             </div>

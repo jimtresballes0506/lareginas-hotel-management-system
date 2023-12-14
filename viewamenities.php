@@ -19,13 +19,15 @@ if (isset($_POST['saveBtn'])) {
 
     $amenities_name         = $_POST['amenities_name'];
     $amenities_price        = $_POST['amenities_price'];
-    $amenities_status        = $_POST['amenities_status'];
+    $amenities_desc         = $_POST['amenities_desc'];
+    $status                 = $_POST['status'];
 
     
     $dataToUpdate = array(
         'amenities_name'      => $amenities_name,
         'amenities_price'     => $amenities_price,
-        'status'              => $amenities_status,
+        'amenities_desc'      => $amenities_desc,
+        'status'              => "Available"    
     );
     
     $cond = "amenities_id = '{$id}'";
@@ -104,15 +106,20 @@ if(isset($_GET['id'])){
                                                 <tr>
                                                     <th>Amenities</th>
                                                     <th>Price</th>
+                                                    <th>Description</th>
                                                     <th>Status</th>
                                                     <th class="text-center">Actions</th>
                                                 </tr>
                                             </thead>
                                                <tbody>
-                                            <?php foreach ($amenities as $activity) { ?>
+                                            <?php foreach ($amenities as $activity) { 
+
+                                                    $amenities = $activity['amenities_id'];
+                                                ?>
                                                     <tr>
                                                         <td><?php echo $activity['amenities_name']; ?></td>
                                                         <td><?php echo $activity['amenities_price']; ?></td>
+                                                        <td><?php echo $activity['amenities_desc']; ?></td>
                                                         <td><?php echo $activity['status']; ?></td>
                                                         <style>.actions{display: flex;}</style>
                                                         <td class="actions">
@@ -233,7 +240,7 @@ if(isset($_GET['id'])){
                 if (deletionSuccessful) {
                     Swal.fire({
                         title: 'Deleted!',
-                        text: 'Your food has been archived.',
+                        text: 'Your amenities has been archived.',
                         icon: 'success'
                     });
 
@@ -245,7 +252,7 @@ if(isset($_GET['id'])){
                 } else {
                     Swal.fire({
                         title: 'Error!',
-                        text: 'Failed to delete the food.',
+                        text: 'Failed to delete the amenities.',
                         icon: 'error'
                     });
                 }

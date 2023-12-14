@@ -10,6 +10,7 @@ class ProductCRUD {
         }
     }
 
+
     public function getLatestId($tableName) {
         $tableName = $this->db->real_escape_string($tableName);
     
@@ -195,8 +196,6 @@ class ProductCRUD {
             return false;
         }
     }
-
-
     
 }
 

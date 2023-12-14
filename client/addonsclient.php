@@ -117,6 +117,12 @@ if (isset($_POST['submit'])) {
                             </div>
                         </div>
                         <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-body"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                        <style>.lglogo{display: block; margin-left: auto; margin-right: auto;}</style>
                             <img class="lglogo" src="assets/images/lglogo.png" alt=""/>
                         </div>
                     </div>

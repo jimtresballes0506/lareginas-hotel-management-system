@@ -19,12 +19,14 @@ if (isset($_POST['saveBtn'])) {
     $food_name       = $_POST['food_name'];
     $food_price      = $_POST['food_price'];
     $food_status     = $_POST['food_status'];
+    $food_desc       = $_POST['food_desc'];
 
     
     $dataToUpdate = array(
         'food_name'     => $food_name,
         'food_price'    => $food_price,
         'status'        => $food_status,
+        'food_desc'     => $food_desc,
     );
     
     $cond = "food_id = '{$id}'";
@@ -103,7 +105,8 @@ if(isset($_GET['id'])){
                                                 <tr>
                                                     <th>Name of Food</th>
                                                     <th>Price</th>
-                                                     <th>Status</th>
+                                                    <th>Description</th>
+                                                    <th>Status</th>
                                                     <th class="text-center">Actions</th>
                                                 </tr>
                                             </thead>
@@ -116,6 +119,7 @@ if(isset($_GET['id'])){
                                                     <tr>
                                                         <td><?php echo $food['food_name']; ?></td>
                                                         <td><?php echo $food['food_price']; ?></td>
+                                                        <td><?php echo $food['food_desc']; ?></td>
                                                         <td><?php echo $food['status'];?></td>
                                                         <style>.actions{display: flex;}</style>
                                                         <td class = "actions">

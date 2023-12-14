@@ -62,13 +62,7 @@ $bookings = $crud->getAllRecords('tbl_booking', $condition);
                                                     <th>Check In Date</th>
                                                     <th>Check In Time</th>
                                                     <th>Check Out Date</th>
-                                                    <th>Amenities</th>
-                                                    <th>Food</th>
-                                                    <th>Extra Item</th>
-                                                    <th>Additional Amenities</th>
-                                                    <th>Additional Food</th>
-                                                    <th>Additional Item</th>
-                                                    <th>Category</th>
+                                                    <th>Booking Type</th>
                                                 </tr>
                                             </thead>
                                             
@@ -93,12 +87,6 @@ $bookings = $crud->getAllRecords('tbl_booking', $condition);
                                                     <td style="text-align:center;"><?php echo $record['c_in_date']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['c_in_time']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['c_out_date']; ?></td>
-                                                    <td style="text-align:center;"><?php echo $record['amenities']; ?></td>
-                                                    <td style="text-align:center;"><?php echo $record['foods']; ?></td>
-                                                    <td style="text-align:center;"><?php echo $record['items']; ?></td>
-                                                    <td style="text-align:center;"><?php echo $record['additional_amenities']; ?></td>
-                                                    <td style="text-align:center;"><?php echo $record['additional_foods']; ?></td>
-                                                    <td style="text-align:center;"><?php echo $record['additional_items']; ?></td>
                                                      <td style="text-align:center;"><?php echo $record['category']; ?></td>
                                                 </tr>
                                             <?php 

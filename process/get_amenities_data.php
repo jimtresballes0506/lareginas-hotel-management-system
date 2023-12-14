@@ -16,6 +16,10 @@ if(isset($_GET['id'])) {
                         <label for="amenities_price">Amenities Price:</label>
                         <input type="text" class="form-control input-default" name="amenities_price" value="' . $amenities_info['amenities_price'] . '" required>
                         <br>
+                        <input type="hidden" name="amenities_desc" id="amenities_desc" value="' . $amenities_info['amenities_desc'] . '">
+                        <label for="amenities_desc">Amenities Description:</label>
+                        <input type="text" class="form-control input-default" name="amenities_desc" value="' . $amenities_info['amenities_desc'] . '" required>
+                        <br>
                           <label for="amenities_status">Amenities Status:</label>
                         <div class="col-sm-12">
                             <select class="form-control" name="amenities_status">

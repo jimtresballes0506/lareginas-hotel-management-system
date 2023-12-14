@@ -16,6 +16,10 @@ if(isset($_GET['id'])) {
                         <label for="food_price">Food Price:</label>
                         <input type="text" class="form-control input-default" name="food_price" value="' . $food_info['food_price'] . '" required>
                         <br>
+                        <input type="hidden" name="food_desc" id="food_desc" value="' . $food_info['food_desc'] . '">
+                        <label for="food_desc">Food Description:</label>
+                        <input type="text" class="form-control input-default" name="food_desc" value="' . $food_info['food_desc'] . '" required>
+                        <br>
                         <label for="food_status">Food Status:</label>
                         <div class="col-sm-12">
                             <select class="form-control" name="food_status">

@@ -5,8 +5,8 @@ require_once "includesclient/sidebarclient.php";
 require_once "db/config.php";
 
 // Get all records from the 'products' table
-$condition = 'status = 1';
-$amenities = $crud->getAllRecords('tbl_amenities');
+$condition = 'status = "Available"';
+$amenities = $crud->getAllRecords('tbl_amenities', $condition);
 
 ?>
     <div class="content-wrap">
@@ -50,6 +50,7 @@ $amenities = $crud->getAllRecords('tbl_amenities');
                                                 <tr>
                                                     <th>Amenities</th>
                                                     <th>Price</th>
+                                                    <th>Amenities Description</th>
                                                 </tr>
                                             </thead>
                                                <tbody>
@@ -57,6 +58,7 @@ $amenities = $crud->getAllRecords('tbl_amenities');
                                                     <tr>
                                                         <td><?php echo $activity['amenities_name']; ?></td>
                                                         <td><?php echo $activity['amenities_price']; ?></td>
+                                                        <td><?php echo $activity['amenities_desc']; ?></td>
                                                     </tr>
                                             <?php } ?>
                                             </tbody>

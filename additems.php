@@ -10,11 +10,13 @@ require_once "db/config.php";
 if(isset($_POST['submit'])){
 
     $item_name 		  = $_POST['item_name'];
-    $item_price       = $_POST['item_price'];  
+    $item_price       = $_POST['item_price'];
+    $item_desc      = $_POST['item_desc'];    
 
     $data = array(
         'name'  		 => $item_name,
         'price'      	 => $item_price,
+        'item_desc'        => $item_desc,
         'status'         => "Available", 
     );
     $tableName = 'tbl_items';
@@ -63,9 +65,11 @@ if(isset($_POST['submit'])){
                                     <form method="post" action="">
                                         <form method ="post" action="">
                                             <div class="form-group">
-                                                <input type="text" class="form-control input-default " placeholder="Item Name" name="item_name">
+                                                <input type="text" class="form-control input-default " placeholder="Item Name" name="item_name" required>
                                                 <br>
-                                                <input type="text" class="form-control input-default " placeholder="Item Price" name="item_price">
+                                                <input type="text" class="form-control input-default " placeholder="Item Price" name="item_price" required oninput="this.value = this.value.replace(/[^0-9]/g, '')" >
+                                                <br>
+                                                <input type="text" class="form-control input-default " placeholder="Item Description" name="item_desc" required>
                                                 <br>
                                                 <input type="submit" name="submit" class="btn btn-success btn-sm m-b-10 m-l-5" value="Confirm">
                                             </div>

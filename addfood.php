@@ -10,13 +10,15 @@ require_once "db/config.php";
 
 if(isset($_POST['submit'])){
 
-    $food_name = $_POST['food_name'];
-    $food_price = $_POST['food_price'];
+    $food_name      = $_POST['food_name'];
+    $food_price     = $_POST['food_price'];
+    $food_desc      = $_POST['food_desc'];
 
     $data = array(
-        'food_name' => $food_name,
-        'food_price' => $food_price,
-        'status' => "Available"
+        'food_name'     => $food_name,
+        'food_price'    => $food_price,
+        'food_desc'     => $food_desc,
+        'status'        => "Available"
     );
 
     $tableName = 'tbl_foods';
@@ -64,9 +66,11 @@ if(isset($_POST['submit'])){
                                     <div class="basic-form">
                                         <form method ="post" action="">
                                             <div class="form-group">
-                                                <input type="text" class="form-control input-default " name="food_name" placeholder="Name of Food">
+                                                <input type="text" class="form-control input-default " name="food_name" placeholder="Name of Food"required>
                                                 <br>
-                                                <input type="text" class="form-control input-default " name="food_price"  placeholder="Price">
+                                                <input type="text" class="form-control input-default " name="food_price"  placeholder="Price"required oninput="this.value = this.value.replace(/[^0-9]/g, '')" >
+                                                <br>
+                                                <input type="text" class="form-control input-default " name="food_desc" placeholder="Food Description"required>
                                                 <br>
                                                 <input type="submit" name="submit" class="btn btn-success m-b-10 m-l-5" value="Add">
                                             </div>

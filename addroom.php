@@ -7,22 +7,51 @@ require_once "includes/header.php";
 require_once "includes/sidebar.php";
 require_once "db/config.php";
 
-if(isset($_POST['submit'])){
-
-    $room_category  = $_POST['room_category'];
-    $room_num       = $_POST['room_num'];
+if (isset($_POST['submit'])) {
+    // Your form data
+    $room_category   = $_POST['room_category'];
+    $room_num        = $_POST['room_num'];
     $room_price      = $_POST['room_price'];
+    $room_desc       = $_POST['room_desc'];
+    $room_guestcount = $_POST['room_guestcount'];
 
-    $data = array(
-        'room_category'  => $room_category,
-        'room_num'       => $room_num,
-        'room_price'       => $room_price,
-        'status'         => "Available", 
-    );
-    $tableName = 'tbl_room';
-    $crud->createRecord($tableName, $data);
+        // Check if a file is selected for upload
+        if (isset($_FILES['room_image']) && $_FILES['room_image']['error'] === UPLOAD_ERR_OK) {
+            $fileTmpPath = $_FILES['room_image']['tmp_name'];
+            $fileName = $_FILES['room_image']['name'];
 
-    echo '<script type="text/javascript">window.location.href = "addroom.php?success=true";</script>';
+            // Set the upload destination directory
+            $uploadDir = "uploads/";
+
+            // Specify the path to move the uploaded file
+            $destPath = $uploadDir . $fileName;
+
+            // Move the uploaded file to the specified directory
+            if (move_uploaded_file($fileTmpPath, $destPath)) {
+                // File upload successful, insert data into the database
+                $data = array(
+                    'room_category'     => $room_category,
+                    'room_num'          => $room_num,
+                    'room_price'        => $room_price,
+                    'room_desc'         => $room_desc,
+                    'room_guestcount'   => $room_guestcount,
+                    'status'            => "Available",
+                    'room_image'        => $destPath,
+                );
+
+                $tableName = 'tbl_room';
+                $crud->createRecord($tableName, $data);
+
+                echo '<script type="text/javascript">window.location.href = "addroom.php?success=true";</script>';
+            } else {
+                // File upload failed
+                echo "File upload failed.";
+            }
+        } else {
+            // Handle the case where no file is selected
+            echo "No image selected.";
+        }
+    
 }
 ?>
 
@@ -62,25 +91,38 @@ if(isset($_POST['submit'])){
 
                                 <div class="card-body">
                                     <div class="basic-form">
-                                    <form method="post" action="">
-                                        <form method ="post" action="">
-                                            <div class="form-group">
-                                            <div class="row">
-                                                        <label class="col-sm-3 control-label form-size">Room Category</label>
-                                                        <div class="col-sm-9">
-                                                            <select class="form-control" name="room_category">
-                                                                <option>Standard</option>
-                                                                <option>VIP</option>
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <input type="text" class="form-control input-default " placeholder="Room No." name="room_num">
-                                                <br>
-                                                <input type="text" class="form-control input-default " placeholder="Room Price" name="room_price">
-                                                <br>
-                                                <input type="submit" name="submit" class="btn btn-success btn-sm m-b-10 m-l-5" value="Confirm">
-                                        </form>
+                                        <form method="post" action="addroom.php" enctype="multipart/form-data">
+    <div class="form-group">
+        <label for="room_category">Type of Room</label>
+        <input type="text" class="form-control input-default" placeholder="Type of Room" name="room_category" required>
+    </div>
+    <div class="form-group">
+        <label for="room_num">Room No.:</label>
+        <input type="text" class="form-control input-default" onblur="check_room()" placeholder="Room No." id="room_num" name="room_num" required>
+    </div>
+   <div class="form-group">
+    <label for="room_price">Room Price:</label>
+    <input type="text" class="form-control input-default" placeholder="Room Price" name="room_price" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+</div>
+    <div class="form-group">
+        <label for="room_desc">Room Description:</label>
+        <input type="text" class="form-control input-default" placeholder="Room Description" name="room_desc" required>
+    </div>
+    <div class="form-group">
+        <label for="room_guestcount">Guest Count:</label>
+        <input type="text" class="form-control input-default" placeholder="Guest Count" name="room_guestcount" required oninput="this.value = this.value.replace(/[^0-3]/g, '')" min="0" max="3">
+    </div>
+    <div class="form-group">
+        <label for="room_image"></label>
+        <input type="file" id="room_image" name="room_image" accept="image/*" required>
+    </div>
+    <div class="form-group">
+        <input type="submit" name="submit" class="btn btn-success btn-sm m-b-10 m-l-5" value="Confirm">
+    </div>
+</form>
+
+
+
                                     </div>
                                 </div>
                             </div>
@@ -94,11 +136,11 @@ if(isset($_POST['submit'])){
         </div>
     </div>
     <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/promise-polyfill@8.2.0/dist/promise.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.6/dist/sweetalert2.all.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.8/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script>
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -117,6 +159,24 @@ if(isset($_POST['submit'])){
             }, 2000);
         }
 
+
+        
+		function check_room() {
+            
+            var room_num = $("#room_num").val();
+
+            $.ajax({
+                type: "GET",
+                url: "check_room.php", 
+                data: { room_num: room_num },
+                success: function(response) {
+                    if(response == 1){
+                        alert("Room Number already exist!");
+                        $("#room_num").val("");
+                    }
+                }
+            });
+        }
     </script>
 <?php
 require_once "includes/footer.php";

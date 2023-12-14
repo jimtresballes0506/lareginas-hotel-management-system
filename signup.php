@@ -10,6 +10,10 @@ if(isset($_POST['signup'])){
 
     if ($password == $cpassword){
 
+      $existingUser = $crud->checkExistingUser($username);
+
+      if (!$existingUser) {
+
         $data = array(
             'username' => $username,
             'password' => $password,
@@ -17,11 +21,12 @@ if(isset($_POST['signup'])){
 
         $tableName = 'tbl_users';
         $crud->createRecord($tableName, $data);
+
         echo '<script type="text/javascript">window.location.href = "signup.php?success=true";</script>';
     }else{
         echo '<script type="text/javascript">window.location.href = "signup.php?success=false";</script>';
     }
-
+  }
 }
 ?>
 
@@ -178,7 +183,7 @@ if(isset($_POST['signup'])){
     <h2>Sign-up Form</h2>
       <div class="form-group">
         <label for="username">Username:</label>
-        <input type="text" id="username" name="username" autocomplete="off" placeholder="Enter your username" autofocus required>
+        <input type="text" name="username" autocomplete="off" placeholder="Enter your username" id = "username" onblur="checkUser()" autofocus required>
       </div>
       <div class="form-group">
         <label for="password">Password:</label>
@@ -196,15 +201,32 @@ if(isset($_POST['signup'])){
       </div>
     </form>
   </div>
-    <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/promise-polyfill@8.2.0/dist/promise.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.6/dist/sweetalert2.all.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.8/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   <script>
 
-const urlParams = new URLSearchParams(window.location.search);
+  function checkUser() {
+     
+  var username = $("#username").val();
+
+      $.ajax({
+          type: "GET",
+          url: "process/check_user.php", 
+          data: { username: username },
+          success: function(response) {
+              if(response == 1){
+                  alert("Username already exist!");
+                  $("#username").val("");
+              }
+          }
+      });
+  }
+
+  const urlParams = new URLSearchParams(window.location.search);
     const successParam = urlParams.get('success');
 
     if (successParam === 'true') {
@@ -222,25 +244,12 @@ const urlParams = new URLSearchParams(window.location.search);
     } else if(successParam === 'false'){
         Swal.fire({
             title: 'Failed!',
-            text: 'Please make sure you confirm your password.',
+            text: 'User exist or Password do not match!.',
             icon: 'warning'
         });
     }
 
 </script>
-<footer>
-  <hr>
-  <p>&copy; <span id="currentYear"></span>  La' Reginas Place Management System. All rights reserved.</p>
-  <p>Developed by: J&J</p>
-</footer>
 
 </body>
 </html>
-
-<script>
-  // Get the current year
-  var currentYear = new Date().getFullYear();
-  // Update the content of the element with the current year
-  document.getElementById("currentYear").textContent = currentYear;
-
-</script>
