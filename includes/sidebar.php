@@ -45,13 +45,6 @@
                         </ul>
                     </li>
 
-                    <li><a class="sidebar-sub-toggle"><i class="fa-solid fa-bell-concierge"></i> Extra Items <span
-                                class="sidebar-collapse-icon ti-angle-down"></span></a>
-                        <ul>
-                            <li><a href="additems.php">Add Extra Items</a></li>
-                            <li><a href="viewitems.php">View Extra Items</a></li>
-                        </ul>
-                    </li>
                     <li><a href="viewhistory.php"><i class="ti-time"></i> History</a></li>
                 </ul>
             </div>

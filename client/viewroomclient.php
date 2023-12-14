@@ -71,13 +71,12 @@ $rooms = $crud->getAllRecords('tbl_room', $condition);
             }
             ?>
         </td>
-        <td><?php echo $room['room_category']; ?></td>
-        <td><?php echo $room['room_num']; ?></td>
-        <td><?php echo $room['room_price']; ?></td>
-        <td><?php echo $room['room_guestcount']; ?></td>
-        <td><?php echo $room['status']; ?></td>
-        
-        <td><?php echo $room['room_desc']; ?></td>
+        <td><strong><?php echo $room['room_category']; ?></strong></td>
+        <td><strong><?php echo $room['room_num']; ?></strong></td>
+        <td><strong><?php echo $room['room_price']; ?></strong></td>
+        <td><strong><?php echo $room['room_guestcount']; ?></strong></td>
+        <td><strong><?php echo $room['status']; ?></strong></td>
+        <td><strong><?php echo $room['room_desc']; ?></strong></td>
     </tr>
 <?php } ?>
                                             </tbody>

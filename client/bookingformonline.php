@@ -27,11 +27,15 @@ if(isset($_POST['submit'])){
     $room_id    = $_POST['room_id'];
     $category   = $_POST['category'];
     $email      = $_POST['email'];
+    $total_price = $_POST['hidden_total_price'];
+    $reference_num = $_POST['reference_num'];
+
 
     $_SESSION['booking_name'] = $name;
     $_SESSION['booking_c_in_date'] = $c_in_date;
     $_SESSION['booking_c_out_date'] = $c_out_date;
 
+    $_SESSION['room_id'] = $room_id;
 
     $data = array(
         'name'          => $name,
@@ -44,6 +48,8 @@ if(isset($_POST['submit'])){
         'room_id'       => $room_id,
         'category'      => $category,
         'email'         => $email,
+        'reference_num' => $reference_num,
+        'total_price'   => $total_price,
         'status'        => "Pending"
     );
 
@@ -51,7 +57,7 @@ if(isset($_POST['submit'])){
         $tableName = 'tbl_booking';
         $crud->createRecord($tableName, $data);
 
-    echo "<meta http-equiv='refresh' content='0;url=addonsclient.php'>";
+    echo "<meta http-equiv='refresh' content='0;url=bookingformonline.php?success=true'>";
     }
 }
 
@@ -114,29 +120,21 @@ if(isset($_POST['submit'])){
                                             <div class="form-group">
                                                  <div class="form-group">
                                                     <div class="row">
-                                                        <label class="col-sm-3 control-label form-size">Online Booking</label>
-                                                        <div class="col-sm-9">
-                                                            <select class="form-control" name="category">
-                                                               <option>Full Payment</option>
-                                                                <option>Reservation</option>
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
                                                         <label class="col-sm-3 control-label form-size">Rooms</label>
                                                         <div class="col-sm-9">
-                                                            <select class="form-control" name="room_id" required>
+                                                            <select class="form-control" id="room_id" name="room_id" required>
                                                             <option selected="selected">Please Choose Room</option>
                                                             <?php foreach ($rooms as $room) { ?>
                                                             <tr>
                                                             <option value="<?php echo $room['room_id']; ?>">
-                                                            <?php echo $room['room_num']. " - " .$room['room_category']." - ".$room['room_price']."PHP"; ?></td>
+                                                            <?php echo $room['room_num']. " - " .$room['room_category']." - ₱".$room['room_price']?></td>
                                                                         </tr>
                                                                 <?php } ?>
                                                             </select>
                                                         </div>
                                                     </div>
                                                 </div>
+                                                <input type="hidden" id="hidden_total_price" name="hidden_total_price" class="exclude-check" value="">
                                                 <input type="text" class="form-control input-default " placeholder="Name" name="name" required>
                                                 <br>
                                                 <input type="text" class="form-control input-default " placeholder="Address" name="address" required>
@@ -149,13 +147,13 @@ if(isset($_POST['submit'])){
                                                 <br>
                                                 <label>Check In</label>
                                                 <div class="row">
-                                                    <input type="date" class="form-control input-default col-sm-6" id="c_in_date" name="c_in_date" required>
+                                                    <input type="date" class="form-control input-default col-sm-6" id="c_in_date" name="c_in_date" required pattern="\d{4}-\d{2}-\d{2}">
                                                     <input type="time" class="form-control input-default col-sm-6" name = "c_in_time" required>
                                                 </div>
                                                 <br>
                                                 <label>Check Out</label>
                                                 <div class="row">
-                                                <input type="date" class="form-control input-default col-sm-12" id = "c_out_date" name="c_out_date" required>
+                                                <input type="date" class="form-control input-default col-sm-12" id = "c_out_date" name="c_out_date" required pattern="\d{4}-\d{2}-\d{2}">
                                                 </div>
                                             </div>
                                                 <!-- Modal -->
@@ -164,39 +162,27 @@ if(isset($_POST['submit'])){
                                                     <!-- Modal content -->
                                                     <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <h4 class="modal-title">La Reginas Place Terms and Policies</h4>
+                                                    <h4 class="modal-title">La Reginas Place Gcash Account</h4>
                                                     <span class="close" onclick="closeModal()">&times;</span>
                                                 </div>
                                                 <div class="modal-body">
-                                                    <p><strong>Reservation and Booking:</strong></p>
-                                                    <p>Reservation Confirmation:</p>
-                                                    <p>All reservations are subject to availability and confirmation by La Reginas Place. A valid credit card is required to secure a reservation.</p>
-                                                    <!-- Include the rest of the terms and policies here -->
-
-                                                    <p><strong>Privacy and Security:</strong></p>
-                                                    <p><strong>Privacy Policy:</strong></p>
-                                                    <p>Guest information is kept confidential and will not be shared with third parties.</p>
-                                                    <p><strong>Security:</strong></p>
-                                                    <p>The resort is equipped with security measures for the safety of guests. Guests are advised to use in-room safes for valuables.</p>
-
-                                                    <p><strong>Miscellaneous:</strong></p>
-                                                    <p>Cancelation of bookings within 24hours, 70% of the payment will be refunded.</p>
-                                                    <p>Cancelation of bookings within 48hours, 50% of the payment will be refunded.</p>
-                                                    <p></p>
-                                                    <p><strong>Feedback:</strong></p>
-                                                    <p>La Reginas Place welcomes guest feedback to enhance the overall experience. Please share your thoughts with our staff.</p>
-                                                    <p><strong>Changes to Terms and Policies:</strong></p>
-                                                    <p>La Reginas Place reserves the right to amend these terms and policies at any time. By making a reservation at La Reginas Place, you agree to abide by these terms and policies.</p>
-
-                                                    <p>Thank you for choosing La Reginas Place. We wish you a delightful and memorable stay!</p>
-                                                    <p><strong>La Reginas Place</strong></p>
-                                                    <p>Hinugtan, Buruanga, Aklan</p>
-                                                    <p>Contact Information: +63 900 000 0000</p>
-                                                    <p>Email: lareginasplace@yahoo.com</p>
-                                                    <p>Website: <a href="https://www.facebook.com/La-Reginas-Place" target="_blank">Facebook La Regina’s Place</a></p>
-                                                    <p>GCASH Account Number: +63 900 000 0000</p>
-                                                    <input type="submit" name="submit" class="btn btn-success btn-sm m-b-10 m-l-5" value="Accept">
-                                                    <button onclick="closeModal()" class="btn btn-danger btn-sm m-b-10 m-l-5">Decline</button>
+                                                <div class="row">
+                                                        <label class="col-sm-3 control-label form-size">Payment Type</label>
+                                                        <div class="col-sm-9">
+                                                            <select class="form-control" name="category" id="category" onchange="updatePrice()">
+                                                                <option>Full Payment</option>
+                                                                <option>Reservation</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                <h5 id="total_price_display">Please choose a Payment to display the price.</h5>
+                                                <h4 class="col-sm-12 control-label form-size">GCASH Account Number:</h4><br>
+                                                <h4 class="col-sm-12 control-label form-size">+63 900 000 0000</h4>
+                                                <label class="font-weight-bold">Reference Number</label>
+                                                    <input type="number" class="form-control input-default col-sm-12 exclude-check" name="reference_num" required><br>
+                                                    <p><input type="checkbox" class="exclude-check" id=""> By clicking confirm you are agreeing to <a href="top.php">Laregina's Terms and Policies.</a></p>
+                                                    <input type="submit" name="submit" class="btn btn-success btn-sm m-b-10 m-l-5" value="Confirm" required>
+                                                    <button onclick="closeModal()" class="btn btn-danger btn-sm m-b-10 m-l-5">Cancel</button>
                                             </form>
                                             </div>
                                         </div>
@@ -216,8 +202,50 @@ if(isset($_POST['submit'])){
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.6/dist/sweetalert2.all.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
+
+    function updatePrice() {
+        
+        var roomDropdown = document.getElementById('room_id');
+        var selectedRoom = roomDropdown.options[roomDropdown.selectedIndex];
+
+        var totalPriceElement = document.getElementById('total_price_display');
+
+        var room_id = selectedRoom.value;
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '../process/get_price.php', true);
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                var response = JSON.parse(xhr.responseText);
+                
+                var updatedPrice = response.price;
+
+                var checkInDate = new Date(document.getElementById('c_in_date').value);
+                var checkOutDate = new Date(document.getElementById('c_out_date').value);
+
+                var payment = document.getElementById('category').value;
+
+                var durationInDays = Math.ceil((checkOutDate - checkInDate) / (1000 * 60 * 60 * 24));
+
+                var totalPrice = updatedPrice * durationInDays;
+
+                document.getElementById('hidden_total_price').value = totalPrice;
+
+                if (payment != "Full Payment"){
+                    totalPriceElement.innerText = "Price to send: ₱" + totalPrice/2;
+                }else{
+                    totalPriceElement.innerText = "Price to send: ₱" + totalPrice;
+                }
+                
+                
+            }
+        };
+        xhr.send('room_id=' + room_id);
+    }
+
 
     function showModal() {
         if (checkAllInputsNotEmpty() && checkDate()){
@@ -226,11 +254,13 @@ if(isset($_POST['submit'])){
     }
 
     function closeModal() {
+        event.preventDefault()
+
         $('#myModal').modal('hide');
     }
 
     function checkAllInputsNotEmpty() {
-        var allInputs = document.querySelectorAll('input');
+        var allInputs = document.querySelectorAll('input:not(.exclude-check)');
         
         for (var i = 0; i < allInputs.length; i++) {
             if (allInputs[i].value.trim() === '') {
@@ -283,6 +313,28 @@ if(isset($_POST['submit'])){
 
             return (checkOutDateTime - checkInDateTime) >= oneDay;
         }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const successParam = urlParams.get('success');
+
+    if (successParam === 'true') {
+        // Show confirmation dialog using SweetAlert
+        Swal.fire({
+            title: 'Success!',
+            text: 'Would you like to avail some addons?',
+            icon: 'success',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Redirect if "Yes" is clicked
+                window.location.href = "addonsclient.php";
+            } else {
+                window.location.href = "client.php";
+            }
+        });
+    }
 </script>
 <?php
 require_once "includesclient/footerclient.php";

@@ -4,10 +4,24 @@ require_once "includesclient/headerclient.php";
 require_once "includesclient/sidebarclient.php";
 require_once "db/config.php";
 
-$condition = 'category = "Beverage"';
-$beverages = $crud->getAllRecords('tbl_addons' , $condition);
+// Get all records from the 'products' table
+$condition = 'status = "Available"';
+
+$addons = $crud->getAllRecords('tbl_addons' , $condition);
 
 ?>
+<style>
+
+.img-fluid {
+    width: 120px;
+    height: 80px;
+    margin-left: 1px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+</style>
     <div class="content-wrap">
         <div class="main">
             <div class="container-fluid">
@@ -25,7 +39,7 @@ $beverages = $crud->getAllRecords('tbl_addons' , $condition);
                             <div class="page-title">
                                 <ol class="breadcrumb">
                                     <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
-                                    <li class="breadcrumb-item active">View Beverages</li>
+                                    <li class="breadcrumb-item active">View Add-ons</li>
                                 </ol>
                             </div>
                         </div>
@@ -39,7 +53,7 @@ $beverages = $crud->getAllRecords('tbl_addons' , $condition);
                         <div class="col-lg-6">
                             <div class="card">
                                 <div class="card-title">
-                                    <h4>Beverages Details</h4>
+                                    <h4>Available Items </h4>
                                     
                                 </div>
                                 <div class="card-body">
@@ -47,17 +61,32 @@ $beverages = $crud->getAllRecords('tbl_addons' , $condition);
                                         <table class="table table-bordered">
                                             <thead>
                                                 <tr>
-                                                    <th>Name of Beverage</th>
+                                                    <th>Image</th>
+                                                    <th>Name</th>
                                                     <th>Price</th>
-                                                    <th>Beverage Description</th>
+                                                    <th>Description</th>
+                                                    <th>Category</th>
                                                 </tr>
                                             </thead>
-                                            <tbody>    
-                                            <?php foreach ($beverages as $beverage) { ?>
+                                            <tbody>
+                                            <?php foreach ($addons as $addon) { ?>
                                                     <tr>
-                                                        <td><?php echo $beverage['addon_name']; ?></td>
-                                                        <td><?php echo $beverage['addon_price']; ?></td>
-                                                        <td><?php echo $beverage['addon_desc']; ?></td>
+                                                      <td>
+    <?php
+    // Display room image if available
+    if (!empty($addon['addon_img'])) {
+        $imagePath = "../" . $addon['addon_img'];
+        echo '<img src="' . $imagePath . '" class="img-fluid" style="max-width: 120px;" alt="Addon Image">';
+    } else {
+        echo 'No Image';
+    }
+    ?>
+</td>
+
+                                                        <td><strong><?php echo $addon['addon_name']; ?></strong></td>
+                                                        <td><strong><?php echo $addon['addon_price']; ?></strong></td>
+                                                        <td><strong><?php echo $addon['addon_desc']; ?></strong></td>
+                                                        <td><strong><?php echo $addon['category']; ?></strong></td>
                                                     </tr>
                                             <?php } ?>
                                             </tbody>
@@ -76,4 +105,5 @@ $beverages = $crud->getAllRecords('tbl_addons' , $condition);
     </div>
 <?php
 require_once "includesclient/footerclient.php";
+
 ?>

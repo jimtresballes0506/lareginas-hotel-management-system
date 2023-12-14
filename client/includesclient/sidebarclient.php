@@ -20,15 +20,7 @@ $name = $_SESSION["fullname"];
 
                     <li><a href="viewroomclient.php"><i class="fa-solid fa-door-closed"></i>View Room</a></li>
 
-                    <li><a href="viewfoodclient.php"><i class="fa-solid fa-burger"></i>View Foods</a></li>
-
-                    <li><a href="viewbeverageclient.php"><i class="fa-solid fa-cocktail"></i>View Beverages</a></li>
-
-                    <li><a href="viewamenitiesclient.php"><i class="fa-solid fa-sun"></i>View Amenities</a></li>
-            
-                    <li><a href="viewservicesclient.php"><i class="fa-solid fa-bell-concierge"></i>View Services</a></li>
-
-                    <li><a href="viewitemsclient.php"><i class="ti-mobile"></i>View Extra Items</a></li>
+                    <li><a href="viewaddonsclient.php"><i class="fas fa-shopping-cart"></i>View Add-ons</a></li>
 
                     <li><a href="history.php"><i class="ti-search"></i>About Us</a></li>
 

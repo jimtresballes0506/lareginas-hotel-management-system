@@ -9,19 +9,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['addon_id'])) {
     // Assuming you have an 'addon_id' parameter in the AJAX request
     $addon_id = $_POST['addon_id'];
     $quantity = $_POST['quantity'];
+    $room_id  = $_POST['room_id'];
 
-    
 
-    $existingAddon = $crud->getOneRecord('temp_purchase', 'addon_id', $addon_id);
-
-    if ($existingAddon) {
-        // Update the quantity if the addon is already in the cart
-        $newQuantity = $existingAddon['quantity'] + $quantity;
-        $crud->update('temp_purchase', 'addon_id', $addon_id, ['quantity' => $newQuantity]);
-
-        // Return a response (You can customize this based on your needs)
-        echo json_encode(['success' => true, 'message' => 'Addon quantity updated in the cart']);
-    } else {
         // Fetch the addon details from the database
         $addon = $crud->getOneRecord('tbl_addons', 'addon_id', $addon_id);
 
@@ -29,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['addon_id'])) {
             // Add a new record to temp_purchase
             $addonData = array(
                 'addon_id' => $addon['addon_id'],
+                'room_id' => $room_id,
                 'addon_name' => $addon['addon_name'],
                 'price' => $addon['addon_price'],
                 'quantity' => $quantity
@@ -42,5 +33,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['addon_id'])) {
             echo json_encode(['success' => false, 'message' => 'Addon not found']);
         }
     }
-} 
 ?>

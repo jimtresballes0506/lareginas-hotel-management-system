@@ -109,7 +109,7 @@ if(isset($_GET['id'])){
                 <!-- Main section below! -->
                 <section id="main-content">
                     <div class="row">
-                        <div class="col-lg-8">
+                        <div class="col-lg-12">
                             <div class="card">
                                 <div class="card-title">
                                     <h4>Room Details</h4>

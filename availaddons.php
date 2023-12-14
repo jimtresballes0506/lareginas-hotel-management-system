@@ -9,7 +9,11 @@ require_once "db/config.php";
 
 $addons = $crud->getAllRecords('tbl_addons');
 
+$room_id = $_GET['id'];
+
 ?>
+
+<input type="hidden" id="room_id" value="<?php echo $room_id; ?>">
 
 <div class="content-wrap">
         <div class="main">
@@ -77,16 +81,25 @@ $addons = $crud->getAllRecords('tbl_addons');
                                                     <th>Name</th>
                                                     <th>Quantity</th>
                                                     <th>Price</th>
+                                                    <th>Subtotal</th>
                                                     <th>Actions</th>
                                                 </tr>
                                             </thead>
-                                            <tbody></tbody>
+                                            <tbody>
+                                                
+                                            </tbody>
                                         </table>
                                     </div>
-                            </div>
+                                </div>
+
+                                <div class="card-footer text-right">
+                                    <button type="button" class="btn-checkout btn btn-success">Checkout</button>
+                                </div>
+
                         </div>
                         </div>
                         <div class="col-lg-12">
+                            <style>.lglogo{display: block; margin-left: auto; margin-right: auto;}</style>
                             <img class="lglogo" src="assets/images/lglogo.png" alt=""/>
                         </div>
                     </div>
@@ -100,6 +113,26 @@ $addons = $crud->getAllRecords('tbl_addons');
 
 <script>
 
+    $(document).ready(function() {
+    $(document).on("click", ".btn-checkout", function() {
+
+        var room_id = $("#room_id").val();
+
+        $.ajax({
+            url: 'process/checkout.php',
+            method: 'GET',
+            data: { id: room_id },
+            dataType: 'json',
+            success: function(response) {
+                if(response == 1){
+                    window.location.href = 'viewclient.php?success=true';
+                }
+            }
+        });
+    });
+});
+
+
 $(document).ready(function() {
         // Fetch data using Ajax
         $.ajax({
@@ -107,24 +140,23 @@ $(document).ready(function() {
             method: 'GET',
             dataType: 'json',
             success: function(data) {
-                // Check if the data is an array
+
                 if (Array.isArray(data)) {
                     // Populate the table with fetched data
                     var tbody = $('#dataTable tbody');
                     $.each(data, function(index, item) {
 
-                        totalPrice = item.quantity * item.price
+                        totalPrice = item.qty * item.price
 
                         var row = '<tr>' +
                             '<td>' + item.addon_name + '</td>' +
-                            '<td>' + item.quantity + '</td>' +
-                            '<td>' + totalPrice + '</td>' +
-                            '<td><button type="button" class="btn btn-danger btn-add m-b-10 m-l-5" data-addon-id="' + item.addon_id + '">Remove</button></td>' +
+                            '<td>' + item.qty + '</td>' +
+                            '<td class="text-right">' + item.price + '</td>' +
+                            '<td class="text-right">' + totalPrice.toFixed(2) + '</td>' +
+                            '<td><button type="button" class="btn-delete btn btn-danger btn-add m-b-10 m-l-5" data-addon-id="' + item.addon_id + '">Remove</button></td>' +
                             '</tr>';
                         tbody.append(row);
                     });
-                } else {
-                    alert('Invalid data format');
                 }
             },
             error: function() {
@@ -132,6 +164,32 @@ $(document).ready(function() {
             }
         });
     });
+
+    $(document).ready(function() {
+    $(document).on("click", ".btn-delete", function() {
+        var addonId = $(this).data('addon-id');
+        if (addonId) {
+
+            $.ajax({
+            url: "process/delete_temp.php",
+            method: "GET",
+            data: { id: addonId },
+            dataType: "json",
+            success: function(response) {
+                location.reload()
+            },
+            error: function(xhr, status, error) {
+                console.error('Error deleting addon:', error);
+            }
+        });
+        } else {
+            console.error('Addon ID not found.');
+        }
+    });
+});
+
+
+
 
 // JavaScript code to handle the "Add" button click
 $(document).ready(function() {
@@ -141,26 +199,25 @@ $(document).ready(function() {
 
         var quantity = prompt('Enter quantity:', '1');
 
+        var room_id = $("#room_id").val();
+
+        if (quantity != null) {
+
         // Send an AJAX request to add the addon to the cart
         $.ajax({
             url: 'process/add_to_cart.php',
             method: 'POST',
-            data: { addon_id: addonId, quantity: quantity},
+            data: { addon_id: addonId, quantity: quantity, room_id: room_id},
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    // Show a success message using SweetAlert2
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Success!',
-                        text: response.message
-                    });
 
                     location.reload();
 
 
                     // Optionally, you can update the cart table in the HTML dynamically
                     // (e.g., by appending a new row to the cart table)
+                    
                 } else {
                     // Show an error message using SweetAlert2
                     Swal.fire({
@@ -179,6 +236,8 @@ $(document).ready(function() {
                 });
             }
         });
+
+    }
     });
 });
 </script>

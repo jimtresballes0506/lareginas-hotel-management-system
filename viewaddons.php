@@ -1,54 +1,59 @@
 <?php
 session_start();
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 
 require_once "process/admin.php";
 require_once "db/db.php";
 require_once "includes/header.php";
 require_once "includes/sidebar.php";
 require_once "db/config.php";
-
+ 
 $condition = 'status = "Available"';
-$addons = $crud->getAllRecords('tbl_addons', $condition);
+$addons = $crud->getAllRecords('tbl_addons');
 
 if (isset($_POST['saveBtn'])) {
+
     $id = $_POST['addon_id'];
+ 
     $tableName = 'tbl_addons';
 
-    $addon_name = $_POST['addon_name'];
-    $addon_price = $_POST['addon_price'];
-    $category = $_POST['category'];
+    $category       = $_POST['category'];
+    $addon_name     = $_POST['addon_name'];
+    $addon_price    = $_POST['addon_price'];
+    $addon_desc     = $_POST['addon_desc'];
+    $old_pic        = $_POST['addon_img'];
 
-    if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
-        $fileTmpPath = $_FILES['image']['tmp_name'];
-        $fileName = $_FILES['image']['name'];
+    $pic = "";
 
+    if (isset($_FILES['addon_img']) && $_FILES['addon_img']['error'] === UPLOAD_ERR_OK && $_FILES['addon_img']['size'] > 0) {
+        $fileTmpPath = $_FILES['addon_img']['tmp_name'];
+        $fileName = $_FILES['addon_img']['name'];
+        $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
+
+        $uniqueFileName = uniqid('image_') . '.' . $fileExtension;
         $uploadDir = "uploads/";
-        $destPath = $uploadDir . $fileName;
+        $destPath = $uploadDir . $uniqueFileName;
+        $pic = $destPath;
+        unlink($old_pic);
+        move_uploaded_file($fileTmpPath, $destPath);
 
-        if (move_uploaded_file($fileTmpPath, $destPath)) {
-            $dataToUpdate = array(
-                'addon_name' => $addon_name,
-                'addon_price' => $addon_price,
-                'category' => $category,
-                'image' => $destPath
-            );
-
-            $cond = "addon_id = '{$id}'";
-
-            $insertedId = $crud->update($tableName, $cond, $dataToUpdate);
-
-            echo '<script type="text/javascript">window.location.href = "viewaddons.php?success=true";</script>';
-        } else {
-            // File upload failed
-            echo '<script type="text/javascript">window.location.href = "viewaddons.php?success=false";</script>';
-        }
     } else {
-        // Handle the case where no file is selected
-        echo "No image selected.";
+        $pic = $old_pic;
     }
+        $dataToUpdate = array(
+            'category'       => $category,
+            'addon_name'     => $addon_name,
+            'addon_price'    => $addon_price,
+            'addon_desc'     => $addon_desc,
+            'addon_img'      => $pic,
+            'status'         => "Available",
+        );
+        
+        $cond = "addon_id = '{$id}'";
+
+        $insertedId = $crud->update($tableName, $cond, $dataToUpdate);
+    echo '<script type="text/javascript">window.location.href = "viewaddons.php?success=true";</script>';
 }
+
 
 if (isset($_POST['unarchive'])) {
 
@@ -79,6 +84,26 @@ if(isset($_GET['id'])){
 }
 
 ?>
+
+<style>
+
+.img-fluid {
+    width: 150px;
+    height: 90px;
+    margin-left: 5px;
+    margin-bottom: 5px;
+    display: block;
+}
+.btn-actions button {
+    width: 80px; /* Set your desired width */
+    height: 40px; /* Set your desired height */
+    margin-top: 30px;
+    margin-right: 4px;
+    text-align: center;
+    font-size: 12px; /* Set your desired font size */
+}
+
+</style>
     <div class="content-wrap">
         <div class="main">
             <div class="container-fluid">
@@ -96,7 +121,7 @@ if(isset($_GET['id'])){
                             <div class="page-title">
                                 <ol class="breadcrumb">
                                     <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
-                                    <li class="breadcrumb-item active">View addons</li>
+                                    <li class="breadcrumb-item active">View Addons</li>
                                 </ol>
                             </div>
                         </div>
@@ -107,58 +132,57 @@ if(isset($_GET['id'])){
                 <!-- Main section below! -->
                 <section id="main-content">
                     <div class="row">
-                        <div class="col-lg-12">
+                        <div class="col-lg-11">
                             <div class="card">
                                 <div class="card-title">
-                                    <h4>addon Details</h4>
+                                    <h4>Add-ons Details</h4>
                                     
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive">
                                         <table class="table table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Image</th>
                                                     <th>Name</th>
                                                     <th>Price</th>
-                                                    <th>Description</th>
-                                                    <th>Status</th>
                                                     <th>Category</th>
-                                                    <th>Actions</th>
+                                                    <th>Description</th>
+                                                    <th>Status </th>
+                                                    <th class="text-center">Actions</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                             <?php foreach ($addons as $addon) { ?>
                                                     <tr>
-                                                    <td>
-                                                        <?php
-                                                        // Display room image if available
-                                                        if (!empty($addon['image'])) {
-                                                            $imagePath = $addon['image'];
-                                                            echo '<img src="' . $imagePath . '" style="max-width: 150px;">';
-                                                        } else {
-                                                            echo 'No Image';
-                                                        }
-                                                        ?>
+                                                        <td>
+                                                           <?php
+                                                            // Display room image if available
+                                                            if (!empty($addon['addon_img'])) {
+                                                                $imagePath = $addon['addon_img'];
+                                                                echo '<img src="' . $imagePath . '" style="max-width: 150px;" class="img-fluid">';
+                                                            } else {
+                                                                echo 'No Image';
+                                                            }
+                                                            ?>
                                                         </td>
-                                                        <td><?php echo $addon['addon_name']; ?></td>
-                                                        <td><?php echo $addon['addon_name']; ?></td>
-                                                        <td><?php echo $addon['addon_price']; ?></td>
-                                                        <td><?php echo $addon['addon_desc']; ?></td>
-                                                        <td><?php echo $addon['category']; ?></td>
-                                                        <td><?php echo $addon['status']; ?></td>
-                                                        <style>.actions{display: flex;}</style>
-                                                        <td class = "actions">
-                                                        <button type="button" class="btn-editaddons btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $addon['addon_id'];?>">Change</button>
-                                                            <a href="viewaddons.php?id=<?php echo $addon['addon_id'];?>&action=remove" data-delete-url="viewaddons.php?id=<?php echo $addon['addon_id'];?>&action=remove" onclick="confirmDelete(event)">
-                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5">Archive</button>
-                                                            </a>
-                                                        <form action="viewaddons.php" method="post">
-                                                        <input type="hidden" name="addon_id" value="<?php echo $addon['addon_id']; ?>">
-                                                        <input type="submit" name="unarchive" class="btn btn-success m-b-10 m-l-5" value="Unarchive">
-                                                        </form>
-                                                        </td>
-                                                    </tr>
+                                            <td class="text-center" ><strong><?php echo $addon['addon_name']; ?></strong></td>
+                                            <td class="text-center"><strong><?php echo $addon['addon_price']; ?></strong></td>
+                                            <td class="text-center"><strong><?php echo $addon['category']; ?></strong></td>
+                                            <td class="text-center"><strong><?php echo $addon['addon_desc']; ?></strong></td>
+                                            <td class="text-center"><strong><?php echo $addon['status']; ?></strong></td>
+
+    <td class="btn-actions">
+    <form action="viewaddons.php" method="post">
+        <button type="button" class="btn-editaddons btn btn-primary" data-pid="<?php echo $addon['addon_id']; ?>">Change</button>
+        <a href="viewaddons.php?id=<?php echo $addon['addon_id']; ?>&action=remove" data-delete-url="viewaddons.php?id=<?php echo $addon['addon_id']; ?>&action=remove" onclick="confirmDelete(event)">
+            <button type="button" class="btn btn-danger">Archive</button>
+        </a>
+        <input type="hidden" name="addon_id" value="<?php echo $addon['addon_id']; ?>">
+        <button type="submit" name="unarchive" class="btn btn-success" value="Unarchive">Unarchive</button>
+    </form>
+</td>
+</tr>
                                             <?php } ?>
                                             </tbody>
                                         </table>
@@ -186,9 +210,6 @@ if(isset($_GET['id'])){
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-6">
-                            <img class="lglogo" src="assets/images/lglogo.png" alt=""/>
-                        </div>
                     </div>
                 </section>
             </div>
@@ -203,6 +224,11 @@ if(isset($_GET['id'])){
 
     <script>
 
+        function capitalizeFirstLetter(input) {
+        // Capitalize the first letter
+        input.value = input.value.charAt(0).toUpperCase() + input.value.slice(1);
+    }
+    
     const urlParams = new URLSearchParams(window.location.search);
     const successParam = urlParams.get('success');
 
@@ -210,11 +236,13 @@ if(isset($_GET['id'])){
         // Show success message using SweetAlert
         Swal.fire({
             title: 'Success!',
-            text: 'Form submitted successfully.',
+            text: 'Add-on Submitted Successfully.',
             icon: 'success'
         });
 
-   
+        setTimeout(function () {
+            window.location.href = "viewaddons.php";
+            }, 2000);
     }
 
 
@@ -251,7 +279,6 @@ if(isset($_GET['id'])){
         // Show the SweetAlert confirmation
         Swal.fire({
             title: 'Are you sure?',
-            text: 'You won\'t be able to revert this!',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#d33',
@@ -266,7 +293,7 @@ if(isset($_GET['id'])){
 
                 if (deletionSuccessful) {
                     Swal.fire({
-                        title: 'Deleted!',
+                        title: 'Archived!',
                         text: 'Your addon has been archived.',
                         icon: 'success'
                     });

@@ -8,9 +8,9 @@ require_once "db/db.php";
 require_once "db/config.php";
 
 function getAvailableFoodCount($db) {
-    $status = 'Available';
+    $category = 'Foods';
 
-    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_foods WHERE status = ?";
+    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_addons WHERE category = ? AND status = 'Available'";
 
     $stmt = $db->prepare($query);
 
@@ -18,7 +18,7 @@ function getAvailableFoodCount($db) {
         die("Error in preparing statement: " . $db->error);
     }
 
-    $stmt->bind_param("s", $status);
+    $stmt->bind_param("s", $category);
 
     if (!$stmt->execute()) {
         die("Error in executing statement: " . $stmt->error);
@@ -33,7 +33,9 @@ function getAvailableFoodCount($db) {
 
 function getTotalFoodCount($db) {
 
-    $query = "SELECT COUNT(*) AS total_food_count FROM tbl_foods";
+    $category = 'Foods';
+
+    $query = "SELECT COUNT(*) AS total_food_count FROM tbl_addons WHERE category = '$category'";
 
     $stmt = $db->prepare($query);
 
@@ -53,9 +55,10 @@ function getTotalFoodCount($db) {
 }
 
 function getUnavailableFoodCount($db) {
-    $status = 'Unavailable';
 
-    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_foods WHERE status = ?";
+    $category = 'Foods';
+
+    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_addons WHERE category = ? AND status != 'Available'";
 
     $stmt = $db->prepare($query);
 
@@ -63,7 +66,7 @@ function getUnavailableFoodCount($db) {
         die("Error in preparing statement: " . $db->error);
     }
 
-    $stmt->bind_param("s", $status);
+    $stmt->bind_param("s", $category);
 
     if (!$stmt->execute()) {
         die("Error in executing statement: " . $stmt->error);
@@ -76,10 +79,10 @@ function getUnavailableFoodCount($db) {
     return $unavailableFoodCount;
 }
 
-function getAvailableItemsCount($db) {
-    $status = 'Available';
+function getAvailableBeverage($db) {
+    $category = 'Beverage';
 
-    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_items WHERE status = ?";
+    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_addons WHERE category = ? AND status = 'Available'";
 
     $stmt = $db->prepare($query);
 
@@ -87,7 +90,79 @@ function getAvailableItemsCount($db) {
         die("Error in preparing statement: " . $db->error);
     }
 
-    $stmt->bind_param("s", $status);
+    $stmt->bind_param("s", $category);
+
+    if (!$stmt->execute()) {
+        die("Error in executing statement: " . $stmt->error);
+    }
+
+    $stmt->bind_result($availableBeverageCount);
+    $stmt->fetch();
+    $stmt->close();
+
+    return $availableBeverageCount;
+}
+
+function getTotalBeverage($db) {
+
+    $category = 'Beverage';
+
+    $query = "SELECT COUNT(*) AS total_food_count FROM tbl_addons WHERE category = '$category'";
+
+    $stmt = $db->prepare($query);
+
+    if (!$stmt) {
+        die("Error in preparing statement: " . $db->error);
+    }
+
+    if (!$stmt->execute()) {
+        die("Error in executing statement: " . $stmt->error);
+    }
+
+    $stmt->bind_result($totalBeverageCount);
+    $stmt->fetch();
+    $stmt->close();
+
+    return $totalBeverageCount;
+}
+
+function getUnavailableBeverageCount($db) {
+
+    $category = 'Beverage';
+
+    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_addons WHERE category = ? AND status != 'Available'";
+
+    $stmt = $db->prepare($query);
+
+    if (!$stmt) {
+        die("Error in preparing statement: " . $db->error);
+    }
+
+    $stmt->bind_param("s", $category);
+
+    if (!$stmt->execute()) {
+        die("Error in executing statement: " . $stmt->error);
+    }
+
+    $stmt->bind_result($unavailableBeverageCount);
+    $stmt->fetch();
+    $stmt->close();
+
+    return $unavailableBeverageCount;
+}
+
+function getAvailableItemsCount($db) {
+    $category = 'Items';
+
+    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_addons WHERE category = ? AND status = 'Available'";
+
+    $stmt = $db->prepare($query);
+
+    if (!$stmt) {
+        die("Error in preparing statement: " . $db->error);
+    }
+
+    $stmt->bind_param("s", $category);
 
     if (!$stmt->execute()) {
         die("Error in executing statement: " . $stmt->error);
@@ -101,8 +176,9 @@ function getAvailableItemsCount($db) {
 }
 
 function getTotalItemsCount($db) {
+    $category = 'Items';
 
-    $query = "SELECT COUNT(*) AS total_food_count FROM tbl_items";
+    $query = "SELECT COUNT(*) AS total_food_count FROM tbl_addons WHERE category = '$category'";
 
     $stmt = $db->prepare($query);
 
@@ -122,9 +198,9 @@ function getTotalItemsCount($db) {
 }
 
 function getUnavailableItemsCount($db) {
-    $status = 'Unavailable';
+    $category = 'Items';
 
-    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_items WHERE status = ?";
+    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_addons WHERE category = ? AND status != 'Available'";
 
     $stmt = $db->prepare($query);
 
@@ -132,7 +208,7 @@ function getUnavailableItemsCount($db) {
         die("Error in preparing statement: " . $db->error);
     }
 
-    $stmt->bind_param("s", $status);
+    $stmt->bind_param("s", $category);
 
     if (!$stmt->execute()) {
         die("Error in executing statement: " . $stmt->error);
@@ -146,9 +222,9 @@ function getUnavailableItemsCount($db) {
 }
 
 function getAvailableAmenitiesCount($db) {
-    $status = 'Available';
+    $category = 'Amenity';
 
-    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_amenities WHERE status = ?";
+    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_addons WHERE category = ? AND status = 'Available'";
 
     $stmt = $db->prepare($query);
 
@@ -156,7 +232,7 @@ function getAvailableAmenitiesCount($db) {
         die("Error in preparing statement: " . $db->error);
     }
 
-    $stmt->bind_param("s", $status);
+    $stmt->bind_param("s", $category);
 
     if (!$stmt->execute()) {
         die("Error in executing statement: " . $stmt->error);
@@ -171,7 +247,7 @@ function getAvailableAmenitiesCount($db) {
 
 function getTotalAmenitiesCount($db) {
 
-    $query = "SELECT COUNT(*) AS total_food_count FROM tbl_amenities";
+    $query = "SELECT COUNT(*) AS total_food_count FROM tbl_addons WHERE category = 'Amenity'";
 
     $stmt = $db->prepare($query);
 
@@ -191,9 +267,9 @@ function getTotalAmenitiesCount($db) {
 }
 
 function getUnavailableAmenitiesCount($db) {
-    $status = 'Unavailable';
+    $category = 'Amenity';
 
-    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_amenities WHERE status = ?";
+    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_addons WHERE category = ? AND status != 'Available'";
 
     $stmt = $db->prepare($query);
 
@@ -201,7 +277,7 @@ function getUnavailableAmenitiesCount($db) {
         die("Error in preparing statement: " . $db->error);
     }
 
-    $stmt->bind_param("s", $status);
+    $stmt->bind_param("s", $category);
 
     if (!$stmt->execute()) {
         die("Error in executing statement: " . $stmt->error);
@@ -215,9 +291,9 @@ function getUnavailableAmenitiesCount($db) {
 }
 
 function getAvailableServicesCount($db) {
-    $status = 'Available';
+    $category = 'Service';
 
-    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_services WHERE status = ?";
+    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_addons WHERE category = ? AND status = 'Available'";
 
     $stmt = $db->prepare($query);
 
@@ -225,7 +301,7 @@ function getAvailableServicesCount($db) {
         die("Error in preparing statement: " . $db->error);
     }
 
-    $stmt->bind_param("s", $status);
+    $stmt->bind_param("s", $category);
 
     if (!$stmt->execute()) {
         die("Error in executing statement: " . $stmt->error);
@@ -240,7 +316,7 @@ function getAvailableServicesCount($db) {
 
 function getTotalServicesCount($db) {
 
-    $query = "SELECT COUNT(*) AS total_food_count FROM tbl_services";
+    $query = "SELECT COUNT(*) AS total_food_count FROM tbl_addons WHERE category = 'Service'";
 
     $stmt = $db->prepare($query);
 
@@ -260,9 +336,9 @@ function getTotalServicesCount($db) {
 }
 
 function getUnavailableServicesCount($db) {
-    $status = 'Unavailable';
+    $category = 'Service';
 
-    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_services WHERE status = ?";
+    $query = "SELECT COUNT(*) AS available_food_count FROM tbl_addons WHERE category = ? AND status != 'Available'";
 
     $stmt = $db->prepare($query);
 
@@ -270,7 +346,7 @@ function getUnavailableServicesCount($db) {
         die("Error in preparing statement: " . $db->error);
     }
 
-    $stmt->bind_param("s", $status);
+    $stmt->bind_param("s", $category);
 
     if (!$stmt->execute()) {
         die("Error in executing statement: " . $stmt->error);
@@ -370,6 +446,12 @@ $availableFoodCount = getAvailableFoodCount($db);
 $totalFoodCount = getTotalFoodCount($db);
 
 $unavailableFoodCount = getUnavailableFoodCount($db);
+
+$availableBeverageCount = getAvailableBeverage($db);
+
+$totalBeverageCount = getTotalBeverage($db);
+
+$unavailableBeverageCount = getUnavailableBeverageCount($db);
 
 $availableItemsCount = getAvailableItemsCount($db);
 
@@ -472,6 +554,35 @@ $db->close();
                                 <div><img class="dlogo" src="assets/images/restaurant.png" alt=""/></div>
                                     <h5>Unavailable Foods:</h5>
                                     <h3 class = "text-center"><?php echo $unavailableFoodCount;?></h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <div class="card">
+                                <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/fast-food (1).png" alt=""/></div>
+                                    <h5>Available Beverages:</h5>   
+                                </div>
+                                <h3 class = "text-center"><?php echo $availableBeverageCount;?></h3>  
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="card">
+                                <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/fast-food.png" alt=""/></div>
+                                    <h5>Total Foods:</h5>   
+                                </div>
+                                <h3 class = "text-center"><?php echo $totalBeverageCount;?></h3>  
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-title">
+                                <div><img class="dlogo" src="assets/images/restaurant.png" alt=""/></div>
+                                    <h5>Unavailable Foods:</h5>
+                                    <h3 class = "text-center"><?php echo $unavailableBeverageCount;?></h3>
                                 </div>
                             </div>
                         </div>

@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 14, 2023 at 03:54 AM
+-- Generation Time: Dec 14, 2023 at 07:04 AM
 -- Server version: 10.4.28-MariaDB
--- PHP Version: 8.0.28
+-- PHP Version: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -43,8 +43,8 @@ CREATE TABLE `tbl_addons` (
 --
 
 INSERT INTO `tbl_addons` (`addon_id`, `addon_name`, `addon_price`, `quantity`, `status`, `addon_desc`, `category`, `image`) VALUES
-(1, 'Tanduay Light', 200, 0, '1', 'Makaheilong', 'Beverage', ''),
-(2, 'Hotdogs', 20, 0, '1', 'Jambo', 'Food', '');
+(2, 'Hotdogs', 20, 0, 'Available', 'Jambo', 'Food', ''),
+(3, 'Tanduay Light', 200, 0, '1', 'Makaeheilong', 'Beverage', '');
 
 -- --------------------------------------------------------
 
@@ -56,7 +56,6 @@ CREATE TABLE `tbl_amenities` (
   `amenities_id` int(11) NOT NULL,
   `amenities_name` varchar(100) NOT NULL,
   `amenities_price` double NOT NULL,
-  `amenities_desc` varchar(100) NOT NULL,
   `status` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -64,9 +63,9 @@ CREATE TABLE `tbl_amenities` (
 -- Dumping data for table `tbl_amenities`
 --
 
-INSERT INTO `tbl_amenities` (`amenities_id`, `amenities_name`, `amenities_price`, `amenities_desc`, `status`) VALUES
-(1, 'Swimming', 99, '', 'Available'),
-(3, 'Hiking', 10001, '', 'Available');
+INSERT INTO `tbl_amenities` (`amenities_id`, `amenities_name`, `amenities_price`, `status`) VALUES
+(1, 'Swimming', 99, 'Available'),
+(3, 'Hiking', 10001, 'Available');
 
 -- --------------------------------------------------------
 
@@ -99,18 +98,24 @@ CREATE TABLE `tbl_booking` (
   `c_out_date` date NOT NULL,
   `c_out_time` time NOT NULL,
   `room_id` bigint(100) NOT NULL,
+  `amenities` varchar(100) NOT NULL,
+  `foods` varchar(100) NOT NULL,
+  `items` varchar(100) NOT NULL,
   `category` varchar(100) NOT NULL,
   `email` varchar(100) NOT NULL,
-  `status` varchar(20) NOT NULL
+  `status` varchar(20) NOT NULL,
+  `additional_foods` varchar(100) NOT NULL,
+  `additional_amenities` varchar(100) NOT NULL,
+  `additional_items` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tbl_booking`
 --
 
-INSERT INTO `tbl_booking` (`booking_id`, `name`, `address`, `cp`, `guest_count`, `c_in_date`, `c_in_time`, `c_out_date`, `c_out_time`, `room_id`, `category`, `email`, `status`) VALUES
-(1, 'Jimboy', 'Sample City', '09000000000', 3, '2023-12-13', '21:01:00', '2023-12-12', '00:00:00', 2, 'Walk-In', '', 'Confirmed'),
-(2, 'Jimboy', 'Sample City', '09000000000', 3, '2023-12-13', '19:29:00', '2023-12-14', '00:00:00', 7, 'Walk-In', '', 'Pending');
+INSERT INTO `tbl_booking` (`booking_id`, `name`, `address`, `cp`, `guest_count`, `c_in_date`, `c_in_time`, `c_out_date`, `c_out_time`, `room_id`, `amenities`, `foods`, `items`, `category`, `email`, `status`, `additional_foods`, `additional_amenities`, `additional_items`) VALUES
+(1, 'JUAN', 'BANGA', '09300943275', 2, '2023-12-12', '16:37:00', '2023-12-13', '04:41:31', 8, 'Swimming', 'Isda', 'Pillow', 'Full Payment', 'jmacabante27@gmail.com', 'Checked Out', 'Water', '', ''),
+(2, 'JUAN', 'BANGA', '09300943275', 2, '2023-12-11', '16:42:00', '2023-12-13', '00:00:00', 2, 'Swimming', 'Isda', 'Pillow', 'Full Payment', 'jestergumban28@gmail.com', 'Confirmed', 'Isda', 'Swimming', 'Tv');
 
 -- --------------------------------------------------------
 
@@ -122,7 +127,6 @@ CREATE TABLE `tbl_foods` (
   `food_id` bigint(20) NOT NULL,
   `food_name` varchar(100) NOT NULL,
   `food_price` double NOT NULL,
-  `food_desc` varchar(100) NOT NULL,
   `status` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -130,10 +134,10 @@ CREATE TABLE `tbl_foods` (
 -- Dumping data for table `tbl_foods`
 --
 
-INSERT INTO `tbl_foods` (`food_id`, `food_name`, `food_price`, `food_desc`, `status`) VALUES
-(1, 'Adobo', 150, '', 'Available'),
-(9, 'Isda', 160, '', 'Available'),
-(10, 'Water', 50, '', 'Available');
+INSERT INTO `tbl_foods` (`food_id`, `food_name`, `food_price`, `status`) VALUES
+(1, 'Adobo', 150, 'Unavailable'),
+(9, 'Isda', 160, 'Available'),
+(10, 'Water', 50, 'Available');
 
 -- --------------------------------------------------------
 
@@ -145,7 +149,6 @@ CREATE TABLE `tbl_items` (
   `item_id` int(11) NOT NULL,
   `name` varchar(100) NOT NULL,
   `price` int(11) NOT NULL,
-  `item_desc` varchar(100) NOT NULL,
   `status` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -153,10 +156,10 @@ CREATE TABLE `tbl_items` (
 -- Dumping data for table `tbl_items`
 --
 
-INSERT INTO `tbl_items` (`item_id`, `name`, `price`, `item_desc`, `status`) VALUES
-(1, 'Pillow', 100, '', 'Available'),
-(2, 'Tv', 500, '', 'Available'),
-(3, 'Pillows', 2000, '', 'Available');
+INSERT INTO `tbl_items` (`item_id`, `name`, `price`, `status`) VALUES
+(1, 'Pillow', 100, 'Available'),
+(2, 'Tv', 500, 'Available'),
+(3, 'Pillows', 2000, 'Available');
 
 -- --------------------------------------------------------
 
@@ -183,14 +186,37 @@ INSERT INTO `tbl_products` (`product_id`, `product_name`, `product_price`, `prod
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tbl_purchases`
+-- Table structure for table `tbl_purchase`
 --
 
-CREATE TABLE `tbl_purchases` (
-  `p_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `qty` int(11) NOT NULL
+CREATE TABLE `tbl_purchase` (
+  `id` int(11) NOT NULL,
+  `room_id` int(11) NOT NULL,
+  `addon_id` int(11) NOT NULL,
+  `addon_name` varchar(20) NOT NULL,
+  `quantity` int(11) NOT NULL,
+  `price` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `tbl_purchase`
+--
+
+INSERT INTO `tbl_purchase` (`id`, `room_id`, `addon_id`, `addon_name`, `quantity`, `price`) VALUES
+(1, 0, 3, 'Tanduay Light', 1, 200),
+(2, 0, 3, 'Tanduay Light', 1, 200),
+(3, 0, 2, 'Hotdogs', 5, 20),
+(4, 0, 2, 'Hotdogs', 3, 20),
+(5, 0, 3, 'Tanduay Light', 4, 200),
+(6, 0, 2, 'Hotdogs', 1, 20),
+(7, 0, 3, 'Tanduay Light', 2, 200),
+(8, 0, 2, 'Hotdogs', 3, 20),
+(9, 0, 2, 'Hotdogs', 1, 20),
+(10, 0, 3, 'Tanduay Light', 1, 200),
+(11, 0, 2, 'Hotdogs', 1, 20),
+(12, 0, 3, 'Tanduay Light', 1, 200),
+(13, 0, 2, 'Hotdogs', 1, 20),
+(14, 0, 3, 'Tanduay Light', 1, 200);
 
 -- --------------------------------------------------------
 
@@ -203,27 +229,23 @@ CREATE TABLE `tbl_room` (
   `room_category` varchar(100) NOT NULL,
   `room_num` varchar(100) NOT NULL,
   `room_price` int(11) NOT NULL,
-  `room_guestcount` int(11) NOT NULL,
-  `status` varchar(100) NOT NULL COMMENT '0 - available\r\n1 - occupied\r\n2 - reserved',
-  `room_desc` varchar(100) NOT NULL,
-  `room_image` varchar(100) NOT NULL
+  `status` varchar(100) NOT NULL COMMENT '0 - available\r\n1 - occupied\r\n2 - reserved'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tbl_room`
 --
 
-INSERT INTO `tbl_room` (`room_id`, `room_category`, `room_num`, `room_price`, `room_guestcount`, `status`, `room_desc`, `room_image`) VALUES
-(1, 'Standard', '501', 100, 0, 'Occupied', '', ''),
-(2, 'Standard', '508', 0, 0, 'Occupied', '', ''),
-(3, 'Deluxe', '555', 0, 0, 'Confirmed', '', ''),
-(4, 'Gold', '305', 0, 0, 'Occupied', '', ''),
-(5, 'Standard', '111', 0, 0, 'Unavailable', '', ''),
-(6, 'Standard', '1001', 0, 0, 'Occupied', '', ''),
-(7, 'TEST', '100', 0, 0, 'Available', '', ''),
-(8, 'Standard', '101', 0, 0, 'Available', '', ''),
-(9, 'Silver', '1111', 0, 0, 'Available', '', ''),
-(10, 'Cool', '001', 1000, 3, 'Available', 'Malamig', 'uploads/retrocity.jpg');
+INSERT INTO `tbl_room` (`room_id`, `room_category`, `room_num`, `room_price`, `status`) VALUES
+(1, 'Standard', '501', 100, 'Occupied'),
+(2, 'Standard', '508', 0, 'Available'),
+(3, 'Deluxe', '555', 0, 'Confirmed'),
+(4, 'Gold', '305', 0, 'Occupied'),
+(5, 'Standard', '111', 0, 'Unavailable'),
+(6, 'Standard', '1001', 0, 'Occupied'),
+(7, 'VIP', '100', 0, 'Occupied'),
+(8, 'Standard', '101', 0, 'Available'),
+(9, 'Silver', '1111', 0, 'Available');
 
 -- --------------------------------------------------------
 
@@ -235,7 +257,6 @@ CREATE TABLE `tbl_services` (
   `services_id` int(11) NOT NULL,
   `services_name` varchar(100) NOT NULL,
   `services_price` double NOT NULL,
-  `services_desc` varchar(100) NOT NULL,
   `status` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -243,11 +264,11 @@ CREATE TABLE `tbl_services` (
 -- Dumping data for table `tbl_services`
 --
 
-INSERT INTO `tbl_services` (`services_id`, `services_name`, `services_price`, `services_desc`, `status`) VALUES
-(1, 'Cooking Fee', 50, '', 'Available'),
-(2, 'dsada', 0, '', 'Available'),
-(3, 'Cooking', 100, '', 'Available'),
-(4, 'Massage', 1002, '', 'Available');
+INSERT INTO `tbl_services` (`services_id`, `services_name`, `services_price`, `status`) VALUES
+(1, 'Cooking Fee', 50, 'Available'),
+(2, 'dsada', 0, 'Available'),
+(3, 'Cooking', 100, 'Available'),
+(4, 'Massage', 1002, 'Available');
 
 -- --------------------------------------------------------
 
@@ -266,9 +287,7 @@ CREATE TABLE `tbl_users` (
 --
 
 INSERT INTO `tbl_users` (`user_id`, `username`, `password`) VALUES
-(1, 'jim', 'jim'),
-(3, 'Jim', 'Jim'),
-(4, 'jim', 'jim');
+(1, 'jim', 'jim');
 
 -- --------------------------------------------------------
 
@@ -284,13 +303,6 @@ CREATE TABLE `temp_purchase` (
   `quantity` int(11) NOT NULL,
   `price` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `temp_purchase`
---
-
-INSERT INTO `temp_purchase` (`temp_id`, `room_id`, `addon_id`, `addon_name`, `quantity`, `price`) VALUES
-(1, 0, 1, 'Tanduay Light', 2, 200);
 
 --
 -- Indexes for dumped tables
@@ -339,10 +351,10 @@ ALTER TABLE `tbl_products`
   ADD PRIMARY KEY (`product_id`);
 
 --
--- Indexes for table `tbl_purchases`
+-- Indexes for table `tbl_purchase`
 --
-ALTER TABLE `tbl_purchases`
-  ADD PRIMARY KEY (`p_id`);
+ALTER TABLE `tbl_purchase`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `tbl_room`
@@ -376,7 +388,7 @@ ALTER TABLE `temp_purchase`
 -- AUTO_INCREMENT for table `tbl_addons`
 --
 ALTER TABLE `tbl_addons`
-  MODIFY `addon_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `addon_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `tbl_amenities`
@@ -415,10 +427,10 @@ ALTER TABLE `tbl_products`
   MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `tbl_purchases`
+-- AUTO_INCREMENT for table `tbl_purchase`
 --
-ALTER TABLE `tbl_purchases`
-  MODIFY `p_id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `tbl_purchase`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `tbl_room`
@@ -436,13 +448,13 @@ ALTER TABLE `tbl_services`
 -- AUTO_INCREMENT for table `tbl_users`
 --
 ALTER TABLE `tbl_users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `temp_purchase`
 --
 ALTER TABLE `temp_purchase`
-  MODIFY `temp_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `temp_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

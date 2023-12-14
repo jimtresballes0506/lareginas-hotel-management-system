@@ -55,6 +55,19 @@ class ProductCRUD {
         }
     }
 
+    public function delete($table, $field ,$value){
+
+        $sql = "DELETE FROM $table WHERE $field = '$value'";
+        
+        if ($this->db->query($sql) === TRUE) {
+            return true;
+        } else {
+            echo "Error: " . $sql . "<br>" . $this->db->error;
+            return false;
+        }
+
+    }
+
     public function read($sql)
     {
         $result = $this->db->query($sql);

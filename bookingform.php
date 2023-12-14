@@ -17,6 +17,9 @@ function isDateAfterToday($date) {
 $condition = 'status = "Available" ORDER BY room_category ASC'; //Reserved and Occupied di mag gwa
 $rooms = $crud->getAllRecords('tbl_room', $condition);
 
+$room = $crud->getOneRecord('tbl_room', 'room_id', $_POST['room_id']);
+
+$room['room_guestcount'];
 
 if(isset($_POST['submit'])){
 
@@ -49,7 +52,7 @@ if(isset($_POST['submit'])){
     $tableName = 'tbl_booking';
     $crud->createRecord($tableName, $data);
 
-    echo "<meta http-equiv='refresh' content='0;url=bookingform.php?success=true'>";
+    
 }
 
 ?>
@@ -120,9 +123,9 @@ if(isset($_POST['submit'])){
                                                 <br>
                                                 <input type="text" class="form-control input-default " placeholder="Address" name="address" required>
                                                 <br>
-                                                <input type="text" class="form-control input-default " placeholder="Contact No." name="cp" required oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="11">
+                                                <input type="number" class="form-control input-default " placeholder="Contact No." name="cp" required oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="11">
                                                 <br>
-                                                <input type="text" class="form-control input-default " placeholder="Guest Count" name="guest_count" required>
+                                                <input type="number" class="form-control input-default " placeholder="Guest Count" name="guest_count" id="guest_count" required>
                                                 <br>
                                                 <label>Check In</label>
                                                 <div class="row">
@@ -173,6 +176,14 @@ if(isset($_POST['submit'])){
             }
         });
     }
+
+    function checkGuest() {
+            
+            var guest_count = $("#guest_count").val();
+
+            if () {}
+
+        }
 
 
     function checkDate() {

@@ -8,12 +8,18 @@ require_once 'config/crud.php';
 
 date_default_timezone_set("Australia/Perth");
 
-$time = date("h:i:sa");
+$time = date("h:i:s");
 
 $id = $_GET['id'];
 
 $sql = "SELECT * FROM tbl_booking WHERE `booking_id` = $id";
 $records = $crud->getSingleRow($sql);
+$room_id = $records['room_id'];
+
+$sql = "SELECT SUM(quantity) AS qty, price, addon_name, addon_id FROM tbl_purchase GROUP BY addon_id";
+$addons = $crud->read($sql);
+
+
 
 if(isset($_POST['submit'])){
 
@@ -93,121 +99,68 @@ if(isset($_POST['submit'])){
                             <div id="invoice-table">
                                 <div class="table-responsive">
                                     <table class="table">
-                                        <?php
-
-                                        $sql = "SELECT b.*, f.food_price, r.room_price, r.room_category, a.amenities_price, a2.amenities_price AS additional_amenities_price, i.price, i2.price AS additional_items_price, f2.food_price AS additional_food_price
-                                        FROM tbl_booking b
-                                        LEFT JOIN tbl_foods f ON b.foods = f.food_name
-                                        LEFT JOIN tbl_foods f2 ON b.additional_foods = f2.food_name
-                                        LEFT JOIN tbl_room r ON b.room_id = r.room_id
-                                        LEFT JOIN tbl_amenities a ON b.amenities = a.amenities_name
-                                        LEFT JOIN tbl_amenities a2 ON b.additional_amenities = a2.amenities_name
-                                        LEFT JOIN tbl_items i ON b.items = i.name
-                                        LEFT JOIN tbl_items i2 ON b.additional_items = i2.name
-                                        WHERE b.booking_id = $id";
-
-
-                                        $records = $crud->read($sql);
-
-                                        if ($records !== false) {
-                                        foreach($records as $record) {
-
-                                            $booking_id = $record['booking_id'];
-                                            $amenities_price = $record['amenities_price'];
-                                            $food_price = $record['food_price'];
-                                            $item_price = $record['price'];
-                                            $room_price = $record['room_price'];
-                                            $additional_foods = $record['additional_foods'];
-                                            $additional_amenities = $record['additional_amenities'];
-                                            $additional_items = $record['additional_items'];
-                                        ?>
                                             <tr class="tabletitle">
-                                                <tr>
-                                                    <td>Customer No.</td>
-                                                    <td>Name</td>
-                                                    <td>Address</td>
-                                                    <td>Contact No.</td>
-                                                    <td>Guest Count</td>
-                                                    <td>Check In Date</td>
-                                                    <td>Check In Time</td>
-                                                    <td>Check Out Date</td>
-                                                    <td>Check Out Time</td>
-                                                    <td>Amenities</td>
-                                                    <td>Food</td>
-                                                    <?php
-                                                        if (!empty($additional_foods)) {
-                                                            echo '<td style="text-align:center;">Additional Foods</td>';
-                                                        }
-                                                        if (!empty($additional_amenities)) {
-                                                            echo '<td style="text-align:center;">Additional Amenities</td>';
-                                                        }
-                                                        if (!empty($additional_items)) {
-                                                            echo '<td style="text-align:center;">Additional Items</td>';
-                                                        }
-                                                    ?>
-                                                    <td>Extra Item</td>
-                                                    <td>Room Type</td>
-                                                    
-                                                </tr>
+                                                <td>Customer No.</td>
+                                                <td>Name</td>
+                                                <td>Address</td>
+                                                <td>Contact No.</td>
+                                                <td>Guest Count</td>
+                                                <td>Check In Date</td>
+                                                <td>Check In Time</td>
+                                                <td>Check Out Date</td>
+                                                <td>Check Out Time</td>
+                                                <td>Room Type</td>
                                             </tr>
+
                                             <tr>
-                                                <td style="text-align:left;"><?php echo $booking_id ?></td>
-                                                <td style="text-align:left;"><?php echo $record['name']; ?></td>
-                                                <td style="text-align:center;"><?php echo $record['address']; ?></td>
-                                                <td style="text-align:center;"><?php echo $record['cp']; ?></td>
-                                                <td style="text-align:center;"><?php echo $record['guest_count']; ?></td>
-                                                <td style="text-align:center;"><?php echo $record['c_in_date']; ?></td>
-                                                <td style="text-align:center;"><?php echo $record['c_in_time']; ?></td>
-                                                <td style="text-align:center;"><?php echo $record['c_out_date']; ?></td>
-                                                <td style="text-align:center;"><?php echo $time ?></td>
-                                                <td style="text-align:center;"><?php echo $record['amenities']; ?> - ₱<?php echo $record['amenities_price'];?></td>
-                                                <td style="text-align:center;"><?php echo $record['foods']; ?> - ₱<?php echo $record['food_price'];?></td>
-                                                <?php
-                                                if (!empty($additional_foods)) {
-                                                    echo '<td style="text-align:center;">' . $additional_foods . ' - ₱' . $record['additional_food_price'] . '</td>';
-                                                }
-                                                if (!empty($additional_foods)) {
-                                                    echo '<td style="text-align:center;">' . $additional_amenities . ' - ₱' . $record['additional_amenities_price'] . '</td>';
-                                                }
-                                                if (!empty($additional_items)) {
-                                                    echo '<td style="text-align:center;">' . $additional_amenities . ' - ₱' . $record['additional_amenities_price'] . '</td>';
-                                                }
-                                                ?>
-                                                <td style="text-align:center;"><?php echo $record['items']; ?> - ₱<?php echo $record['price'];?></td>
-                                                <td style="text-align:center;"><?php echo $record['room_category'];?> - ₱<?php echo $record['room_price'];?></td>
+                                                <td style="text-align:left;"><?php echo $records['booking_id'] ?></td>
+                                                <td style="text-align:left;"><?php echo $records['name']; ?></td>
+                                                <td style="text-align:center;"><?php echo $records['address']; ?></td>
+                                                <td style="text-align:center;"><?php echo $records['cp']; ?></td>
+                                                <td style="text-align:center;"><?php echo $records['guest_count']; ?></td>
+                                                <td style="text-align:center;"><?php echo $records['c_in_date']; ?></td>
+                                                <td style="text-align:center;"><?php echo $records['c_in_time']; ?></td>
+                                                <td style="text-align:center;"><?php echo $records['c_out_date']; ?></td>
+                                                <td style="text-align:center;"><?php echo $time; ?></td>
+                                                <td style="text-align:center;"><?php echo $records['category']; ?> - ₱<?php echo $records['total_price']; ?></td>
                                             </tr>
-                                        <?php
+                                    </table>
+                                    <table class="table">
+                                            <tr class="tabletitle">
+                                                <td>Addon Name</td>
+                                                <td>Quantity</td>
+                                                <td>Price</td>
+                                            </tr>
 
-                                        $totalPrice = $amenities_price+$food_price+$item_price+$room_price+$record['additional_food_price']+$record['additional_amenities_price'];
+                                            <?php
+                                            if (!empty($addons)) {
+                                                foreach ($addons as $addon) {
 
-                                        $minusVat = $totalPrice * 0.12;
+                                                    $quantity = $addon['qty'];
+                                                    $price =  $addon['price'];
 
-                                        $grandTotal = $totalPrice - $minusVat;
-
+                                                    $total = $quantity * $price;
+                                                    $totalPrice += $total;
+                                            ?>
+                                                    <tr>
+                                                        <td style="text-align:left;"><?php echo $addon['addon_name']; ?></td>
+                                                        <td style="text-align:left;"><?php echo $addon['qty']; ?></td>
+                                                        <td style="text-align:right;">₱<?php echo $total; ?></td>
+                                                    </tr>
+                                            <?php
+                                                }
                                             }
-                                        }
-                                        ?>
-                                        <td class="tabletitle payment text-left">
-                                            <h2 >Total: <?php echo $grandTotal?></h2>
-                                            <h2>Vat Tax (12%): <?php echo $minusVat?></h2>
-                                            <h2>Grand Total: <?php echo $totalPrice?></h2>
-                                        </td>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td class="text-center"><br><br>___________________________<br>Customer's Signature</td>
 
+                                            $vatTax = $totalPrice * 0.12; // 12% VAT
+                                            $grandTotal = $totalPrice + $vatTax;
+
+                                            ?>
+                                        <td class="tabletitle payment text-left">
+                                            <h2>Total: ₱<?php echo $totalPrice; ?></h2>
+                                            <h2>Vat Tax (12%): ₱<?php echo $vatTax; ?></h2>
+                                            <h2>Grand Total: ₱<?php echo $grandTotal; ?></h2>
+                                        </td>
+                                        <td class="text-right"><br><br>___________________________<br>Customer's Signature</td>
                                     </table>
                                 </div>
                             </div>

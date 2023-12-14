@@ -51,16 +51,16 @@ if ($successParam === 'true') {
                                         LEFT JOIN tbl_items i ON b.items = i.name
                                         WHERE b.booking_id = $id";
 
-                                        $records = $crud->read($sql);
+        $records = $crud->read($sql);
 
-                                        if ($records !== false) {
-                                        foreach($records as $record) {
+        if ($records !== false) {
+        foreach($records as $record) {
 
-                                            $booking_id = $record['booking_id'];
-                                            $amenities_price = $record['amenities_price'];
-                                            $food_price = $record['food_price'];
-                                            $item_price = $record['price'];
-                                            $room_price = $record['room_price'];
+        $booking_id = $record['booking_id'];
+        $amenities_price = $record['amenities_price'];
+        $food_price = $record['food_price'];
+        $item_price = $record['price'];
+        $room_price = $record['room_price'];
 
         $client_name = $record['name'];
         $client_c_in_date = $record['c_in_date'];
@@ -212,7 +212,8 @@ if(isset($_GET['id'])){
                                                     <th>Guest Count</th>
                                                     <th>Check In Date</th>
                                                     <th>Check Out Date</th>
-                                                    <th>Category</th>
+                                                    <th>Booking Type</th>
+                                                    <th>Reference Number</th>
                                                     <th>Status</th>
                                                     <th class="text-center">Actions</th>
                                                 </tr>
@@ -239,6 +240,7 @@ if(isset($_GET['id'])){
                                                     <td style="text-align:center;"><?php echo $record['c_in_date']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['c_out_date']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['category']; ?></td>
+                                                    <td style="text-align:center;"><?php echo $record['reference_num']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['status']; ?></td>
                                                     <td>
 
@@ -246,7 +248,7 @@ if(isset($_GET['id'])){
                                                         <input type="hidden" name="id" value="<?php echo $booking_id; ?>">
                                                         <input type="submit" name="submit" class="btn btn-success btn-sm m-b-10 m-l-5" value="Confirm">
                                                         <a href="viewpending.php?id=<?php echo $booking_id?>&action=remove" data-delete-url="viewpending.php?id=<?php echo $booking_id?>&action=remove" onclick="confirmDelete(event)">
-                                                        <button type="button" class="btn btn-danger btn-sm m-b-10 m-l-5">Delete</button>
+                                                        <button type="button" class="btn btn-danger btn-sm m-b-10 m-l-5">Decline</button>
                                                         </a>
                                                     </form>
                                                     </td>

@@ -83,6 +83,7 @@ if(isset($_GET['id'])){
                                             <tbody>    
                                             <?php foreach ($bookings as $booking) { 
                                                 $booking_id = $booking['booking_id'];
+                                                $room_id = $booking['room_id'];
                                                 ?>
                                                     <tr>
                                                         <td><?php echo $booking['booking_id']; ?></td>
@@ -94,7 +95,7 @@ if(isset($_GET['id'])){
                                                         <td><?php echo $booking['c_out_date']; ?></td>
                                                         <td><?php echo $booking['c_out_time']; ?></td>
                                                         <td>
-                                                            <a href="additional.php?id=<?php echo $booking_id;?>">
+                                                            <a href="availaddons.php?id=<?php echo $room_id;?>">
                                                                 <button type="button" class="btn btn-primary m-b-10 m-l-5"><i class="ti-shopping-cart"></i>Addons</button>
                                                             </a>
                                                         </td>

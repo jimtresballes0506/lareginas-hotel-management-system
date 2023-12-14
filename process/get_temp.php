@@ -5,7 +5,8 @@ require_once "../db/db.php";
 require_once "../db/config.php";
 
 // Assuming you have a function to get data from the temp_purchase table
-$data = $crud->getAllRecords('temp_purchase');
+$sql = "SELECT SUM(quantity) AS qty, price, addon_name, addon_id FROM temp_purchase GROUP BY addon_id";
+$data = $crud->read($sql);
 
 // Return data as JSON
 header('Content-Type: application/json');
