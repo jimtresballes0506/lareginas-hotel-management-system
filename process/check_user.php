@@ -14,7 +14,7 @@ $conn = new mysqli($db_host, $db_username, $db_password, $db_name);
 if(isset($_GET['username'])) {
 
     $return = 0;
-    $room_num = $_GET['username'];
+    $username = $_GET['username'];
 
     $sql = "SELECT * FROM tbl_users WHERE username = '$username'";
     $existingData = $crud->getSingleRow($sql);

@@ -10,10 +10,6 @@ if(isset($_POST['signup'])){
 
     if ($password == $cpassword){
 
-      $existingUser = $crud->checkExistingUser($username);
-
-      if (!$existingUser) {
-
         $data = array(
             'username' => $username,
             'password' => $password,
@@ -23,11 +19,9 @@ if(isset($_POST['signup'])){
         $crud->createRecord($tableName, $data);
 
         echo '<script type="text/javascript">window.location.href = "signup.php?success=true";</script>';
-    }else{
-        echo '<script type="text/javascript">window.location.href = "signup.php?success=false";</script>';
     }
   }
-}
+
 ?>
 
 <!DOCTYPE html>
@@ -183,7 +177,7 @@ if(isset($_POST['signup'])){
     <h2>Sign-up Form</h2>
       <div class="form-group">
         <label for="username">Username:</label>
-        <input type="text" name="username" autocomplete="off" placeholder="Enter your username" id = "username" onblur="checkUser()" autofocus required>
+        <input type="text" name="username" autocomplete="off" placeholder="Enter your username" onblur="checkUser()" id = "username"  autofocus required>
       </div>
       <div class="form-group">
         <label for="password">Password:</label>

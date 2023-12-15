@@ -17,9 +17,9 @@ function isDateAfterToday($date) {
 $condition = 'status = "Available" ORDER BY room_category ASC'; //Reserved and Occupied di mag gwa
 $rooms = $crud->getAllRecords('tbl_room', $condition);
 
-$room = $crud->getOneRecord('tbl_room', 'room_id', $_POST['room_id']);
+// $room = $crud->getOneRecord('tbl_room', 'room_id', $_POST['room_id']);
 
-$room['room_guestcount'];
+// $room['room_guestcount'];
 
 if(isset($_POST['submit'])){
 
