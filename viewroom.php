@@ -21,21 +21,38 @@ if (isset($_POST['saveBtn'])) {
     $room_price         = $_POST['room_price']; 
     $room_desc          = $_POST['room_desc'];
     $room_guestcount    = $_POST['room_guestcount'];
-    $room_status        = $_POST['room_status'];
+    $old_pic            = $_POST['old_image'];
 
-    
-    $dataToUpdate = array(
-        'room_num'          => $room_num,
-        'room_category'     => $room_category,
-        'room_price '       => $room_price,
-        'room_desc'         => $room_desc,
-        'room_guestcount'   => $room_guestcount,
-        'status'            => $room_status,
-    );
-    
-    $cond = "room_id = '{$id}'";
+    $pic = "";
 
-    $insertedId = $crud->update($tableName, $cond, $dataToUpdate);
+    if (isset($_FILES['room_image']) && $_FILES['room_image']['error'] === UPLOAD_ERR_OK && $_FILES['room_image']['size'] > 0) {
+        $fileTmpPath = $_FILES['room_image']['tmp_name'];
+        $fileName = $_FILES['room_image']['name'];
+        $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
+
+        $uniqueFileName = uniqid('image_') . '.' . $fileExtension;
+        $uploadDir = "uploads/";
+        $destPath = $uploadDir . $uniqueFileName;
+        $pic = $destPath;
+        unlink($old_pic);
+        move_uploaded_file($fileTmpPath, $destPath);
+
+    } else {
+        $pic = $old_pic;
+    }
+        $dataToUpdate = array(
+            'room_num'          => $room_num,
+            'room_category'     => $room_category,
+            'room_price '       => $room_price,
+            'room_desc'         => $room_desc,
+            'room_guestcount'   => $room_guestcount,
+            'room_image'        => $pic,
+            'status'            => "Available",
+        );
+        
+        $cond = "room_id = '{$id}'";
+
+        $insertedId = $crud->update($tableName, $cond, $dataToUpdate);
     echo '<script type="text/javascript">window.location.href = "viewroom.php?success=true";</script>';
 }
 
@@ -81,6 +98,27 @@ if(isset($_GET['id'])){
 }
 
 ?>
+
+<style>
+
+.img-fluid {
+    width: 150px;
+    height: 100px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    display: block;
+}
+.btn-actions button {
+    width: 70px; /* Set your desired width */
+    height: 40px; /* Set your desired height */
+    margin-top: 30px;
+    margin-right: 3.5px;
+    text-align: center;
+    font-size: 12px; /* Set your desired font size */
+}
+
+</style>
+
     <div class="content-wrap">
         <div class="main">
             <div class="container-fluid">
@@ -119,7 +157,7 @@ if(isset($_GET['id'])){
                                     <div class="table-responsive">
                                         <table class="table table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Image</th>
                                                     <th>Type of Room</th>
                                                     <th>Room No.</th>
@@ -133,35 +171,35 @@ if(isset($_GET['id'])){
                                             <tbody>    
                                             <?php foreach ($rooms as $room) { ?>
                                                     <tr>
-                                                        <td>
-                                                        <?php
-                                                        // Display room image if available
-                                                        if (!empty($room['room_image'])) {
-                                                            $imagePath = $room['room_image'];
-                                                            echo '<img src="' . $imagePath . '" style="max-width: 150px;">';
-                                                        } else {
-                                                            echo 'No Image';
-                                                        }
-                                                        ?>
+                                                        <td >
+                                                            <?php
+                                                            // Display room image if available
+                                                            if (!empty($room['room_image'])) {
+                                                                $imagePath = $room['room_image'];
+                                                                echo '<img src="' . $imagePath . '" style="max-width: 150px;class="img-fluid"">';
+                                                            } else {
+                                                                echo 'No Image';
+                                                            }
+                                                            ?>
                                                         </td>
-                                                        <td><?php echo $room['room_category']; ?></td>
-                                                        <td><?php echo $room['room_num']; ?></td>
-                                                        <td><?php echo $room['room_price']; ?></td>
-                                                        <td><?php echo $room['room_guestcount']; ?></td>
-                                                        <td><?php echo $room['status']; ?></td>
-                                                        <td><?php echo $room['room_desc']; ?></td>
-                                                        <style>.actions{display: flex;}</style>
-                                                        <td class = "actions">
-                                                        <button type="button" class="btn-editRoom btn btn-primary m-b-10 m-l-5" data-pid="<?php echo $room['room_id'];?>">Change</button>
-                                                            <a href="viewroom.php?id=<?php echo $room['room_id'];?>&action=remove" data-delete-url="viewroom.php?id=<?php echo $room['room_id'];?>&action=remove" onclick="confirmDelete(event)">
-                                                                <button type="button" class="btn btn-danger m-b-10 m-l-5">Archive</button>
-                                                            </a>
-                                                        <form action="viewroom.php" method="post">
-                                                        <input type="hidden" name="room_id" value="<?php echo $room['room_id']; ?>">
-                                                        <input type="submit" name="unarchive" class="btn btn-success m-b-10 m-l-5" value="Unarchive">
-                                                        </form>
-                                                        </td>
-                                                    </tr>
+
+                                                        <td class="text-center"><strong><?php echo $room['room_category']; ?></strong></td>
+                                                        <td class="text-center"><strong><?php echo $room['room_num']; ?></strong></td>
+                                                        <td class="text-center"><strong><?php echo $room['room_price']; ?></strong></td>
+                                                        <td class="text-center"><strong><?php echo $room['room_guestcount']; ?></strong></td>
+                                                        <td class="text-center"><strong><?php echo $room['status']; ?></strong></td>
+                                                        <td class="text-center"><strong><?php echo $room['room_desc']; ?></strong></td>
+    <td class="btn-actions">
+    <form action="viewroom.php" method="post">
+        <button type="button" class="btn-editRoom btn btn-primary" data-pid="<?php echo $room['room_id']; ?>">Change</button>
+        <a href="viewroom.php?id=<?php echo $room['room_id']; ?>&action=remove" data-delete-url="viewroom.php?id=<?php echo $room['room_id']; ?>&action=remove" onclick="confirmDelete(event)">
+        <button type="button" class="btn btn-danger">Archive</button>
+        </a>
+        <input type="hidden" name="room_id" value="<?php echo $room['room_id']; ?>">
+        <button type="submit" name="unarchive" class="btn btn-success" value="Unarchive">Unarchive</button>
+    </form>
+</td>
+</tr>
                                             <?php } ?>
                                             </tbody>
                                         </table>
@@ -207,6 +245,11 @@ if(isset($_GET['id'])){
 
     <script>
 
+      function capitalizeFirstLetter(input) {
+        // Capitalize the first letter
+        input.value = input.value.charAt(0).toUpperCase() + input.value.slice(1);
+    }
+    
     const urlParams = new URLSearchParams(window.location.search);
     const successParam = urlParams.get('success');
 
