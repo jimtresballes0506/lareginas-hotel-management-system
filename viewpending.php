@@ -228,6 +228,8 @@ if (successParam === 'true') {
         text: 'Form submitted successfully.',
         icon: 'success'
     });
+
+    sendMail();
 }
 
 const templateId = "template_5xio602";
