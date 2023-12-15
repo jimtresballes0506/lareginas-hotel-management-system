@@ -10,111 +10,49 @@ require_once "includes/sidebar.php";
 require_once "db/config.php";
 require_once 'config/crud.php';
 
-// Include the Composer autoload file
-require 'vendor/autoload.php';
+$id = isset($_GET['id']) ? $_GET['id'] : null;
 
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
+if (!empty($id)) {
+$sql = "SELECT * FROM tbl_booking WHERE booking_id = $id";
 
-// Create a new PHPMailer instance
-$mail = new PHPMailer(true);
+$records = $crud->read($sql);
+}
 
-$successParam = isset($_GET['success']) ? $_GET['success'] : null;
+if ($records !== false) {
+foreach($records as $record) {
 
-if ($successParam === 'true') {
-    try {
-        // Create a new PHPMailer instance
-        $mail = new PHPMailer(true);
+$booking_id = $record['booking_id'];
+$room_id = $record['room_id'];
+$room_price = $record['total_price'];
 
-        // Server settings
-        $mail->isSMTP();
-        $mail->Host       = 'smtp.office365.com';
-        $mail->SMTPAuth   = true;
-        $mail->Username   = 'hotel-email@example.com';
-        $mail->Password   = 'YOUR_SMTP_PASSWORD';
-        $mail->SMTPSecure = 'tls';
-        $mail->Port       = 587;
+$sql = "SELECT SUM(quantity) AS qty, price, addon_name, addon_id FROM tbl_purchase WHERE room_id = '$room_id' GROUP BY addon_id";
+$addons = $crud->read($sql);
 
-        // Recipients
-        $mail->setFrom('hotel-email@example.com', 'La Reginas Place');
+$totalPrice = 0;
 
-        // Content
-        $mail->isHTML(false);
+foreach ($addons as $addon) {
+    $quantity = $addon['qty'];
+    $addon_price = $addon['price'];
 
-        $id = isset($_GET['id']) ? $_GET['id'] : null;
+    $total = $quantity * $addon_price;
+    $totalPrice += $total;
+}
 
-        $sql = "SELECT b.*, f.food_price, r.room_price, r.room_category, amenities_price, i.price
-                                        FROM tbl_booking b
-                                        LEFT JOIN tbl_foods f ON b.foods = f.food_name
-                                        LEFT JOIN tbl_room r ON b.room_id = r.room_id
-                                        LEFT JOIN tbl_amenities a ON b.amenities = a.amenities_name
-                                        LEFT JOIN tbl_items i ON b.items = i.name
-                                        WHERE b.booking_id = $id";
+$totalPriceWithRoom = $room_price + $totalPrice;
 
-        $records = $crud->read($sql);
+$vatTax = $totalPriceWithRoom * 0.12;
 
-        if ($records !== false) {
-        foreach($records as $record) {
+$totalPriceWithRoom =  $totalPriceWithRoom + $vatTax;
 
-        $booking_id = $record['booking_id'];
-        $amenities_price = $record['amenities_price'];
-        $food_price = $record['food_price'];
-        $item_price = $record['price'];
-        $room_price = $record['room_price'];
+$client_name = $record['name'];
+$client_c_in_date = $record['c_in_date'];
+$client_time_in = $record['c_in_time'];
+$client_c_out_date = $record['c_out_date'];
+$client_email = $record['email'];
+$guest_count = $record['guest_count'];
 
-        $client_name = $record['name'];
-        $client_c_in_date = $record['c_in_date'];
-        $client_time_in = $record['c_in_time'];
-        $client_c_out_date = $record['c_out_date'];
-        $client_email = $record['email'];
-        $guest_count = $record['guest_count'];
-        $amenities = $record['amenities'];
-        $foods = $record['foods'];
-        $items = $record['items'];
-        $amenities_price = $record['amenities_price'];
-        $food_price = $record['food_price'];
-        $item_price = $record['price'];
-        $room_price = $record['room_price'];
 
-        $totalPrice = $amenities_price+$food_price+$item_price+$room_price;
-
-        $minusVat = $totalPrice * 0.12;
-
-        $totalPrices = $totalPrices - $minusVat;
-
-        $mail->addAddress($client_email, $client_name);
-
-        $mail->Subject = 'Hello: ' . $client_name . ' this is from La Reginas Place';
-        $mail->Body =
-        
-        "
-        Your booking has been confirmed at La-Reginas Place Located at Hinugtan Buruanga Aklan!!\n
-        Contact number: 0968-726-9077\n
-        Your booking has been confirmed!\n
-        Your booking details:\n
-        Name: $client_name\n
-        Check-in Date: $client_c_in_date\n
-        Time in: $client_c_in_date\n
-        Check-out Date: $client_c_out_date\n
-        Guest Count: $guest_count\n
-        Room Price: $room_price - ₱$room_price\n
-        Amenities: $amenities - ₱$amenities_price\n
-        Foods: $foods - ₱$food_price\n
-        Items: $items - ₱$item_price\n
-        Total Price (12% VAT tax included): ₱$totalPrices";
-
-        // Send the email
-        // $ ->send();
-            }
-        }
-
-    } catch (Exception $e) {
-        echo "Error sending email: {$mail->ErrorInfo}";
     }
-
-} elseif ($successParam === 'false') {
-    // Form submission failed
-    echo 'Form submission failed!';
 }
 
 $condition = 'status = "Pending"';
@@ -259,7 +197,6 @@ if(isset($_GET['id'])){
                                             ?>
 
                                             </tbody>
-
                                         </table>
                                     </div>
                                     <br>
@@ -271,14 +208,41 @@ if(isset($_GET['id'])){
             </div>
         </div>
     </div>
-
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+    emailjs.init("zz7zDUE6wfpegK3e0");
+    </script>
     <script src="js/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/promise-polyfill@8.2.0/dist/promise.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.6/dist/sweetalert2.all.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.8/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <script>
+
+const urlParams = new URLSearchParams(window.location.search);
+const successParam = urlParams.get('success');
+
+if (successParam === 'true') {
+    // Show success message using SweetAlert
+    Swal.fire({
+        title: 'Success!',
+        text: 'Form submitted successfully.',
+        icon: 'success'
+    });
+}
+
+const templateId = "template_5xio602";
+
+const templateParams = {
+            to_name: "<?php echo $client_name; ?>",
+            from_name: "La' Reginas Place",
+            from_email: "hotel-email@example.com",
+            to_email: "<?php echo $client_email; ?>",  // Set the "to_email" dynamically
+            message: "Your booking details\n Name: <?php echo $client_name;?>\n Check-in-date: <?php echo $client_c_in_date;?>\n Check-out-date: <?php echo $client_c_out_date;?>\n Guest Count: <?php echo $guest_count;?>\n Room Price: <?php echo $room_price;?>\n Total Price (12% VAT Tax Included): <?php echo $totalPriceWithRoom;?>",
+        };
+
+function sendMail(){
+    emailjs.send("service_10exqoc", templateId, templateParams);
+}
 
 event.preventDefault(); // Prevent the default behavior of the anchor link
 
@@ -322,21 +286,6 @@ Swal.fire({
     }
 });
 
-const urlParams = new URLSearchParams(window.location.search);
-    const successParam = urlParams.get('success');
-
-    if (successParam === 'true') {
-        // Show success message using SweetAlert
-        Swal.fire({
-            title: 'Success!',
-            text: 'Form submitted successfully.',
-            icon: 'success'
-        });
-
-        setTimeout(function () {
-            window.location.href = "viewpending.php";
-            }, 2000);
-    }
 </script>
 
 <?php

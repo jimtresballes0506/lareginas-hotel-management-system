@@ -60,9 +60,6 @@ $bookings = $crud->getAllRecords('tbl_booking', $condition);
                                                     <th>Check In Time</th>
                                                     <th>Check Out Date</th>
                                                     <th>Check Out Time</th>
-                                                    <th>Amenities</th>
-                                                    <th>Food</th>
-                                                    <th>Extra Item</th>
                                                     <th>Category</th>
                                                 </tr>
                                             </thead>
@@ -89,9 +86,6 @@ $bookings = $crud->getAllRecords('tbl_booking', $condition);
                                                     <td style="text-align:center;"><?php echo $record['c_in_time']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['c_out_date']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['c_out_time']; ?></td>
-                                                    <td style="text-align:center;"><?php echo $record['amenities']; ?></td>
-                                                    <td style="text-align:center;"><?php echo $record['foods']; ?></td>
-                                                    <td style="text-align:center;"><?php echo $record['items']; ?></td>
                                                     <td style="text-align:center;"><?php echo $record['category']; ?></td>
                                                 </tr>
                                             <?php 

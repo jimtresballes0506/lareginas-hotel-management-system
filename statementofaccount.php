@@ -14,25 +14,50 @@ $id = $_GET['id'];
 
 $sql = "SELECT * FROM tbl_booking WHERE `booking_id` = $id";
 $records = $crud->getSingleRow($sql);
+
 $room_id = $records['room_id'];
 
-$sql = "SELECT SUM(quantity) AS qty, price, addon_name, addon_id FROM tbl_purchase GROUP BY addon_id";
+$sql = "SELECT SUM(quantity) AS qty, price, addon_name, addon_id FROM tbl_purchase WHERE room_id = '$room_id' GROUP BY addon_id";
 $addons = $crud->read($sql);
 
 
 
-if(isset($_POST['submit'])){
+if(isset($_POST['snd'])){
 
     $tableName = 'tbl_booking';
+
+    $grand_total = $_POST['grand_total'];
     
     $dataToUpdate = array(
+        'total_price' => $grand_total,
         'status'     => "Checked Out",
     );
 
     $cond = "booking_id = '{$id}'";
 
     $insertedId = $crud->update($tableName, $cond, $dataToUpdate);
+
+    if (!empty($addons)) {
+        foreach ($addons as $addon) {
+            $addon_id = $addon['addon_id'];
+            $quantity = $addon['qty'];
+
+            // Fetch the addon details from the database
+            $addonDetails = $crud->getOneRecord('tbl_addons', 'addon_id', $addon_id);
+
+            if ($addonDetails) {
+                // Increment the quantity in the database
+                $newQuantity = $addonDetails['quantity'] + $quantity;
+
+                $updateData = array('quantity' => $newQuantity);
+                $cond = "addon_id = $addon_id";
+                $crud->update('tbl_addons', $cond, $updateData);
+            }
+        }
+    }
+    
     echo '<script type="text/javascript">window.location.href = "viewclient.php?id=' . $id . '";</script>';
+    
 }
 ?>
 
@@ -95,7 +120,7 @@ if(isset($_POST['submit'])){
                         </div>
 
                         <div id="invoice-bot">
-
+<form action="" method="post" id = "myForm">
                             <div id="invoice-table">
                                 <div class="table-responsive">
                                     <table class="table">
@@ -133,6 +158,9 @@ if(isset($_POST['submit'])){
                                             </tr>
 
                                             <?php
+                                            $superTotalPrice = null;
+                                            $roomprice =  $records['total_price'];
+                                            
                                             if (!empty($addons)) {
                                                 foreach ($addons as $addon) {
 
@@ -141,6 +169,7 @@ if(isset($_POST['submit'])){
 
                                                     $total = $quantity * $price;
                                                     $totalPrice += $total;
+                                                    
                                             ?>
                                                     <tr>
                                                         <td style="text-align:left;"><?php echo $addon['addon_name']; ?></td>
@@ -151,12 +180,14 @@ if(isset($_POST['submit'])){
                                                 }
                                             }
 
-                                            $vatTax = $totalPrice * 0.12; // 12% VAT
-                                            $grandTotal = $totalPrice + $vatTax;
+                                            $superTotalPrice = $roomprice + $totalPrice;
+
+                                            $vatTax = $superTotalPrice * 0.12; // 12% VAT
+                                            $grandTotal = $superTotalPrice + $vatTax;
 
                                             ?>
                                         <td class="tabletitle payment text-left">
-                                            <h2>Total: ₱<?php echo $totalPrice; ?></h2>
+                                            <h2>Total: ₱<?php echo $superTotalPrice; ?></h2>
                                             <h2>Vat Tax (12%): ₱<?php echo $vatTax; ?></h2>
                                             <h2>Grand Total: ₱<?php echo $grandTotal; ?></h2>
                                         </td>
@@ -166,12 +197,13 @@ if(isset($_POST['submit'])){
                             </div>
                             <!--End Table-->
                             <div id="legalcopy">
-                                <p class="legal"><strong>Thank you!</strong> Come Again.
+                                <p class="legal"><strong>Thank you!</strong>Come Again.
                                 </p>
                                 <button id="printButton" class="btn btn-primary btn-sm m-b-10 m-l-5" onclick="printPage()">Print</button>
                                 <a href = "viewclient.php" id="printButton" class="btn btn-danger btn-sm m-b-10 m-l-5" href="#">Cancel</a>
-                                <form action="" method="post">
-                                    <input id="printButton" type="submit" name="submit" class="btn btn-success btn-sm m-b-10 m-l-5" value="Done Check-out">
+                                
+                                    <input type="hidden" value="<?php echo $grandTotal ?>" name = "grand_total">
+                                    <input id="printButton" type="submit" name="snd" class="btn btn-success btn-sm m-b-10 m-l-5" value="Done Check-out">
                                 </form>
                             </div>
                         </div>
@@ -184,7 +216,38 @@ if(isset($_POST['submit'])){
         </div>
     </div>
 </body>
+<script src="js/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.6/dist/sweetalert2.all.min.js"></script>
 <script>
+
+
+    function confirmDelete(event) {
+    event.preventDefault(); // Prevent default form submission
+
+    Swal.fire({
+        title: 'Are you sure?',
+        text: 'You won\'t be able to revert this!',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, archive it!',
+        reverseButtons: true
+    }).then((result) => {
+        // If the user clicks "Yes, archive it!", manually trigger form submission
+        if (result.isConfirmed) {
+            // Submit the form using JavaScript
+            document.getElementById('myForm').submit();
+        } else {
+            // If the user cancels, do nothing or handle the cancellation
+            // For example, you can display a message or perform an action
+            console.log('Action canceled by the user');
+        }
+    });
+}
+
+
+
     function printPage() {
         window.print();
     }

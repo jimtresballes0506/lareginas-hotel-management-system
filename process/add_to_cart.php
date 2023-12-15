@@ -17,6 +17,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['addon_id'])) {
 
         if ($addon) {
             // Add a new record to temp_purchase
+
+            if($addon['quantity'] >= $quantity){
+
+                $newQuantity = $addon['quantity'] - $quantity;
+
+                // Update the quantity in the database
+                $updateData = array('quantity' => $newQuantity);
+                $cond = "addon_id = $addon_id";
+                $crud->update('tbl_addons', $cond , $updateData);
+                
+            }
+
             $addonData = array(
                 'addon_id' => $addon['addon_id'],
                 'room_id' => $room_id,

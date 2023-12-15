@@ -13,12 +13,9 @@
                     <li><a href="admin.php"><i class="ti-home"></i> Dashboard </a></li>
 
                     <li class="label">Manage</li>
-                    <li><a class="sidebar-sub-toggle"><i class="fa-solid fa-user"></i> Clients <span
-                                class="sidebar-collapse-icon ti-angle-down"></span></a>
-                        <ul>
-                            <li><a href="viewclient.php">View Clients</a></li>
-                        </ul>
-                    </li>
+                    
+
+                    <li><a href="viewclient.php"><i class="fa-solid fa-user"></i>View Clients</a></li>
 
                     <li><a class="sidebar-sub-toggle"><i class="fa-solid fa-door-open"></i> Booking Menu<span
                                 class="sidebar-collapse-icon ti-angle-down"></span></a>
@@ -46,6 +43,9 @@
                     </li>
 
                     <li><a href="viewhistory.php"><i class="ti-time"></i> History</a></li>
+
+
+                    <li><a href="salesreport.php"><i class="ti-time"></i> Sales Report</a></li>
                 </ul>
             </div>
         </div>
