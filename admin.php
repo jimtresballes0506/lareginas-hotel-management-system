@@ -562,7 +562,7 @@ $db->close();
                         <div class="col-lg-3">
                             <div class="card">
                                 <div class="card-title">
-                                <div><img class="dlogo" src="assets/images/fast-food (1).png" alt=""/></div>
+                                <div><img class="dlogo" src="assets/images/kape.png" alt=""/></div>
                                     <h5>Available Beverages:</h5>   
                                 </div>
                                 <h3 class = "text-center"><?php echo $availableBeverageCount;?></h3>  
@@ -571,8 +571,8 @@ $db->close();
                         <div class="col-lg-3">
                             <div class="card">
                                 <div class="card-title">
-                                <div><img class="dlogo" src="assets/images/fast-food.png" alt=""/></div>
-                                    <h5>Total Foods:</h5>   
+                                <div><img class="dlogo" src="assets/images/baso.png" alt=""/></div>
+                                    <h5>Total Beverages:</h5>   
                                 </div>
                                 <h3 class = "text-center"><?php echo $totalBeverageCount;?></h3>  
                             </div>
@@ -580,8 +580,8 @@ $db->close();
                         <div class="col-lg-6">
                             <div class="card">
                                 <div class="card-title">
-                                <div><img class="dlogo" src="assets/images/restaurant.png" alt=""/></div>
-                                    <h5>Unavailable Foods:</h5>
+                                <div><img class="dlogo" src="assets/images/bote.png" alt=""/></div>
+                                    <h5>Unavailable Beverages:</h5>
                                     <h3 class = "text-center"><?php echo $unavailableBeverageCount;?></h3>
                                 </div>
                             </div>
