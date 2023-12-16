@@ -135,9 +135,9 @@ if(isset($_POST['submit'])){
                                                     </div>
                                                 </div>
                                                 <input type="hidden" id="hidden_total_price" name="hidden_total_price" class="exclude-check" value="">
-                                                <input type="text" class="form-control input-default " placeholder="Name" name="name" required>
+                                                <input type="text" class="form-control input-default " placeholder="Name" name="name" oninput="capitalizeFirstLetter(this)" required>
                                                 <br>
-                                                <input type="text" class="form-control input-default " placeholder="Address" name="address" required>
+                                                <input type="text" class="form-control input-default " placeholder="Address" name="address" oninput="capitalizeFirstLetter(this)" required>
                                                 <br>
                                                 <input type="number" class="form-control input-default " placeholder="Contact No." name="cp" required oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="11">
                                                 <br>
@@ -205,6 +205,11 @@ if(isset($_POST['submit'])){
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
+
+    function capitalizeFirstLetter(input) {
+        // Capitalize the first letter
+        input.value = input.value.charAt(0).toUpperCase() + input.value.slice(1);
+    }
 
     function updatePrice() {
         

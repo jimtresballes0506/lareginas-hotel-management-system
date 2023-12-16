@@ -249,6 +249,31 @@ if(isset($_GET['id'])){
         // Capitalize the first letter
         input.value = input.value.charAt(0).toUpperCase() + input.value.slice(1);
     }
+
+    function check_room() {
+            
+            var room_num = $("#room_num").val();
+
+            $.ajax({
+                type: "GET",
+                url: "check_room.php", 
+                data: { room_num: room_num },
+                success: function(response) {
+                    if(response == 1){
+                        
+
+                        var hidden_num = $("#hidden_room").val();
+
+                        if(hidden_num != room_num){
+                            alert("Room Number already exist!");
+                            $("#room_num").val("");
+                        }
+
+                        
+                    }
+                }
+            });
+        }
     
     const urlParams = new URLSearchParams(window.location.search);
     const successParam = urlParams.get('success');

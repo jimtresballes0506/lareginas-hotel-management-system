@@ -8,6 +8,8 @@ require_once 'config/crud.php';
 
 date_default_timezone_set("Australia/Perth");
 
+$totalPrice = 0;
+
 $time = date("h:i:s");
 
 $id = $_GET['id'];
@@ -134,7 +136,8 @@ if(isset($_POST['snd'])){
                                                 <td>Check In Time</td>
                                                 <td>Check Out Date</td>
                                                 <td>Check Out Time</td>
-                                                <td>Room Type</td>
+                                                <td>Booking Type</td>
+                                                <td>Balance</td>
                                             </tr>
 
                                             <tr>
@@ -147,7 +150,8 @@ if(isset($_POST['snd'])){
                                                 <td style="text-align:center;"><?php echo $records['c_in_time']; ?></td>
                                                 <td style="text-align:center;"><?php echo $records['c_out_date']; ?></td>
                                                 <td style="text-align:center;"><?php echo $time; ?></td>
-                                                <td style="text-align:center;"><?php echo $records['category']; ?> - ₱<?php echo $records['total_price']; ?></td>
+                                                <td style="text-align:center;"><?php echo $records['category']; ?></td>
+                                                <td style="text-align:center;">₱<?php if($records['category'] == "Full Payment"){echo $roomprice = 0;} elseif($records['category'] == "Reservation"){echo $roomprice = $records['total_price']/2;} ?></td>
                                             </tr>
                                     </table>
                                     <table class="table">
@@ -159,7 +163,13 @@ if(isset($_POST['snd'])){
 
                                             <?php
                                             $superTotalPrice = null;
-                                            $roomprice =  $records['total_price'];
+                                            $category =  $records['category'];
+
+                                            if($category == "Full Payment"){
+                                                $roomprice = 0;
+                                            }elseif($category == "Reservation"){
+                                                $roomprice = $records['total_price']/2;
+                                            }
                                             
                                             if (!empty($addons)) {
                                                 foreach ($addons as $addon) {
@@ -182,14 +192,24 @@ if(isset($_POST['snd'])){
 
                                             $superTotalPrice = $roomprice + $totalPrice;
 
-                                            $vatTax = $superTotalPrice * 0.12; // 12% VAT
-                                            $grandTotal = $superTotalPrice + $vatTax;
+                                            $anob =  $roomprice;
+
+                                            $rnaPrice = $records['total_price'] + $totalPrice;
+
+                                            $vatTax = $rnaPrice * 0.12;
+
+                                            $aDue = $anob + $totalPrice;
+
+                                            $grandTotal = $aDue + $vatTax;
 
                                             ?>
                                         <td class="tabletitle payment text-left">
-                                            <h2>Total: ₱<?php echo $superTotalPrice; ?></h2>
-                                            <h2>Vat Tax (12%): ₱<?php echo $vatTax; ?></h2>
-                                            <h2>Grand Total: ₱<?php echo $grandTotal; ?></h2>
+                                            <h2>Total: ₱<?php echo $grandTotal; ?>(Vat inclusive)</h2>
+                                            <h2>Less Vat: ₱<?php echo $vatTax; ?></h2>
+                                            <h2>Amount Net of Vat: ₱<?php echo $aDue ?></h2>
+                                            <h2>Amount Due: ₱<?php echo $aDue; ?></h2>
+                                            <h2>Add VAT: ₱<?php echo $vatTax; ?></h2>
+                                            <h2>Total Amount: ₱<?php echo $grandTotal; ?></h2>
                                         </td>
                                         <td class="text-right"><br><br>___________________________<br>Customer's Signature</td>
                                     </table>

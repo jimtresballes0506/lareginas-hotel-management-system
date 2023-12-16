@@ -119,9 +119,9 @@ if(isset($_POST['submit'])){
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <input type="text" class="form-control input-default " placeholder="Name" name="name" required>
+                                                <input type="text" class="form-control input-default " placeholder="Name" name="name" oninput="capitalizeFirstLetter(this)" required>
                                                 <br>
-                                                <input type="text" class="form-control input-default " placeholder="Address" name="address" required>
+                                                <input type="text" class="form-control input-default " placeholder="Address" name="address" oninput="capitalizeFirstLetter(this)" required>
                                                 <br>
                                                 <input type="number" class="form-control input-default " placeholder="Contact No." name="cp" required oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="11">
                                                 <br>
@@ -154,6 +154,10 @@ if(isset($_POST['submit'])){
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.6/dist/sweetalert2.all.min.js"></script>
     <script>
 
+        function capitalizeFirstLetter(input) {
+        // Capitalize the first letter
+        input.value = input.value.charAt(0).toUpperCase() + input.value.slice(1);
+    }
 
     const urlParams = new URLSearchParams(window.location.search);
     const successParam = urlParams.get('success');
@@ -176,14 +180,6 @@ if(isset($_POST['submit'])){
             }
         });
     }
-
-    function checkGuest() {
-            
-            var guest_count = $("#guest_count").val();
-
-            if () {}
-
-        }
 
 
     function checkDate() {

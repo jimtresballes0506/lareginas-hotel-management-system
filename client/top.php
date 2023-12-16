@@ -100,8 +100,8 @@
     <p>The resort is equipped with security measures for the safety of guests. Guests are advised to use in-room safes for valuables.</p>
 
     <p><strong>Miscellaneous:</strong></p>
-    <p>Cancelation of bookings within 24 hours, 70% of the payment will be refunded.</p>
-    <p>Cancelation of bookings within 48 hours, 50% of the payment will be refunded.</p>
+    <p>Cancelelation of booking before 48hrs get a 50% refund.</p>
+    <p>Cancelation of booking after 48hrs is non-refundable.</p>
 
     <p><strong>Feedback:</strong></p>
     <p>La Reginas Place welcomes guest feedback to enhance the overall experience. Please share your thoughts with our staff.</p>

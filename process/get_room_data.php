@@ -14,9 +14,9 @@ if(isset($_GET['id'])) {
                         <label for="room_category">Type of Room:</label>
                         <input type="text" class="form-control input-default" name="room_category" value="' . $room_info['room_category'] . '" oninput="capitalizeFirstLetter(this)"required>
                         <br>
-                        <input type="hidden" name="room_id" id="room_id" value="' . $room_info['room_id'] . '">
+                        <input type="hidden" name="hidden_room" id="hidden_room" value="' . $room_info['room_num'] . '">
                         <label for="room_num">Room Number:</label>
-                        <input type="number" class="form-control input-default" name="room_num" value="' . $room_info['room_num'] . '" required>
+                        <input type="number" class="form-control input-default" name="room_num" id="room_num" onblur="check_room()" value="' . $room_info['room_num'] . '" required>
                         <br>
                         <input type="hidden" name="room_id" id="room_id" value="' . $room_info['room_id'] . '">
                         <label for="room_price">Room Price:</label>
@@ -39,4 +39,5 @@ if(isset($_GET['id'])) {
 
     echo json_encode($return);
 }
+
 ?>
