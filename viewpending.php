@@ -243,7 +243,7 @@ const templateParams = {
         };
 
 function sendMail(){
-    emailjs.send("service_10exqoc", templateId, templateParams);
+    emailjs.send("service_ke02won", templateId, templateParams);
 }
 
 event.preventDefault(); // Prevent the default behavior of the anchor link
