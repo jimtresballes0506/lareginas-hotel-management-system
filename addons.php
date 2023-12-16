@@ -13,6 +13,7 @@ if (isset($_POST['submit'])) {
     $category       = $_POST['category'];
     $addon_name     = $_POST['addon_name'];
     $addon_price    = $_POST['addon_price'];
+    $quantity       = $_POST['quantity'];
     $addon_desc     = $_POST['addon_desc'];
 
         // Check if a file is selected for upload
@@ -36,6 +37,7 @@ if (isset($_POST['submit'])) {
                         'category'       => $category,
                         'addon_name'     => $addon_name,
                         'addon_price'    => $addon_price,
+                        'quantity'       => $quantity,
                         'addon_desc'     => $addon_desc,
                         'addon_img'      => $destPath,
                         'status'         => "Available",
@@ -119,6 +121,12 @@ if (isset($_POST['submit'])) {
                                                 <h4 class="card-title">Price</h4>
 
                                                 <input type="number" class="form-control input-default" placeholder="Price" name="addon_price" required>
+                                            </div><br>
+
+                                            <div class="row">
+                                                <h4 class="card-title">Quantity</h4>
+
+                                                <input type="number" class="form-control input-default" placeholder="Quantity" name="quantity" required>
                                             </div><br>
 
                                             <div class="row">

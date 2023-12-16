@@ -45,7 +45,7 @@
                     <li><a href="viewhistory.php"><i class="ti-time"></i> History</a></li>
 
 
-                    <li><a href="salesreport.php"><i class="ti-time"></i> Sales Report</a></li>
+                    <li><a href="salesreport.php"><i class="ti-stats-up"></i> Sales Report</a></li>
                 </ul>
             </div>
         </div>

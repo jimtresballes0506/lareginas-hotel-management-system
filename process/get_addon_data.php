@@ -29,6 +29,10 @@ if(isset($_GET['id'])) {
         <input type="number" class="form-control input-default" name="addon_price" value="' . $addon_info['addon_price'] . '" required>
         <br>
 
+        <label for="quantity">Quantity:</label>
+        <input type="number" class="form-control input-default" name="quantity" value="' . $addon_info['quantity'] . '" required>
+        <br>
+
         <label for="addon_desc">Description:</label>
         <input type="text" class="form-control input-default" name="addon_desc" value="' . $addon_info['addon_desc'] . '" oninput="capitalizeFirstLetter(this)" required>
         <br>

@@ -19,6 +19,7 @@ if (isset($_POST['saveBtn'])) {
     $category       = $_POST['category'];
     $addon_name     = $_POST['addon_name'];
     $addon_price    = $_POST['addon_price'];
+    $quantity       = $_POST['quantity'];
     $addon_desc     = $_POST['addon_desc'];
     $old_pic        = $_POST['addon_img'];
 
@@ -43,6 +44,7 @@ if (isset($_POST['saveBtn'])) {
             'category'       => $category,
             'addon_name'     => $addon_name,
             'addon_price'    => $addon_price,
+            'quantity'       => $quantity,
             'addon_desc'     => $addon_desc,
             'addon_img'      => $pic,
             'status'         => "Available",
@@ -147,6 +149,7 @@ if(isset($_GET['id'])){
                                                     <th>Name</th>
                                                     <th>Price</th>
                                                     <th>Category</th>
+                                                    <th>Quantity</th>
                                                     <th>Description</th>
                                                     <th>Status </th>
                                                     <th class="text-center">Actions</th>
@@ -169,6 +172,7 @@ if(isset($_GET['id'])){
                                             <td class="text-center" ><strong><?php echo $addon['addon_name']; ?></strong></td>
                                             <td class="text-center"><strong><?php echo $addon['addon_price']; ?></strong></td>
                                             <td class="text-center"><strong><?php echo $addon['category']; ?></strong></td>
+                                            <td class="text-center"><strong><?php echo $addon['quantity']; ?></strong></td>
                                             <td class="text-center"><strong><?php echo $addon['addon_desc']; ?></strong></td>
                                             <td class="text-center"><strong><?php echo $addon['status']; ?></strong></td>
 
