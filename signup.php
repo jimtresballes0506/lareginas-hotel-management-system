@@ -2,25 +2,41 @@
 require_once "db/db.php";
 require_once "db/config.php";
 
-if(isset($_POST['signup'])){
+if (isset($_POST['signup'])) {
 
-    $username  = $_POST['username'];
-    $password  = $_POST['password'];
-    $cpassword = $_POST['cpassword'];
+    $username  = trim($_POST['username'] ?? '');
+    $password  = $_POST['password'] ?? '';
+    $cpassword = $_POST['cpassword'] ?? '';
 
-    if ($password == $cpassword){
+    $ok = $username !== ''
+        && strlen($username) <= 100
+        && strlen($password) >= 8
+        && hash_equals($password, $cpassword);
 
-        $data = array(
-            'username' => $username,
-            'password' => $password,
-        );
+    if ($ok) {
+        $check = $conn->prepare("SELECT 1 FROM tbl_users WHERE username = ? LIMIT 1");
+        $check->bind_param("s", $username);
+        $check->execute();
+        $exists = $check->get_result()->num_rows > 0;
+        $check->close();
 
-        $tableName = 'tbl_users';
-        $crud->createRecord($tableName, $data);
+        if (!$exists) {
+            // Store only a salted hash; new accounts are always regular clients.
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $role = 'client';
+            $ins = $conn->prepare("INSERT INTO tbl_users (username, password, role) VALUES (?, ?, ?)");
+            $ins->bind_param("sss", $username, $hash, $role);
+            $ins->execute();
+            $ins->close();
 
-        echo '<script type="text/javascript">window.location.href = "signup.php?success=true";</script>';
+            header("Location: signup.php?success=true");
+            exit();
+        }
     }
-  }
+
+    header("Location: signup.php?success=false");
+    exit();
+}
 
 ?>
 
@@ -181,11 +197,11 @@ if(isset($_POST['signup'])){
       </div>
       <div class="form-group">
         <label for="password">Password:</label>
-        <input type="password" id="password" name="password" autocomplete="off" placeholder="Enter your password" required>
+        <input type="password" id="password" name="password" autocomplete="off" minlength="8" placeholder="Enter your password" required>
       </div>
       <div class="form-group">
         <label for="password">Confirm Password:</label>
-        <input type="password" id="password" name="cpassword" autocomplete="off" placeholder="Enter your password" required>
+        <input type="password" id="password" name="cpassword" autocomplete="off" minlength="8" placeholder="Enter your password" required>
       </div>
       <div class="form-group" style="text-align:right;">
         <input type="submit" name="signup" value="Sign-up">
@@ -238,7 +254,7 @@ if(isset($_POST['signup'])){
     } else if(successParam === 'false'){
         Swal.fire({
             title: 'Failed!',
-            text: 'User exist or Password do not match!.',
+            text: 'Username taken, passwords do not match, or password is shorter than 8 characters.',
             icon: 'warning'
         });
     }

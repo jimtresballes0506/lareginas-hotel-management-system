@@ -153,16 +153,18 @@ INSERT INTO `tbl_room` (`room_id`, `room_category`, `room_num`, `room_price`, `r
 CREATE TABLE `tbl_users` (
   `user_id` int(11) NOT NULL,
   `username` varchar(100) NOT NULL,
-  `password` varchar(100) NOT NULL
+  `password` varchar(255) NOT NULL COMMENT 'password_hash() output, never plain text',
+  `role` varchar(20) NOT NULL DEFAULT 'client' COMMENT 'admin | client'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tbl_users`
 --
 
-INSERT INTO `tbl_users` (`user_id`, `username`, `password`) VALUES
-(1, 'jim', 'jim'),
-(3, 'Jimboy', 'boy');
+-- Demo accounts only (see README): demo_admin / DemoAdmin123, demo_client / DemoClient123
+INSERT INTO `tbl_users` (`user_id`, `username`, `password`, `role`) VALUES
+(1, 'demo_admin', '$2y$10$fVNSYjm0CMViOAYgh3rio.PzXDOTFEFSIg.Dk5UjXbwCxIv9sVocK', 'admin'),
+(2, 'demo_client', '$2y$10$4Nm8jUkh8fw.yE9P3j/DheHlXTjRRcBiSnRYGEH29lCfZri04Pr/m', 'client');
 
 -- --------------------------------------------------------
 
@@ -211,7 +213,8 @@ ALTER TABLE `tbl_room`
 -- Indexes for table `tbl_users`
 --
 ALTER TABLE `tbl_users`
-  ADD PRIMARY KEY (`user_id`);
+  ADD PRIMARY KEY (`user_id`),
+  ADD UNIQUE KEY `uniq_username` (`username`);
 
 --
 -- Indexes for table `temp_purchase`
@@ -251,7 +254,7 @@ ALTER TABLE `tbl_room`
 -- AUTO_INCREMENT for table `tbl_users`
 --
 ALTER TABLE `tbl_users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `temp_purchase`

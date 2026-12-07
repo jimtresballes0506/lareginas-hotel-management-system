@@ -1,29 +1,15 @@
-
 <?php
-require_once 'db/db.php'; 
-require_once 'db/config.php'; 
+require_once __DIR__ . '/../db/db.php';
+require_once __DIR__ . '/../db/config.php';
 
-$crud = new ProductCRUD($db_host, $db_username, $db_password, $db_name);
+if (isset($_GET['username'])) {
+    $username = trim($_GET['username']);
 
-$conn = new mysqli($db_host, $db_username, $db_password, $db_name);
+    $stmt = $conn->prepare("SELECT 1 FROM tbl_users WHERE username = ? LIMIT 1");
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $exists = $stmt->get_result()->num_rows > 0;
+    $stmt->close();
 
-    if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
-    }
-
-if(isset($_GET['username'])) {
-
-    $return = 0;
-    $username = $_GET['username'];
-
-    $sql = "SELECT * FROM tbl_users WHERE username = '$username'";
-    $existingData = $crud->getSingleRow($sql);
-    if($existingData){
-
-        $return = 1;
-    }
-    
-
-    echo $return;		
-}				
-?>
+    echo $exists ? 1 : 0;
+}

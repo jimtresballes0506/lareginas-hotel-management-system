@@ -4,32 +4,45 @@ session_start();
 require_once "db/db.php";
 require_once "db/config.php";
 
-if(isset($_POST['login'])){
+if (isset($_POST['login'])) {
 
-    $username = $_POST['username'];
-    $password = $_POST['password'];
-    
-      if($username == "lareginas" && $password == "lareginasadmin"){
-        $_SESSION["user_id"] = "-1";
-        $_SESSION["fullname"] = "Developer";
-        header("Location: admin.php"); // Redirect to the index 
-      
-      }else{
-    
-        $sql = "SELECT * FROM tbl_users WHERE username = '$username' AND password = '$password'"; 
-        $singleRow = $crud->getSingleRow($sql);
-        
-          if($singleRow){
-            $_SESSION["user_id"] = $singleRow['user_id'];
-            $_SESSION["fullname"] = $singleRow['username'];
-            header("Location: index.php"); // Redirect to the index
-            exit();
-            
-          }else{
-            echo '<script type="text/javascript">window.location.href = "login.php?success=false";</script>';
-          }
-      }
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    // Prepared statement: user input is never concatenated into SQL.
+    $stmt = $conn->prepare("SELECT user_id, username, password, role FROM tbl_users WHERE username = ? LIMIT 1");
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $user = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+
+    $valid = false;
+    if ($user) {
+        if (!empty(password_get_info($user['password'])['algo'])) {
+            $valid = password_verify($password, $user['password']);
+        } elseif (hash_equals($user['password'], $password)) {
+            // Legacy plain-text password from an older database: accept once and upgrade it to a hash.
+            $valid = true;
+            $newHash = password_hash($password, PASSWORD_DEFAULT);
+            $upd = $conn->prepare("UPDATE tbl_users SET password = ? WHERE user_id = ?");
+            $upd->bind_param("si", $newHash, $user['user_id']);
+            $upd->execute();
+            $upd->close();
+        }
     }
+
+    if ($valid) {
+        session_regenerate_id(true); // prevent session fixation
+        $_SESSION["user_id"]  = (int) $user['user_id'];
+        $_SESSION["fullname"] = $user['username'];
+        $_SESSION["role"]     = $user['role'];
+        header("Location: " . ($user['role'] === 'admin' ? "admin.php" : "index.php"));
+        exit();
+    }
+
+    header("Location: login.php?success=false");
+    exit();
+}
 
 ?>
 
