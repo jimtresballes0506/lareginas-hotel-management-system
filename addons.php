@@ -6,6 +6,7 @@ require_once "db/db.php";
 require_once "includes/header.php";
 require_once "includes/sidebar.php";
 require_once "db/config.php";
+require_once "includes/image_upload.php";
 
     
 if (isset($_POST['submit'])) {
@@ -18,20 +19,10 @@ if (isset($_POST['submit'])) {
 
         // Check if a file is selected for upload
         if (isset($_FILES['addon_img']) && $_FILES['addon_img']['error'] === UPLOAD_ERR_OK) {
-            $fileTmpPath = $_FILES['addon_img']['tmp_name'];
-            $fileName = $_FILES['addon_img']['name'];
-            $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
+            // Only real images are accepted, saved under a random name
+            $destPath = save_image_upload($_FILES['addon_img'], __DIR__);
 
-            $uniqueFileName = uniqid('image_') . '.' . $fileExtension;
-
-            // Set the upload destination directory
-            $uploadDir = "uploads/";
-
-            // Specify the path to move the uploaded file
-            $destPath = $uploadDir . $uniqueFileName;
-
-            // Move the uploaded file to the specified directory
-            if (move_uploaded_file($fileTmpPath, $destPath)) {
+            if ($destPath !== null) {
                 // File upload successful, insert data into the database
                     $data = array(
                         'category'       => $category,
@@ -48,7 +39,7 @@ if (isset($_POST['submit'])) {
                 echo '<script type="text/javascript">window.location.href = "addons.php?success=true";</script>';
             } else {
                 // File upload failed
-                echo "File upload failed.";
+                echo "Please upload a JPG, PNG, GIF or WebP image under 5 MB.";
             }
         } else {
             // Handle the case where no file is selected

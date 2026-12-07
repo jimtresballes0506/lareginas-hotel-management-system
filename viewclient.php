@@ -15,7 +15,7 @@ $time = date("h:i:sa");
 
 if(isset($_GET['id'])){
 
-    $id = $_GET['id'];
+    $id = (int) $_GET['id'];
 
     $tableName = 'tbl_booking';
 
@@ -23,9 +23,7 @@ if(isset($_GET['id'])){
         'c_out_time' => $time,
     );
 
-    $cond = "booking_id = '{$id}'";
-
-    $insertedId = $crud->update($tableName, $cond, $dataToUpdate);
+    $insertedId = $crud->update($tableName, 'booking_id = ?', $dataToUpdate, [$id]);
 
 }
 

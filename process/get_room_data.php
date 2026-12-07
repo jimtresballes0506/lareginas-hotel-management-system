@@ -1,11 +1,16 @@
 <?php
 require_once "../db/db.php";
 require_once "../db/config.php";
+require_once __DIR__ . "/auth.php";
+require_admin_json();
 
 if(isset($_GET['id'])) {
-    $id = $_GET['id'];
-    $get = "SELECT * FROM tbl_room WHERE room_id ='$id'";
-    $room_info = $crud->getSingleRow($get);
+    $room_info = $crud->getSingleRow("SELECT * FROM tbl_room WHERE room_id = ?", [(int) $_GET['id']]);
+    if (!$room_info) {
+        http_response_code(404);
+        exit(json_encode('Not found'));
+    }
+    $room_info = array_map('e', $room_info);
 
     $return = '<form id="editForm" action="" method="post" enctype="multipart/form-data">
 

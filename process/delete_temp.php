@@ -3,10 +3,12 @@
 session_start();
 require_once "../db/db.php";
 require_once "../db/config.php";
+require_once __DIR__ . "/auth.php";
+require_login_json();
 
 // Check if the AJAX request is sent
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['id'])) {
-    $addon_id = $_GET['id'];
+    $addon_id = (int) $_GET['id'];
 
     $deleted = $crud->delete('temp_purchase', 'addon_id', $addon_id);
 

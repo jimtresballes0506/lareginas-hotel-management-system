@@ -3,10 +3,12 @@
 session_start();
 require_once "../db/db.php";
 require_once "../db/config.php";
+require_once __DIR__ . "/auth.php";
+require_login_json();
 
 if(isset($_GET['id'])){
 
-    $room_id = $_GET['id'];
+    $room_id = (int) $_GET['id'];
 
 function copyRecord($sourceTable, $targetTable) {
     global $crud;

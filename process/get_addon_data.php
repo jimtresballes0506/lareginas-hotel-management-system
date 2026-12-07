@@ -1,11 +1,16 @@
 <?php
 require_once "../db/db.php";
 require_once "../db/config.php";
+require_once __DIR__ . "/auth.php";
+require_admin_json();
 
 if(isset($_GET['id'])) {
-    $id = $_GET['id'];
-    $get = "SELECT * FROM tbl_addons WHERE addon_id ='$id'";
-    $addon_info = $crud->getSingleRow($get);
+    $addon_info = $crud->getSingleRow("SELECT * FROM tbl_addons WHERE addon_id = ?", [(int) $_GET['id']]);
+    if (!$addon_info) {
+        http_response_code(404);
+        exit(json_encode('Not found'));
+    }
+    $addon_info = array_map('e', $addon_info);
 
     $return = '<form id="editForm" action="" method="post" enctype="multipart/form-data">
     

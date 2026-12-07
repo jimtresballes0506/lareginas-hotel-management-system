@@ -3,13 +3,15 @@
 session_start();
 require_once "../db/db.php";
 require_once "../db/config.php";
+require_once __DIR__ . "/auth.php";
+require_login_json();
 
 // Check if the AJAX request is sent
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['addon_id'])) {
     // Assuming you have an 'addon_id' parameter in the AJAX request
-    $addon_id = $_POST['addon_id'];
-    $quantity = $_POST['quantity'];
-    $room_id  = $_POST['room_id'];
+    $addon_id = (int) $_POST['addon_id'];
+    $quantity = max(1, (int) ($_POST['quantity'] ?? 1));
+    $room_id  = (int) ($_POST['room_id'] ?? 0);
 
 
         // Fetch the addon details from the database
@@ -24,8 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['addon_id'])) {
 
                 // Update the quantity in the database
                 $updateData = array('quantity' => $newQuantity);
-                $cond = "addon_id = $addon_id";
-                $crud->update('tbl_addons', $cond , $updateData);
+                $crud->update('tbl_addons', 'addon_id = ?', $updateData, [$addon_id]);
                 
             }
 

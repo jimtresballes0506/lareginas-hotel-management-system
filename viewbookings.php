@@ -6,7 +6,7 @@ require_once "db/db.php";
 require_once "includes/header.php";
 require_once "includes/sidebar.php";
 require_once "db/config.php";
-require_once 'config/crud.php';
+
 
 $condition = 'status NOT IN ("Pending", "Unavailable", "Checked Out")';
 $bookings = $crud->getAllRecords('tbl_booking', $condition);

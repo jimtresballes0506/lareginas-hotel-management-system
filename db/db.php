@@ -1,4 +1,17 @@
 <?php
+/**
+ * Small database helper used by every page.
+ *
+ * All values are sent to MySQL as prepared-statement parameters, never pasted
+ * into SQL text. Write conditions with "?" placeholders and pass the values
+ * separately, for example:
+ *
+ *   $crud->read("SELECT * FROM tbl_booking WHERE booking_id = ?", [$id]);
+ *   $crud->update('tbl_room', 'room_id = ?', ['status' => 'Available'], [$id]);
+ *
+ * Table and column names cannot be parameters, so they are checked against a
+ * strict pattern instead.
+ */
 class ProductCRUD {
     private $db;
 
@@ -6,211 +19,128 @@ class ProductCRUD {
         $this->db = new mysqli($host, $username, $password, $database);
 
         if ($this->db->connect_error) {
-            die("Connection failed: " . $this->db->connect_error);
+            die("Database connection failed.");
         }
+        $this->db->set_charset('utf8mb4');
+    }
+
+    /** Allow only plain table/column names such as tbl_room or room_id. */
+    private function ident($name) {
+        $name = trim($name);
+        if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $name)) {
+            throw new InvalidArgumentException("Invalid SQL identifier");
+        }
+        return "`$name`";
+    }
+
+    /** Prepare, bind and execute a statement. Returns the statement or false. */
+    private function run($sql, array $params = []) {
+        $stmt = $this->db->prepare($sql);
+        if (!$stmt) {
+            error_log("SQL prepare failed: " . $this->db->error);
+            return false;
+        }
+        if ($params) {
+            $types = '';
+            foreach ($params as $p) {
+                $types .= is_int($p) ? 'i' : (is_float($p) ? 'd' : 's');
+            }
+            $stmt->bind_param($types, ...array_values($params));
+        }
+        if (!$stmt->execute()) {
+            error_log("SQL execute failed: " . $stmt->error);
+            return false;
+        }
+        return $stmt;
+    }
+
+    private function rows($stmt) {
+        if (!$stmt) {
+            return false;
+        }
+        $result = $stmt->get_result();
+        $rows = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
+        $stmt->close();
+        return $rows;
     }
 
     public function getLatestId($tableName) {
-        $tableName = $this->db->real_escape_string($tableName);
-    
-        $query = "SELECT MAX(booking_id) AS latest_id FROM $tableName";
-        $result = $this->db->query($query);
-    
-        if ($result) {
-            $row = $result->fetch_assoc();
-            return $row['latest_id'];
-        } else {
-            return false;
-        }
+        $rows = $this->rows($this->run("SELECT MAX(booking_id) AS latest_id FROM " . $this->ident($tableName)));
+        return $rows ? $rows[0]['latest_id'] : false;
     }
-    
 
+    /** Insert a row. Returns the new ID (or true) on success, false on failure. */
     public function createRecord($tableName, $data) {
-        $tableName = $this->db->real_escape_string($tableName);
-
-        // Create the INSERT query dynamically based on the table name and data
-        $columns = implode(', ', array_keys($data));
-        $values = "'" . implode("', '", array_values($data)) . "'";
-        $query = "INSERT INTO $tableName ($columns) VALUES ($values)";
-
-        $result = $this->db->query($query);
-
-        if ($result) {
-            return true;
-        } else {
+        $columns = implode(', ', array_map([$this, 'ident'], array_keys($data)));
+        $marks   = implode(', ', array_fill(0, count($data), '?'));
+        $stmt = $this->run("INSERT INTO " . $this->ident($tableName) . " ($columns) VALUES ($marks)", array_values($data));
+        if (!$stmt) {
             return false;
         }
+        $id = $stmt->insert_id;
+        $stmt->close();
+        return $id ?: true;
     }
 
-    public function delete_one($table, $field, $value)
-    {
-    
-        $sql = "UPDATE $table SET status = 'Unavailable' WHERE $field = '$value'";
-        
-        if ($this->db->query($sql) === TRUE) {
-            return true;
-        } else {
-            echo "Error: " . $sql . "<br>" . $this->db->error;
+    /** Soft-delete: mark a row as Unavailable. */
+    public function delete_one($table, $field, $value) {
+        return $this->update($table, $this->ident($field) . " = ?", ['status' => 'Unavailable'], [$value]);
+    }
+
+    public function delete($table, $field, $value) {
+        $stmt = $this->run("DELETE FROM " . $this->ident($table) . " WHERE " . $this->ident($field) . " = ?", [$value]);
+        if (!$stmt) {
             return false;
         }
-    }
-
-    public function delete($table, $field ,$value){
-
-        $sql = "DELETE FROM $table WHERE $field = '$value'";
-        
-        if ($this->db->query($sql) === TRUE) {
-            return true;
-        } else {
-            echo "Error: " . $sql . "<br>" . $this->db->error;
-            return false;
-        }
-
-    }
-
-    public function read($sql)
-    {
-        $result = $this->db->query($sql);
-
-        if (!$result) {
-            // Query execution failed
-            echo "Error: " . $this->db->error;
-            return false;
-        }
-
-        if ($result->num_rows > 0) {
-            $records = array();
-            while ($row = $result->fetch_assoc()) {
-                $records[] = $row;
-            }
-            return $records;
-        } else {
-            // No records found
-            return false;
-        }
-    }
-
-
-    public function updateData($table, $condition, $data) {
-
-        $table = $this->db->real_escape_string($table);
-        $condition = $this->db->real_escape_string($condition);
-    
-
-        $setClause = [];
-        foreach ($data as $key => $value) {
-            $key = $this->db->real_escape_string($key);
-            $value = $this->db->real_escape_string($value);
-            $setClause[] = "$key = '$value'";
-        }
-        $setClause = implode(', ', $setClause);
-    
-        $query = "UPDATE $table SET $setClause WHERE $condition";
-        $result = $this->db->query($query);
-    
-        if ($result) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    public function update($table, $condition, $data)
-{
-    // Check if any changes are made in the data
-    $changed = false;
-    $existingData = $this->getSingleRow("SELECT * FROM $table WHERE $condition");
-    
-    if ($existingData) {
-        foreach ($data as $key => $value) {
-            if ($existingData[$key] !== $value) {
-                $changed = true;
-                break;
-            }
-        }
-        
-        if (!$changed) {
-            return true; // No changes, no need to update
-        }
-    } else {
-        return false; // Record not found
-    }
-    
-    $set = "";
-    foreach ($data as $key => $value) {
-        $set .= "$key = '$value',";
-    }
-    $set = rtrim($set, ',');
-
-    $sql = "UPDATE $table SET $set WHERE $condition";
-
-    if ($this->db->query($sql) === TRUE) {
+        $stmt->close();
         return true;
-    } else {
-        echo "Error: " . $sql . "<br>" . $this->db->error;
-        return false;
     }
-}
 
-    public function getSingleRow($sql)
-    {
-        $result = $this->db->query($sql);
+    /** Run a SELECT. Returns an array of rows, or false when there are none. */
+    public function read($sql, array $params = []) {
+        $rows = $this->rows($this->run($sql, $params));
+        return $rows ? $rows : false;
+    }
 
-        if ($result === false) {
-            // Query failed
-            die("Query failed: " . $this->db->error);
-        }
-
-        if ($result->num_rows === 1) {
-            $row = $result->fetch_assoc();
-            $result->free_result(); // Free the result set to release resources
-            return $row;
-        } else {
-            // No rows found
+    /** Update rows. $condition uses "?" placeholders filled from $params. */
+    public function update($table, $condition, $data, array $params = []) {
+        $set = implode(', ', array_map(function ($col) {
+            return $this->ident($col) . " = ?";
+        }, array_keys($data)));
+        $stmt = $this->run(
+            "UPDATE " . $this->ident($table) . " SET $set WHERE $condition",
+            array_merge(array_values($data), $params)
+        );
+        if (!$stmt) {
             return false;
         }
+        $stmt->close();
+        return true;
     }
 
-    public function getAllRecords($tableName, $condition = "") {
-        $tableName = $this->db->real_escape_string($tableName);
-        $condition = ($condition !== "") ? "WHERE " . $condition : "";
+    /** Same as update(); kept for older pages. */
+    public function updateData($table, $condition, $data, array $params = []) {
+        return $this->update($table, $condition, $data, $params);
+    }
 
-        $query = "SELECT * FROM $tableName $condition";
-        $result = $this->db->query($query);
+    /** Return one row, or false when not exactly one row matches. */
+    public function getSingleRow($sql, array $params = []) {
+        $rows = $this->rows($this->run($sql, $params));
+        return ($rows && count($rows) === 1) ? $rows[0] : false;
+    }
 
-        $records = array();
-        while ($row = $result->fetch_assoc()) {
-            $records[] = $row;
-        }
-
-        return $records;
+    /** $condition is an optional WHERE clause with "?" placeholders. */
+    public function getAllRecords($tableName, $condition = "", array $params = []) {
+        $where = ($condition !== "") ? " WHERE " . $condition : "";
+        $rows = $this->rows($this->run("SELECT * FROM " . $this->ident($tableName) . $where, $params));
+        return $rows ?: [];
     }
 
     public function getOneRecord($tableName, $field, $value) {
-        $tableName = $this->db->real_escape_string($tableName);
-        $field = $this->db->real_escape_string($field);
-        $value = $this->db->real_escape_string($value);
-
-        $query = "SELECT * FROM $tableName WHERE $field = '$value' LIMIT 1";
-        $result = $this->db->query($query);
-
-        if (!$result) {
-            // Query execution failed
-            echo "Error: " . $this->db->error;
-            return false;
-        }
-
-        if ($result->num_rows > 0) {
-            $record = $result->fetch_assoc();
-            return $record;
-        } else {
-            // No record found
-            return false;
-        }
+        $rows = $this->rows($this->run(
+            "SELECT * FROM " . $this->ident($tableName) . " WHERE " . $this->ident($field) . " = ? LIMIT 1",
+            [$value]
+        ));
+        return $rows ? $rows[0] : false;
     }
-
-
-    
 }
-
-?>

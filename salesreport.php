@@ -6,7 +6,7 @@ require_once "db/db.php";
 require_once "includes/header.php";
 require_once "includes/sidebar.php";
 require_once "db/config.php";
-require_once 'config/crud.php';
+
 
 ?>
 
@@ -74,10 +74,10 @@ require_once 'config/crud.php';
                                                     $to = $_POST['c_out_date'];
 
                                                     // Assuming the table name is 'tbl_booking' and the date columns are 'c_in_date' and 'c_out_date'
-                                                    $sql = "SELECT * FROM `tbl_booking` WHERE c_in_date >= '$from' AND c_out_date <= '$to' AND status IN('Checked Out','Confirmed')";
-                                                    
-                                                    // Assuming $crud->read() executes the query and fetches results, and it handles errors
-                                                    $bookings = $crud->read($sql);
+                                                    $bookings = $crud->read(
+                                                        "SELECT * FROM tbl_booking WHERE c_in_date >= ? AND c_out_date <= ? AND status IN ('Checked Out','Confirmed')",
+                                                        [$from, $to]
+                                                    );
 
                                                     if ($bookings === false) {
                                                         echo "Error executing query.";

@@ -4,7 +4,7 @@ session_start();
 require_once "process/admin.php";
 require_once "db/db.php";
 require_once "db/config.php";
-require_once 'config/crud.php';
+
 
 date_default_timezone_set("Australia/Perth");
 
@@ -12,15 +12,19 @@ $totalPrice = 0;
 
 $time = date("h:i:s");
 
-$id = $_GET['id'];
+$id = (int) ($_GET['id'] ?? 0);
 
-$sql = "SELECT * FROM tbl_booking WHERE `booking_id` = $id";
-$records = $crud->getSingleRow($sql);
+$records = $crud->getSingleRow("SELECT * FROM tbl_booking WHERE booking_id = ?", [$id]);
+if (!$records) {
+    exit("Booking not found.");
+}
 
 $room_id = $records['room_id'];
 
-$sql = "SELECT SUM(quantity) AS qty, price, addon_name, addon_id FROM tbl_purchase WHERE room_id = '$room_id' GROUP BY addon_id";
-$addons = $crud->read($sql);
+$addons = $crud->read(
+    "SELECT SUM(quantity) AS qty, price, addon_name, addon_id FROM tbl_purchase WHERE room_id = ? GROUP BY addon_id",
+    [(int) $room_id]
+);
 
 
 
@@ -35,9 +39,7 @@ if(isset($_POST['snd'])){
         'status'     => "Checked Out",
     );
 
-    $cond = "booking_id = '{$id}'";
-
-    $insertedId = $crud->update($tableName, $cond, $dataToUpdate);
+    $insertedId = $crud->update($tableName, 'booking_id = ?', $dataToUpdate, [$id]);
 
     if (!empty($addons)) {
         foreach ($addons as $addon) {
@@ -52,8 +54,7 @@ if(isset($_POST['snd'])){
                 $newQuantity = $addonDetails['quantity'] + $quantity;
 
                 $updateData = array('quantity' => $newQuantity);
-                $cond = "addon_id = $addon_id";
-                $crud->update('tbl_addons', $cond, $updateData);
+                $crud->update('tbl_addons', 'addon_id = ?', $updateData, [(int) $addon_id]);
             }
         }
     }

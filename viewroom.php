@@ -6,15 +6,17 @@ require_once "db/db.php";
 require_once "includes/header.php";
 require_once "includes/sidebar.php";
 require_once "db/config.php";
+require_once "includes/image_upload.php";
 
 $condition = 'status <> "Unavailable"';
 $rooms = $crud->getAllRecords('tbl_room');
 
 if (isset($_POST['saveBtn'])) {
 
-    $id = $_POST['room_id'];
- 
+    $id = (int) $_POST['room_id'];
+
     $tableName = 'tbl_room';
+
 
     $room_num           = $_POST['room_num'];
     $room_category      = $_POST['room_category'];
@@ -25,46 +27,37 @@ if (isset($_POST['saveBtn'])) {
 
     $pic = "";
 
-    if (isset($_FILES['room_image']) && $_FILES['room_image']['error'] === UPLOAD_ERR_OK && $_FILES['room_image']['size'] > 0) {
-        $fileTmpPath = $_FILES['room_image']['tmp_name'];
-        $fileName = $_FILES['room_image']['name'];
-        $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
-
-        $uniqueFileName = uniqid('image_') . '.' . $fileExtension;
-        $uploadDir = "uploads/";
-        $destPath = $uploadDir . $uniqueFileName;
-        $pic = $destPath;
-        unlink($old_pic);
-        move_uploaded_file($fileTmpPath, $destPath);
-
+    $newPic = isset($_FILES['room_image']) ? save_image_upload($_FILES['room_image'], __DIR__) : null;
+    if ($newPic !== null) {
+        // Only real images are saved; the old file is removed only if it lives in uploads/.
+        delete_old_upload($old_pic, __DIR__);
+        $pic = $newPic;
     } else {
         $pic = $old_pic;
     }
         $dataToUpdate = array(
             'room_num'          => $room_num,
             'room_category'     => $room_category,
-            'room_price '       => $room_price,
+            'room_price'        => $room_price,
             'room_desc'         => $room_desc,
             'room_guestcount'   => $room_guestcount,
             'room_image'        => $pic,
             'status'            => "Available",
         );
         
-        $cond = "room_id = '{$id}'";
-
-        $insertedId = $crud->update($tableName, $cond, $dataToUpdate);
+        $insertedId = $crud->update($tableName, 'room_id = ?', $dataToUpdate, [$id]);
     echo '<script type="text/javascript">window.location.href = "viewroom.php?success=true";</script>';
 }
 
 if (isset($_POST['unarchive'])) {
 
-    $id = $_POST['room_id'];
+    $id = (int) $_POST['room_id'];
 
     $tableName = 'tbl_room';
+
     
     $dataToUpdate = array('status' => 'Available');
-    $cond = "room_id = '{$id}'";
-    $crud->update($tableName, $cond, $dataToUpdate);
+    $crud->update($tableName, 'room_id = ?', $dataToUpdate, [$id]);
 
     echo '<script type="text/javascript">window.location.href = "viewroom.php?success=true";</script>';
     exit();
@@ -72,7 +65,7 @@ if (isset($_POST['unarchive'])) {
 
 if(isset($_GET['id'])){
 
-    $action = $_GET['action'];
+    $action = $_GET['action'] ?? '';
     $id     = $_GET['id'];
     if($action == "remove"){
 
@@ -85,7 +78,7 @@ if(isset($_GET['id'])){
 
 if(isset($_GET['id'])){
 
-    $action = $_GET['action'];
+    $action = $_GET['action'] ?? '';
     $id     = $_GET['id'];
     if($action == "remove"){
 

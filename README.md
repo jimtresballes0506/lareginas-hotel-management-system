@@ -60,12 +60,12 @@ uploads/                 Room and add-on images (script execution blocked)
 
 ## Security
 
-- Login, sign-up and username checks use **prepared statements**.
+- Every query that uses request or session values is a **prepared statement**, mostly through a small helper class (`db/db.php`); table and column names are checked against a strict pattern.
 - Passwords are stored with `password_hash()` and checked with `password_verify()`.
 - Admin pages require an account with the `admin` role; there are no hard-coded logins.
+- AJAX endpoints check the login and role, and escape the data they return.
+- Image uploads accept only real JPEG, PNG, GIF or WebP files (checked by content, max 5 MB), saved under random names.
 - The session ID is regenerated on login, and `uploads/` cannot run scripts.
-
-**Known limitation:** some admin pages (for example the sales report and booking detail pages) still build SQL from request values. Converting them to prepared statements is the next planned improvement.
 
 ## Author
 

@@ -8,14 +8,13 @@ require_once "db/db.php";
 require_once "includes/header.php";
 require_once "includes/sidebar.php";
 require_once "db/config.php";
-require_once 'config/crud.php';
 
-$id = isset($_GET['id']) ? $_GET['id'] : null;
+
+$id = isset($_GET['id']) ? (int) $_GET['id'] : null;
+$records = false;
 
 if (!empty($id)) {
-$sql = "SELECT * FROM tbl_booking WHERE booking_id = $id";
-
-$records = $crud->read($sql);
+$records = $crud->read("SELECT * FROM tbl_booking WHERE booking_id = ?", [$id]);
 }
 
 if ($records !== false) {
@@ -25,8 +24,10 @@ $booking_id = $record['booking_id'];
 $room_id = $record['room_id'];
 $room_price = $record['total_price'];
 
-$sql = "SELECT SUM(quantity) AS qty, price, addon_name, addon_id FROM tbl_purchase WHERE room_id = '$room_id' GROUP BY addon_id";
-$addons = $crud->read($sql);
+$addons = $crud->read(
+    "SELECT SUM(quantity) AS qty, price, addon_name, addon_id FROM tbl_purchase WHERE room_id = ? GROUP BY addon_id",
+    [(int) $room_id]
+);
 
 $totalPrice = 0;
 
@@ -61,7 +62,7 @@ $bookings = $crud->getAllRecords('tbl_booking', $condition);
 // Check if the Confirm button is clicked
 if(isset($_GET['submit'])) {
     
-    $id = isset($_GET['id']) ? $_GET['id'] : null;
+    $id = isset($_GET['id']) ? (int) $_GET['id'] : null;
 
     // Find the specific booking record
     $selectedBooking = null;
@@ -82,11 +83,8 @@ if(isset($_GET['submit'])) {
         $tableName = "tbl_booking";
         $table = 'tbl_room';
         
-        $cond = "booking_id = $id";
-        $cond1 = "room_id = $room_id";
-
-        $crud->updateData($tableName, $cond, $data);
-        $crud->updateData($table, $cond1, $data1);
+        $crud->updateData($tableName, 'booking_id = ?', $data, [(int) $id]);
+        $crud->updateData($table, 'room_id = ?', $data1, [(int) $room_id]);
         
         // Redirect or perform other actions after updating status
         echo '<script type="text/javascript">window.location.href = "viewpending.php?success=true&id=' . $id . '";</script>';
